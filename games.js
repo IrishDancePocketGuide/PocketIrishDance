@@ -174,6 +174,7 @@
     const GW = window.PID_GAELIC ? window.PID_GAELIC(A) : null; // gaelic.js
     const SY = window.PID_SYMBOLS ? window.PID_SYMBOLS(A) : null; // symbols.js
     const CM = window.PID_COUNTIES ? window.PID_COUNTIES(A) : null; // counties.js
+    const BS = window.PID_SORT ? window.PID_SORT(A) : null; // sort.js
     let timer = null;
 
     function puzzleKey(kind, level) { return kind === "bonus" ? "bonus-" + level : localDate() + "-" + level; }
@@ -194,6 +195,13 @@
           <h2>Boredom busters</h2>
           <p>Quick games for the long waits between dances. They work without signal, too.</p>
         </section>
+        ${BS ? `<a class="card game-card" href="#/games/sort">
+          <span class="ico" aria-hidden="true">🎒</span>
+          <span class="game-body"><strong>Feis bag sort <span class="chip gold">New</span></strong>
+            <span class="small muted">Sort the jumbled feis gear so each bag holds one kind. Ghillies, socks, medals and more</span>
+            <span class="small game-status">${esc(BS.status())}</span></span>
+          <span class="btn sm">Play</span>
+        </a>` : ""}
         ${GW ? `<a class="card game-card" href="#/games/gaelic">
           <span class="ico" aria-hidden="true">☘️</span>
           <span class="game-body"><strong>Learning Irish</strong>
@@ -464,6 +472,7 @@
       if (parts[1] === "gaelic" && GW) return GW.screen();
       if (parts[1] === "symbols" && SY) return SY.screen();
       if (parts[1] === "counties" && CM) return CM.screen();
+      if (parts[1] === "sort" && BS) return BS.screen();
       if (parts[1] === "wordsearch") return wordsearch(parts[2] === "bonus" ? "bonus" : "daily");
       return hub();
     };
