@@ -788,7 +788,7 @@
           ${v.note ? `<dt>Their note</dt><dd>${esc(v.note)}</dd>` : ""}
           ${v.team_note ? `<dt>You asked</dt><dd>${esc(v.team_note)}</dd>` : ""}</dl>
           <p class="muted">Look up the dancer in each feis's published results (QuickFeis, iFeis, FeisWorx…).</p>
-          <div class="mk-checks">${[["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["school", "School confirmed"], ["review", "SKU review done"]].map(([k, n]) => `<label class="toggle"><input type="checkbox" data-m="admcheck" data-id="${esc(v.user_id)}" data-k="${k}" ${(v.checks || {})[k] ? "checked" : ""}> <span>${n}</span></label>`).join("")}</div>
+          <div class="mk-checks">${[["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["school", "School confirmed"], ["review", "Full profile review done"]].map(([k, n]) => `<label class="toggle"><input type="checkbox" data-m="admcheck" data-id="${esc(v.user_id)}" data-k="${k}" ${(v.checks || {})[k] ? "checked" : ""}> <span>${n}</span></label>`).join("")}</div>
           <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-m="adm" data-what="verify" data-id="${esc(v.user_id)}" ${["paid", "results", "school", "review"].every((k) => (v.checks || {})[k]) ? "" : "disabled"}>Verify</button>
             <button class="btn sm ghost" data-m="adm" data-what="ask" data-id="${esc(v.user_id)}" data-ask="What do you need from them? (they'll get this by email)">Ask for more</button>
             <button class="btn sm plain" data-m="adm" data-what="refuse" data-id="${esc(v.user_id)}" data-ask="Reason (they'll see this)">Decline</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`}

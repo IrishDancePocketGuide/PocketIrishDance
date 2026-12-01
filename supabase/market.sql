@@ -642,7 +642,7 @@ begin
   if what = 'verify' and exists (select 1 from public.market_verifications v where v.user_id = target
       and not (coalesce((v.checks->>'paid')::boolean, false) and coalesce((v.checks->>'results')::boolean, false)
                and coalesce((v.checks->>'school')::boolean, false) and coalesce((v.checks->>'review')::boolean, false))) then
-    raise exception 'Tick all four checks first (payment, results, school and review)';
+    raise exception 'Tick all four checks first (payment, results, school and full profile review)';
   end if;
   if what in ('verify', 'ask', 'refuse', 'unverify') then
     if what = 'ask' and char_length(btrim(coalesce(why, ''))) < 3 then raise exception 'Say what you need from them'; end if;
