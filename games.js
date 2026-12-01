@@ -87,12 +87,12 @@
     ["🎻", "A fiddle player"], ["🪗", "An accordion player"], ["7️⃣", "A competitor number with a 7"], ["0️⃣", "A number ending in 0"],
     ["💇", "A wig being brushed"], ["👑", "A sparkly tiara"], ["👯", "Matching school costumes"], ["💗", "A pink dress"],
     ["💜", "A purple dress"], ["💙", "A blue dress"], ["💚", "A green dress"], ["❤️", "A red dress"],
-    ["🖤", "A black dress with sparkles"], ["🦋", "A dress with butterflies"], ["🌟", "A dress with stars"], ["🍀", "A shamrock on something"],
+    ["🖤", "A black dress with sparkles"], ["🦋", "A dress with butterflies"], ["🌟", "A dress with stars"], ["☘️", "A shamrock on something"],
     ["🇮🇪", "An Irish flag"], ["☕", "A parent holding two coffees"], ["🥨", "A dancer eating a snack"], ["😴", "A dancer napping on a chair"],
     ["🧘", "A dancer stretching"], ["🦶", "Steps in the hallway"], ["🎀", "A big hair bow"], ["🪞", "A dancer checking the mirror"],
     ["🧳", "A rolling dress bag"], ["📋", "Results posted on the wall"], ["📣", "Stage numbers called"], ["🤞", "Wishing someone luck"],
     ["🫶", "A friendly hug"], ["🎉", "Someone cheering loudly"], ["📸", "A family photo with a medal"], ["🧒", "A tiny first-feis dancer"],
-    ["👦", "A boy dancing"], ["🩰", "Ghillies being laced up"], ["🧥", "A dance school jacket"], ["🍀", "A lucky charm"],
+    ["👦", "A boy dancing"], [(window.PID_SORT && window.PID_SORT.GHILLIE) || "👟", "Ghillies being laced up"], ["🧥", "A dance school jacket"], ["💫", "A lucky charm"],
     ["🎟️", "A raffle table"], ["🛍️", "A dance shop stall"], ["🎵", "A hornpipe playing"], ["🎶", "A reel playing"],
     ["💧", "A water bottle refill"], ["🧸", "A teddy or mascot"], ["🎒", "A huge feis bag"], ["🙇", "A dancer bowing"],
     ["🎗️", "A winner's sash"], ["💐", "Flowers for a dancer"], ["🍪", "A bake sale"], ["⏰", "A stage running late"],
@@ -210,7 +210,7 @@
           <span class="btn sm">Play</span>
         </a>` : ""}
         ${SY ? `<a class="card game-card" href="#/games/symbols">
-          <span class="ico" aria-hidden="true">🍀</span>
+          <span class="ico" aria-hidden="true">🇮🇪</span>
           <span class="game-body"><strong>Irish symbols</strong>
             <span class="small muted">Name the harp, Claddagh, trinity knot and more</span>
             <span class="small game-status">${esc(SY.status())}</span></span>
