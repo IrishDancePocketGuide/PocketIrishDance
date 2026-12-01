@@ -18,6 +18,8 @@ It's an installable web app: open the link on a phone and choose "Add to Home Sc
 | `reader.js` | Reads a results screenshot or photo and suggests results to save. |
 | `vendor/ocr/` | The open-source text reader (Tesseract.js 7.0.0, Apache 2.0) and its English data, kept with the app so photos are read on the phone and never uploaded. |
 | `friends.js` | Friends: private invite-only groups, shared wins and cheers (online, via Supabase). |
+| `market.js` | Dress marketplace: listings, "Will it fit?" search, How to measure, messages, reviews, reports, Pocket Verified and the team's checks page (`#/market/admin`). Pocket is the noticeboard only: no payments. |
+| `supabase/market.sql` | The marketplace database, its rules and the private `dress-photos` bucket. Run once in the Supabase SQL Editor, after `teacher-emails.sql`. |
 | `legal.js` | The privacy policy and terms of use (shown at `#/privacy` and `#/terms`). Change the company name and governing-law state at the top once the LLC is formed. |
 | `config.js` | The Supabase project address and public key for Friends. Empty means Friends shows "coming soon". |
 | `supabase/schema.sql` | The Friends database and its privacy rules. Run once in the Supabase SQL Editor. |

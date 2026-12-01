@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "75"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "76"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -275,6 +275,7 @@
           <span>Boredom busters for feis day: daily trivia, word search, bingo, rhythm tap and Name that dance</span>
           <span class="games-play">Play now ›</span>
         </a>
+        <a class="tile wide mk-tile" href="#/market"><span class="ico">👗</span><strong>Dress marketplace</strong><span>Buy and sell solo dresses with verified dance families. Search by your dancer's measurements.</span></a>
         <a class="tile wide" href="#/feis"><span class="ico">📅</span><strong>Feis calendar</strong><span>Upcoming feiseanna by organization</span></a>
         <a class="tile wide" href="#/scores"><span class="ico">🏆</span><strong>Score tracker</strong><span>Keep every result in one place</span></a>
         <a class="tile wide workon-tile" href="#/workon"><span class="ico">⭐</span><strong>What to work on</strong><span>Judges' most common comments, tips to practise, and a journal</span></a>
@@ -1549,6 +1550,7 @@
     shareRows, onSave: (f) => saveHooks.push(f), contactEmail: CONTACT_EMAIL };
   if (window.PID_FRIENDS) window.PID_FRIENDS(friendsApi);
   if (window.PID_SCHOOL) window.PID_SCHOOL(friendsApi); // school.js: schools, teachers and sharing scores
+  if (window.PID_MARKET) window.PID_MARKET(friendsApi); // market.js: the dress marketplace
   if (window.PID_GAMES) window.PID_GAMES(friendsApi); // games.js adds the Games screens
 
   route();
