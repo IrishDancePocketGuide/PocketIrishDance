@@ -1089,7 +1089,7 @@ window.PID_DATA = {
         "Turnout check in front of a mirror: stand in first position and look at the knees. They should point the same way as the toes.",
         "Practice threes and sevens slowly, watching that the heels lead forward and the toes stay out."
       ] },
-    { id: "toes", name: "Pointed toes", icon: "🩰",
+    { id: "toes", name: "Pointed toes", icon: "🦶",
       words: ["point", "pointed", "toes", "toe", "feet not pointed", "sickle", "sickled"],
       why: "A strong point makes every kick and lift look finished.",
       tips: [

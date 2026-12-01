@@ -8,13 +8,13 @@
 
   const CAP = 4; // items per bag
   const ITEMS = [
-    { e: "🩰", n: "Ghillies", t: "Soft shoes that lace up, worn by girls for reels and jigs.", c: "#fde6e1" },
-    { e: "👞", n: "Hard shoes", t: "Their tips and heels make the beats in treble jigs and hornpipes.", c: "#e7dccf" },
-    { e: "🧦", n: "Poodle socks", t: "The white, bumpy socks. Always pack a spare pair!", c: "#e3f0f0" },
+    { e: "👟", svg: '<svg viewBox="0 0 64 62" width="1em" height="1em"><path d="M23.5 19C18 14 22 8 32 6.5M26.5 18C28 13 30 9 32 6.5M41 18C46 13 42 8 32 6.5M38 18C36 13 34 9 32 6.5" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M32 6.5C28 2 23 1.5 23.5 4.5C24 7.5 28.5 7 32 6.5C36 2 41 1.5 40.5 4.5C40 7.5 35.5 7 32 6.5" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="32" cy="6.5" r="1.5" fill="#111"/><g transform="translate(27 17) rotate(30) scale(.95)"><clipPath id="ghL"><path d="M0 -2C-3 2 -6 10 -7.5 20C-9 30 -8.5 38 -4 41.5C-1 43.5 3 43.5 5.5 41C9 37.5 9.5 30 8.5 20C7.5 10 4 3 0 -2Z"/></clipPath><g clip-path="url(#ghL)"><path d="M-4.2 3 L6 10 L-6.8 17 L7 24 L-6.6 31 M4.2 3 L-6 10 L6.8 17 L-7 24 L6.6 31" stroke="#111" stroke-width="1.9" fill="none" stroke-linejoin="miter"/><path d="M-10 32Q0 30 10 33V46H-10Z" fill="#111"/><path d="M-9 0L-4.5 0Q-7 18 -7.5 46H-12Z" fill="#111"/></g><path d="M0 -2C-3 2 -6 10 -7.5 20C-9 30 -8.5 38 -4 41.5C-1 43.5 3 43.5 5.5 41C9 37.5 9.5 30 8.5 20C7.5 10 4 3 0 -2Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g><g transform="translate(37.5 16) rotate(-12) scale(.95) scale(-1 1)"><clipPath id="ghR"><path d="M0 -2C-3 2 -6 10 -7.5 20C-9 30 -8.5 38 -4 41.5C-1 43.5 3 43.5 5.5 41C9 37.5 9.5 30 8.5 20C7.5 10 4 3 0 -2Z"/></clipPath><g clip-path="url(#ghR)"><path d="M-4.2 3 L6 10 L-6.8 17 L7 24 L-6.6 31 M4.2 3 L-6 10 L6.8 17 L-7 24 L6.6 31" stroke="#111" stroke-width="1.9" fill="none" stroke-linejoin="miter"/><path d="M-10 32Q0 30 10 33V46H-10Z" fill="#111"/><path d="M-9 0L-4.5 0Q-7 18 -7.5 46H-12Z" fill="#111"/></g><path d="M0 -2C-3 2 -6 10 -7.5 20C-9 30 -8.5 38 -4 41.5C-1 43.5 3 43.5 5.5 41C9 37.5 9.5 30 8.5 20C7.5 10 4 3 0 -2Z" fill="none" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></g></svg>', n: "Ghillies", t: "Soft shoes that lace up, worn by girls for reels and jigs.", c: "#fde6e1" },
+    { e: "👞", black: true, n: "Hard shoes", t: "Their tips and heels make the beats in treble jigs and hornpipes.", c: "#e7dccf" },
+    { e: "🧦", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><path d="M10 9H22V38Q22 43 27 45H31V57H17Q10 57 10 50Z" fill="#fff" stroke="#8fa0a0" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="8" width="14" height="5" rx="2" fill="#fff" stroke="#8fa0a0" stroke-width="2"/><path d="M26 5H39V36Q39 41 44 43H52Q58 43 58 50Q58 57 51 57H33Q26 57 26 49Z" fill="#fff" stroke="#8fa0a0" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="4" width="15" height="5" rx="2" fill="#fff" stroke="#8fa0a0" stroke-width="2"/><path d="M28 12q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 12q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 19q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 19q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 26q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 26q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 33q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 33q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 40q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M36 46q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M41 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M46 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M51 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 51q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', n: "Poodle socks", t: "The white, bumpy socks. Always pack a spare pair!", c: "#cfe2e6" },
     { e: "🥇", n: "Medals", t: "Prizes for placing well at a feis.", c: "#fbefc4" },
     { e: "👑", n: "Tiaras", t: "Sparkly headpieces some solo dancers wear on stage.", c: "#efe3fb" },
-    { e: "🍀", n: "Shamrocks", t: "The three-leaf clover of Ireland, a lucky charm for feis day.", c: "#d8f1d9" },
-    { e: "🧴", n: "Sock glue", t: "Roll-on glue that keeps poodle socks from slipping down.", c: "#dbe9fb" },
+    { e: "☘️", svg: '<svg viewBox="4 4 56 56" width="1em" height="1em"><path d="M32 30Q34 44 44 54" stroke="#2b7a35" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M32 30C27 26 20 24 18.5 18C17 12 24 9.5 27.5 13.5C26.5 8 34 5 36.5 10.5C39 15 36 22 32 30Z" fill="#2f9e44" transform="rotate(-8 32 30)"/><path d="M32 30C27 26 20 24 18.5 18C17 12 24 9.5 27.5 13.5C26.5 8 34 5 36.5 10.5C39 15 36 22 32 30Z" fill="#2f9e44" transform="rotate(112 32 30)"/><path d="M32 30C27 26 20 24 18.5 18C17 12 24 9.5 27.5 13.5C26.5 8 34 5 36.5 10.5C39 15 36 22 32 30Z" fill="#2f9e44" transform="rotate(232 32 30)"/><path d="M32 30L28 21M32 30L40 33M32 30L24 35" stroke="#7cc98a" stroke-width="1" opacity=".8"/></svg>', n: "Shamrocks", t: "The three-leaf clover of Ireland, a lucky charm for feis day.", c: "#d8f1d9" },
+    { e: "🧴", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><rect x="15" y="22" width="34" height="32" rx="4" fill="#f7f7f7" stroke="#8fa0a0" stroke-width="1.6"/><path d="M15 31H49V45H15Z" fill="#f3836e"/><text x="32" y="41.5" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">GLUE</text><ellipse cx="32" cy="54" rx="17" ry="4.5" fill="#e6ecec" stroke="#8fa0a0" stroke-width="1.6"/><ellipse cx="32" cy="10" rx="17" ry="4" fill="#eef3f3" stroke="#8fa0a0" stroke-width="1.6"/><path d="M15 14Q15 9 20 9H44Q49 9 49 14V22H15Z" fill="#dfe9ea" stroke="#8fa0a0" stroke-width="1.6"/><ellipse cx="32" cy="22" rx="17" ry="4" fill="#eef3f3" stroke="#8fa0a0" stroke-width="1.6"/><path d="M19 26V51" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>', n: "Sock glue", t: "A twist-up glue stick that keeps poodle socks from slipping down.", c: "#dbe9fb" },
     { e: "🏆", n: "Trophies", t: "Big prizes for top placings.", c: "#f7e1c6" },
     { e: "🎻", n: "Fiddles", t: "A classic Irish dance instrument, often heard at a feis.", c: "#f3d6d0" },
     { e: "🥨", n: "Snacks", t: "Every feis bag needs some for the long waits between dances.", c: "#f6e8d6" }
@@ -128,9 +128,11 @@
     }
     function persist() { N.cur = { level: G.level, bags: G.bags, moves: G.moves, spare: G.spare }; ls.save(N); }
 
+    // Ghillies, poodle socks, sock glue and shamrocks are drawn for the app. Hard shoes are the shoe emoji turned black; the rest are emoji.
+    const art = (it) => it.svg || (it.black ? `<span class="bs-black">${it.e}</span>` : it.e);
     function itemHtml(k, extra) {
       const it = ITEMS[k];
-      return `<span class="bs-item${extra || ""}" style="--c:${it.c}" title="${esc(it.n)}"><span aria-hidden="true">${it.e}</span></span>`;
+      return `<span class="bs-item${extra || ""}" style="--c:${it.c}" title="${esc(it.n)}"><span aria-hidden="true">${art(it)}</span></span>`;
     }
     function bagHtml(b, i) {
       const lifted = G.sel === i ? run(b) : 0;
@@ -216,7 +218,7 @@
       if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* ignore */ }
       if (done(G.bags[i])) {
         const it = ITEMS[G.bags[i][0]];
-        say(`<strong>${it.e} ${esc(it.n)} packed!</strong> <span class="muted">· ${esc(it.t)}</span>`);
+        say(`<strong>${esc(it.n)} packed!</strong> <span class="muted">· ${esc(it.t)}</span>`);
       }
       if (solved(G.bags)) win();
     }
@@ -260,6 +262,7 @@
       status() { N = ls.load(); return N.level > 1 ? `Level ${N.level} · ${N.level - 1} packed` : "10 kinds of feis gear to pack"; }
     };
   };
+  window.PID_SORT.GHILLIE = ITEMS[0].svg; // games.js uses it on the bingo card
   window.PID_SORT.makeLevel = makeLevel; // for tests
   window.PID_SORT.solve = solve;
 })();
