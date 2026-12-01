@@ -9,8 +9,8 @@
   const CAP = 4; // items per bag
   const ITEMS = [
     { e: "🩰", n: "Ghillies", t: "Soft shoes that lace up, worn by girls for reels and jigs.", c: "#fde6e1" },
-    { e: "👞", n: "Hard shoes", t: "Their tips and heels make the beats in treble jigs and hornpipes.", c: "#e7dccf" },
-    { e: "🧦", n: "Poodle socks", t: "The white, bumpy socks. Always pack a spare pair!", c: "#e3f0f0" },
+    { e: "👞", svg: '<svg viewBox="5 11 56 48" width="1em" height="1em"><path d="M9 27Q9 21 15 21H24Q29 29 41 30Q56 31 58 40V45H9Z" fill="#161616"/><path d="M24 21L35 31" stroke="#3a3a3a" stroke-width="5" stroke-linecap="round"/><rect x="28" y="23.5" width="6" height="6" rx="1.2" fill="none" stroke="#c9ccd1" stroke-width="1.8" transform="rotate(42 31 26.5)"/><path d="M14 25Q14 24 16 24" stroke="#5a5a5a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M42 33Q52 34 55 39" stroke="#4a4a4a" stroke-width="1.8" fill="none" stroke-linecap="round"/><rect x="9" y="44" width="49" height="4" rx="1.5" fill="#000"/><path d="M10 48H22L21 56H11Z" fill="#000"/></svg>', n: "Hard shoes", t: "Their tips and heels make the beats in treble jigs and hornpipes.", c: "#e7dccf" },
+    { e: "🧦", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><path d="M10 9H22V38Q22 43 27 45H31V57H17Q10 57 10 50Z" fill="#fff" stroke="#8fa0a0" stroke-width="2" stroke-linejoin="round"/><rect x="9" y="8" width="14" height="5" rx="2" fill="#fff" stroke="#8fa0a0" stroke-width="2"/><path d="M26 5H39V36Q39 41 44 43H52Q58 43 58 50Q58 57 51 57H33Q26 57 26 49Z" fill="#fff" stroke="#8fa0a0" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="4" width="15" height="5" rx="2" fill="#fff" stroke="#8fa0a0" stroke-width="2"/><path d="M28 12q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 12q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 19q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 19q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 26q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 26q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M28 33q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M33 33q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 40q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M36 46q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M41 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M46 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M51 50q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 51q2.2-2.4 4.4 0" stroke="#c3cfcf" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', n: "Poodle socks", t: "The white, bumpy socks. Always pack a spare pair!", c: "#cfe2e6" },
     { e: "🥇", n: "Medals", t: "Prizes for placing well at a feis.", c: "#fbefc4" },
     { e: "👑", n: "Tiaras", t: "Sparkly headpieces some solo dancers wear on stage.", c: "#efe3fb" },
     { e: "🍀", n: "Shamrocks", t: "The three-leaf clover of Ireland, a lucky charm for feis day.", c: "#d8f1d9" },
@@ -128,9 +128,11 @@
     }
     function persist() { N.cur = { level: G.level, bags: G.bags, moves: G.moves, spare: G.spare }; ls.save(N); }
 
+    // Hard shoes and poodle socks are drawn for the app (black shoes, all-white socks); the rest are emoji.
+    const art = (it) => it.svg || it.e;
     function itemHtml(k, extra) {
       const it = ITEMS[k];
-      return `<span class="bs-item${extra || ""}" style="--c:${it.c}" title="${esc(it.n)}"><span aria-hidden="true">${it.e}</span></span>`;
+      return `<span class="bs-item${extra || ""}" style="--c:${it.c}" title="${esc(it.n)}"><span aria-hidden="true">${art(it)}</span></span>`;
     }
     function bagHtml(b, i) {
       const lifted = G.sel === i ? run(b) : 0;
@@ -216,7 +218,7 @@
       if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* ignore */ }
       if (done(G.bags[i])) {
         const it = ITEMS[G.bags[i][0]];
-        say(`<strong>${it.e} ${esc(it.n)} packed!</strong> <span class="muted">· ${esc(it.t)}</span>`);
+        say(`<strong>${esc(it.n)} packed!</strong> <span class="muted">· ${esc(it.t)}</span>`);
       }
       if (solved(G.bags)) win();
     }
