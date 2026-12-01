@@ -615,3 +615,55 @@ label.field > span { display: block; font-size: 13.5px; font-weight: 700; margin
 .mk-tile { background: linear-gradient(135deg, var(--gold-soft), var(--green-soft)); }
 @media (max-width: 380px) { .mk-filters { grid-template-columns: 1fr 1fr; } }
 .mk-checks { margin: 8px 0; } .mk-checks .toggle { margin: 6px 0; font-weight: 500; }
+
+/* ---------- Feed your shamrock (shamrock.js) ---------- */
+.sh-card { text-align: center; background: linear-gradient(180deg, var(--green-soft) 0%, var(--card) 70%); }
+.sh-art { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.sh-art.small { width: 64px; max-width: 64px; flex: none; margin: 0; }
+.sh-other-field[hidden] { display: none; }
+.sh-name { margin: 4px 0 0; font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.sh-name .btn { padding: 4px 6px; font-size: 15px; }
+.sh-mood { margin: 2px 0 0; font-weight: 700; color: var(--green); }
+.sh-bar { height: 12px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.sh-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #2f9e44, #7cc98a); transition: width .8s ease; }
+.sh-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.sh-opts label { cursor: pointer; }
+.sh-opts input { position: absolute; opacity: 0; pointer-events: none; }
+.sh-opts span { display: inline-block; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 700; font-size: 14px; }
+.sh-opts.small-opts span { padding: 6px 11px; font-size: 13px; font-weight: 600; }
+.sh-opts input:checked + span { background: var(--green); border-color: var(--green); color: var(--card); }
+.sh-opts input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sh-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
+.sh-week > div { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink-2); }
+.sh-week .dot { width: 34px; height: 34px; border-radius: 50%; border: 2px dashed var(--line); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.sh-week .on .dot { border: 2px solid #2f9e44; background: #e3f6e5; }
+.sh-week .today .dot { box-shadow: 0 0 0 3px var(--gold-soft); }
+.sh-week .today { color: var(--ink); font-weight: 800; }
+.sh-garden { display: flex; flex-direction: column; gap: 8px; }
+.sh-garden > div { display: flex; align-items: center; gap: 12px; }
+.sh-garden .locked { opacity: .55; }
+.sh-lock { width: 64px; height: 64px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; border-radius: 50%; background: var(--line); }
+.sh-tile { flex-direction: row !important; align-items: center; gap: 12px !important; background: linear-gradient(135deg, #e3f6e5 0%, var(--card) 80%); border-color: #b9e2bf; }
+.sh-tile > span { display: flex; flex-direction: column; gap: 2px; }
+.sh-tile strong { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .sh-week .on .dot { background: #173a22; }
+  .sh-tile { background: linear-gradient(135deg, #173a22 0%, var(--card) 80%); border-color: #2a5a35; }
+}
+.sh-food path { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .sh-art.happy .sh-plant, .sh-art.good .sh-plant { transform-origin: 100px 152px; animation: sh-sway 3.6s ease-in-out infinite; }
+  .sh-art.nap .sh-plant { transform-origin: 100px 152px; animation: sh-breathe 4s ease-in-out infinite; }
+  .sh-twinkle { transform-box: fill-box; transform-origin: center; animation: sh-twinkle 2.2s ease-in-out infinite; }
+  .sh-zzz text { animation: sh-float 3s ease-in-out infinite; }
+  .sh-zzz text:nth-child(2) { animation-delay: .5s; }
+  .sh-zzz text:nth-child(3) { animation-delay: 1s; }
+  .sh-card.fed .sh-food path { animation: sh-drop .9s ease-in forwards; }
+  .sh-card.fed .sh-plant { animation: sh-bounce .7s .8s ease-out, sh-sway 3.6s 1.5s ease-in-out infinite; }
+}
+@keyframes sh-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes sh-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.98, 1.015); } }
+@keyframes sh-twinkle { 0%, 100% { transform: scale(.6); opacity: .5; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes sh-float { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-5px); opacity: .5; } }
+@keyframes sh-drop { 0% { opacity: 0; transform: translateY(-20px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(90px); } }
+@keyframes sh-bounce { 0% { transform: scale(1); } 40% { transform: scale(1.12, .92); } 70% { transform: scale(.96, 1.06); } 100% { transform: scale(1); } }
