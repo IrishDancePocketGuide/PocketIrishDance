@@ -1,7 +1,7 @@
 /* Dress marketplace: families sell solo dresses and costumes to each other.
    Pocket is the noticeboard: it never holds a dress or the money. The sale is between the two families.
-   Anyone signed in can browse. Only verified families can sell (a dancer at a real school and results
-   from 2 feiseanna with results photos). Buyers and sellers talk in the app, so emails and phone
+   Anyone signed in can browse. Only real dance families can sell (a dancer at a real school and results
+   from at least 1 feis). Pocket Verified is an extra, paid check by the team (2 feiseanna and the school). Buyers and sellers talk in the app, so emails and phone
    numbers stay private. The rules are enforced in supabase/market.sql. */
 (function () {
   "use strict";
@@ -187,8 +187,8 @@
         ${sellerBadges(s, true)}
         <details class="small" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">What the badges mean</summary>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">
-            ${s.pocket_verified ? `<li><strong>Pocket Verified:</strong> our team checked by hand that this family's feis results are real and match the dancer at ${esc(s.school)}.</li>` : ""}
-            <li><strong>Dance family:</strong> signed in, with a dancer at ${esc(s.school)}, and results from ${esc(s.feis_count)} feiseanna saved in Pocket with results photos.</li>
+            ${s.pocket_verified ? `<li><strong>Pocket Verified:</strong> a paid check where our team confirmed by hand this family's results from at least 2 feiseanna, and their dancer's place at ${esc(s.school)}.</li>` : ""}
+            <li><strong>Dance family:</strong> signed in, with a dancer at ${esc(s.school)}, and results from ${esc(s.feis_count)} ${s.feis_count === 1 ? "feis" : "feiseanna"} saved in Pocket.</li>
             ${s.school_verified ? `<li><strong>Teacher confirmed:</strong> the school's teacher, checked by our team, can see this family's dancer in Pocket.</li>` : ""}
             ${s.school_official ? `<li><strong>School on official list:</strong> the school is on its dance organization's public list.</li>` : ""}
             <li>Badges tell you about the family, not the dress. They aren't a promise about the sale, so still follow the safety steps below.</li>
@@ -424,7 +424,7 @@
       return page("Buy and sell safely", `
         <section class="hero"><h2>Buy and sell safely</h2><p>Most dress sales go smoothly. These steps help keep it that way.</p></section>
         <div class="card small"><h3 style="margin-top:0">How Pocket helps</h3><ul style="margin:0;padding-left:18px;line-height:1.6">
-          <li>Every seller is a signed-in parent or guardian with a dancer at a real school and results from at least 2 feiseanna in Pocket.</li>
+          <li>Every seller is a signed-in parent or guardian with a dancer at a real school and results from at least one feis in Pocket.</li>
           <li>Each listing has a fresh photo with "Pocket" and the date written on a note, so photos can't be copied from somewhere else.</li>
           <li>You talk in the app, so nobody needs your email or phone number.</li>
           <li>Listings end after 60 days unless the seller renews them.</li>
@@ -457,15 +457,14 @@
     }
 
     // ---------- becoming a seller ----------
-    // What the phone knows: the best dancer for selling, and their feiseanna with results photos.
+    // What the phone knows: the best dancer for selling, and the feiseanna they have results from.
     function evidence() {
       const st = S();
       const per = st.dancers.map((dn) => {
         const seen = {};
-        st.results.filter((r) => r.dancerId === dn.id && r.photoId && r.feis && /^\d{4}-\d{2}-\d{2}$/.test(r.date || "") && r.date <= new Date().toISOString().slice(0, 10))
-          .forEach((r) => { seen[r.feis.trim().toLowerCase() + "|" + r.date] = { feis: r.feis.trim().slice(0, 80), date: r.date, photo: true }; });
-        const allFeis = new Set(st.results.filter((r) => r.dancerId === dn.id && r.feis).map((r) => r.feis.trim().toLowerCase() + "|" + r.date)).size;
-        return { dn, feis: Object.values(seen), allFeis };
+        st.results.filter((r) => r.dancerId === dn.id && r.feis && r.feis.trim().length >= 3 && /^\d{4}-\d{2}-\d{2}$/.test(r.date || "") && r.date <= new Date().toISOString().slice(0, 10))
+          .forEach((r) => { const k = r.feis.trim().toLowerCase() + "|" + r.date; seen[k] = { feis: r.feis.trim().slice(0, 80), date: r.date, photo: !!(r.photoId || (seen[k] && seen[k].photo)) }; });
+        return { dn, feis: Object.values(seen) };
       });
       per.sort((a, b) => (!!b.dn.school - !!a.dn.school) || (b.feis.length - a.feis.length));
       return per[0] || null;
@@ -481,17 +480,17 @@
       if (seller && seller.status === "banned") return page("Sell a dress", `<div class="card small">This account can't sell on Pocket. Questions: <a href="mailto:${esc(A.contactEmail)}">${esc(A.contactEmail)}</a></div>`);
       const ev = evidence();
       const dn = ev && ev.dn, school = dn && dn.school, n = ev ? ev.feis.length : 0;
-      const ok1 = !!school, ok2 = n >= 2;
+      const ok1 = !!school, ok2 = n >= 1;
       const step = (done, title, body, link) => `<div class="mk-step ${done ? "done" : ""}"><span class="mk-tick">${done ? "✓" : ""}</span><div><strong>${title}</strong><span class="small muted" style="display:block">${body}</span>${!done && link ? link : ""}</div></div>`;
       const declined = seller && seller.status === "declined" ? `<div class="banner">We couldn't verify your last request${seller.note ? `: ${esc(seller.note)}` : "."} You can try again below, or email <a href="mailto:${esc(A.contactEmail)}">${esc(A.contactEmail)}</a>.</div>` : "";
       const f = M.sellerForm || {};
       return page("Sell a dress", `
         ${declined}
-        <section class="hero"><h2>Sell on Pocket</h2><p>Only verified dance families can sell. It's what makes buyers trust what they see here.</p></section>
+        <section class="hero"><h2>Sell on Pocket</h2><p>Only real dance families can sell. It's what makes buyers trust what they see here.</p></section>
         <div class="card">
           ${step(true, "Signed in", "You're signed in to Pocket.")}
           ${step(ok1, "A dancer at a real school", ok1 ? `${esc(dn.name)} dances with ${esc(school.name)}.` : dn ? `Choose ${esc(dn.name)}'s school from the school list.` : "Add your dancer, then choose their school.", dn ? `<a class="btn sm" href="#/school/${esc(dn.id)}" style="margin-top:6px">Choose school</a>` : `<a class="btn sm" href="#/dancer/new" style="margin-top:6px">Add a dancer</a>`)}
-          ${step(ok2, "Results from 2 feiseanna", ok2 ? `${n} feiseanna with results photos.` : `${n} of 2 so far. Add results in the Score tracker with a photo or screenshot of the results.${ev && ev.allFeis > n ? " Results without a photo don't count." : ""}`, `<a class="btn sm" href="#/scores" style="margin-top:6px">Open Score tracker</a>`)}
+          ${step(ok2, "Results from a feis", ok2 ? `Results from ${n} ${n === 1 ? "feis" : "feiseanna"} in the Score tracker.` : "Add your dancer's results from at least one feis in the Score tracker. A screenshot or photo of the results fills it in for you.", `<a class="btn sm" href="#/scores" style="margin-top:6px">Open Score tracker</a>`)}
         </div>
         ${ok1 && ok2 ? `<form class="card" data-mform="seller" data-school="${esc(school.id)}" data-dancer="${esc(dn.id)}">
           <h3 style="margin-top:0">What buyers will see</h3>
@@ -503,8 +502,8 @@
           <p class="small muted" style="margin-top:0">Buyers see your first name, ${esc(dn.name)}'s school (${esc(school.name)}), your region, and how long you've been on Pocket. Never your email, surname or your dancer's name.</p>
           <label class="toggle top"><input type="checkbox" name="adult" required> <span>I'm a parent or guardian aged 18 or over.</span></label>
           <label class="toggle top"><input type="checkbox" name="rules" required> <span>I've read the <a href="#/terms">marketplace terms</a>. I'll describe dresses honestly, and I understand the sale is between me and the buyer, not Pocket.</span></label>
-          <button class="btn block">Verify and start selling</button>
-          <p class="small muted" style="margin:8px 0 0">To check, we keep the names and dates of the ${n} feiseanna (not the placings or photos), and ${esc(dn.name)}'s school.</p>
+          <button class="btn block">Start selling</button>
+          <p class="small muted" style="margin:8px 0 0">To check, we keep the names and dates of ${n === 1 ? "the feis" : `the ${n} feiseanna`} (not the placings or photos), and ${esc(dn.name)}'s school.</p>
         </form>` : ""}`);
     }
 
@@ -647,7 +646,7 @@
     function pvCard() {
       const v = (M.me || {}).verification;
       if (v && v.status === "verified") return `<div class="card small"><strong>🛡️ You're Pocket Verified.</strong> The badge shows on all your listings.</div>`;
-      const line = !v ? "Our team checks your feis results and school by hand, and your listings get a badge buyers look for."
+      const line = !v ? "A paid check: our team checks your results from 2 feiseanna and confirms your school, and your listings get a badge buyers look for."
         : v.status === "requested" ? "⏳ We're checking your details. We'll email you."
         : v.status === "needs_info" ? "✉️ We need a little more information. Tap to see what."
         : "We couldn't verify your details last time. Tap to see why, or try again.";
@@ -660,11 +659,14 @@
       const v = M.me.verification || null;
       const what = `<div class="card small"><h3 style="margin-top:0">What we check</h3><ul style="margin:0;padding-left:18px;line-height:1.6">
           <li>Your dancer's results from at least 2 feiseanna, against the published results.</li>
-          <li>That your dancer's school is a real Irish dance school.</li>
+          <li>Your dancer's school, with the school itself.</li>
+          <li>Your details and listings, by hand.</li>
           <li>If anything's missing, we'll email you and ask.</li></ul>
         <p style="margin:8px 0 0" class="muted">The badge tells buyers a real person checked who you are. It isn't a promise about any dress or sale.</p></div>`;
       if (v && v.status === "verified") return page("Pocket Verified", `<div class="card"><h2 style="margin-top:0">🛡️ You're Pocket Verified</h2><p class="small" style="margin:0">Checked ${esc(fmtDate((v.decided_at || "").slice(0, 10)))}. The badge shows on all your listings.</p></div>${what}`);
       const ev = evidence();
+      if (!ev || ev.feis.length < 2) return page("Pocket Verified", `<section class="hero"><h2>🛡️ Pocket Verified</h2><p>An extra, paid check by our team.</p></section>${what}
+        <div class="card small"><strong>First, add results from 2 feiseanna.</strong> You have ${ev ? ev.feis.length : 0} so far in the Score tracker.<a class="btn sm block" href="#/scores" style="margin-top:8px">Open Score tracker</a></div>`);
       const prev = {}; ((v && v.items) || []).forEach((x) => { prev[(x.feis || "").toLowerCase() + "|" + x.date] = x; });
       const rows = (ev ? ev.feis : []).map((x) => Object.assign({}, x, prev[x.feis.toLowerCase() + "|" + x.date] || {}));
       const status = !v ? "" : v.status === "requested" ? `<div class="banner">⏳ We're checking your details. We'll email you when it's done. You can still change them below.</div>`
@@ -684,7 +686,7 @@
             <label class="field"><span>Results link (optional)</span><input name="link${i}" type="url" maxlength="300" value="${esc(x.link || "")}" placeholder="https://"></label></div></div>`).join("")}
           <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc((v && v.note) || "")}</textarea></label>
           <button class="btn block">${v ? "Send again" : "Ask to be verified"}</button>
-          <p class="small muted" style="margin:8px 0 0">Free while the marketplace is new.</p>
+          <p class="small muted" style="margin:8px 0 0">Pocket Verified is a paid check. We'll email you the price and how to pay before we start, and you only pay if you want to go ahead.</p>
         </form>`);
     }
 
@@ -786,7 +788,8 @@
           ${v.note ? `<dt>Their note</dt><dd>${esc(v.note)}</dd>` : ""}
           ${v.team_note ? `<dt>You asked</dt><dd>${esc(v.team_note)}</dd>` : ""}</dl>
           <p class="muted">Look up the dancer in each feis's published results (QuickFeis, iFeis, FeisWorx…).</p>
-          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-m="adm" data-what="verify" data-id="${esc(v.user_id)}">Verify</button>
+          <div class="mk-checks">${[["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["school", "School confirmed"], ["review", "SKU review done"]].map(([k, n]) => `<label class="toggle"><input type="checkbox" data-m="admcheck" data-id="${esc(v.user_id)}" data-k="${k}" ${(v.checks || {})[k] ? "checked" : ""}> <span>${n}</span></label>`).join("")}</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-m="adm" data-what="verify" data-id="${esc(v.user_id)}" ${["paid", "results", "school", "review"].every((k) => (v.checks || {})[k]) ? "" : "disabled"}>Verify</button>
             <button class="btn sm ghost" data-m="adm" data-what="ask" data-id="${esc(v.user_id)}" data-ask="What do you need from them? (they'll get this by email)">Ask for more</button>
             <button class="btn sm plain" data-m="adm" data-what="refuse" data-id="${esc(v.user_id)}" data-ask="Reason (they'll see this)">Decline</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`}
         <h2 style="margin-top:22px">Reports (${a.reports.length})</h2>
@@ -840,6 +843,11 @@
       switch (t.dataset.m) {
         case "onlyfits": M.onlyFits = t.checked; rerender(); break;
         case "onlypv": M.onlyPV = t.checked; rerender(); break;
+        case "admcheck":
+          call(sb.rpc("market_admin", { what: "check", target: t.dataset.id, why: t.dataset.k }))
+            .then(() => { const v = (M.admin.verifications || []).find((x) => x.user_id === t.dataset.id); if (v) { v.checks = Object.assign({}, v.checks, { [t.dataset.k]: t.checked }); } rerender(); })
+            .catch((err) => { t.checked = !t.checked; acct.fail(err); });
+          break;
         case "country": ls.set("pid.market.country", t.value || null); rerender(); break;
         case "sort": M.sort = t.value; rerender(); break;
         case "max": M.maxPrice = t.value; rerender(); break;

@@ -614,3 +614,4 @@ label.field > span { display: block; font-size: 13.5px; font-weight: 700; margin
 .mk-pvcard { border: 2px solid var(--green-soft); }
 .mk-tile { background: linear-gradient(135deg, var(--gold-soft), var(--green-soft)); }
 @media (max-width: 380px) { .mk-filters { grid-template-columns: 1fr 1fr; } }
+.mk-checks { margin: 8px 0; } .mk-checks .toggle { margin: 6px 0; font-weight: 500; }

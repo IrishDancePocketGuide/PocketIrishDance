@@ -7,9 +7,11 @@
 -- How it works (and the rules this file enforces):
 --   * Pocket is a noticeboard. Families list dresses and talk to each other. Pocket never holds
 --     a dress or the money, and isn't part of the sale.
---   * Anyone signed in can browse. Only verified families can sell:
+--   * Anyone signed in can browse. Only real dance families can sell:
 --       - signed in, 18+, with a dancer whose school is in the app's school list, and
---       - results from at least 2 different feiseanna saved in the app, each with a results photo.
+--       - results from at least 1 feis saved in the app.
+--   * Pocket Verified is an extra, paid badge: results from 2 feiseanna, checked by hand by the app
+--     team, with the school confirmed. The team ticks each check (payment too) before verifying.
 --     If the school is on an organization's official list, selling opens straight away.
 --     If the parent added the school themselves, the app team checks it first.
 --   * Buyers see the seller's first name, school, region and badges. Never their email or phone.
@@ -143,6 +145,8 @@ create table public.market_verifications (
   note         text check (char_length(note) <= 1000),
   status       text not null default 'requested' check (status in ('requested', 'needs_info', 'verified', 'declined')),
   team_note    text check (char_length(team_note) <= 1000),
+  -- The team's checklist: { "paid": true, "results": true, "school": true, "review": true }
+  checks       jsonb not null default '{}' check (jsonb_typeof(checks) = 'object'),
   requested_at timestamptz not null default now(),
   decided_at   timestamptz
 );
@@ -276,9 +280,8 @@ begin
   select count(distinct (lower(btrim(f->>'feis')), f->>'date')) into n
     from jsonb_array_elements(feis) f
     where char_length(btrim(coalesce(f->>'feis', ''))) >= 3
-      and (f->>'date') ~ '^\d{4}-\d{2}-\d{2}$' and (f->>'date')::date between date '2010-01-01' and current_date
-      and (f->>'photo')::boolean is true;
-  if n < 2 then raise exception 'You need results from at least 2 feiseanna, each with a results photo or screenshot'; end if;
+      and (f->>'date') ~ '^\d{4}-\d{2}-\d{2}$' and (f->>'date')::date between date '2010-01-01' and current_date;
+  if n < 1 then raise exception 'Add your dancer''s results from at least one feis first'; end if;
   select coalesce(source, '') <> 'Added by a parent' into official from public.schools where id = sid;
   st := case when official then 'approved' else 'pending' end;
   insert into public.market_sellers (user_id, first_name, school_id, region, country, evidence, feis_count, status, decided_at)
@@ -342,7 +345,7 @@ language plpgsql security definer set search_path = '' as $$
 declare cur public.market_listings; photos text[]; proof text; p text;
 begin
   perform public.require_profile();
-  if not public.is_approved_seller() then raise exception 'Only verified families can list a dress'; end if;
+  if not public.is_approved_seller() then raise exception 'Set up to sell first: tap Sell a dress'; end if;
   select array_agg(x) into photos from jsonb_array_elements_text(d->'photos') x;
   proof := d->>'proof_photo';
   -- Photos must be in the seller's own folder.
@@ -613,7 +616,7 @@ begin
       left join public.market_sellers s on s.user_id = l.seller_id
       where r.status = 'open'), '[]'),
     'verifications', coalesce((select jsonb_agg(jsonb_build_object('user_id', v.user_id, 'dancer_name', v.dancer_name, 'items', v.items,
-        'note', v.note, 'status', v.status, 'team_note', v.team_note, 'requested_at', v.requested_at, 'first_name', s.first_name,
+        'note', v.note, 'status', v.status, 'team_note', v.team_note, 'checks', v.checks, 'requested_at', v.requested_at, 'first_name', s.first_name,
         'region', s.region, 'country', s.country, 'email', u.email, 'school', sc.name, 'school_town', sc.town,
         'school_website', sc.website, 'school_source', sc.source, 'evidence', s.evidence) order by v.requested_at)
       from public.market_verifications v join public.market_sellers s on s.user_id = v.user_id
@@ -624,12 +627,23 @@ end;
 $$;
 
 -- what: approve, decline, ban (sellers); hide, show (listings); close (reports);
---       verify, ask, refuse, unverify (Pocket Verified)
+--       check (tick or untick one item: why = paid, results, school or review), verify, ask, refuse, unverify (Pocket Verified)
 create function public.market_admin(what text, target uuid, why text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare to_addr text;
 begin
   if not public.is_admin() then raise exception 'Only the app team can do that'; end if;
+  if what = 'check' then
+    if why not in ('paid', 'results', 'school', 'review') then raise exception 'Unknown check'; end if;
+    update public.market_verifications
+      set checks = checks || jsonb_build_object(why, not coalesce((checks->>why)::boolean, false)) where user_id = target;
+    return;
+  end if;
+  if what = 'verify' and exists (select 1 from public.market_verifications v where v.user_id = target
+      and not (coalesce((v.checks->>'paid')::boolean, false) and coalesce((v.checks->>'results')::boolean, false)
+               and coalesce((v.checks->>'school')::boolean, false) and coalesce((v.checks->>'review')::boolean, false))) then
+    raise exception 'Tick all four checks first (payment, results, school and review)';
+  end if;
   if what in ('verify', 'ask', 'refuse', 'unverify') then
     if what = 'ask' and char_length(btrim(coalesce(why, ''))) < 3 then raise exception 'Say what you need from them'; end if;
     update public.market_verifications set status = case what when 'verify' then 'verified' when 'ask' then 'needs_info' else 'declined' end,

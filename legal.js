@@ -159,7 +159,7 @@ window.PID_LEGAL = (function () {
 
     ${sec("Dress marketplace", `
       <p style="margin-top:0"><strong>Pocket is a noticeboard, not a shop.</strong> We let families list dresses and costumes and talk to each other. We never own, hold, inspect or ship anything, and we don't take or hold payments. Any sale is a contract between the buyer and the seller only. We are not a party to it, and we aren't responsible for the dress, its description, its delivery, payment, refunds or returns.</p>
-      <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least 2 feiseanna saved in the app). "Pocket Verified" means our team also checked their results and school by hand. Badges are about the person, not a promise about any dress or sale.</p>
+      <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least one feis saved in the app). "Pocket Verified" is an optional, paid check: our team checked results from at least 2 feiseanna and confirmed the school by hand. Badges are about the person, not a promise about any dress or sale.</p>
       <p>To sell, you must be a parent or guardian aged 18 or over, and you agree to:</p>
       <ul>
         <li>only list items that are yours to sell, with your own, current photos, including the dated photo</li>
@@ -169,7 +169,7 @@ window.PID_LEGAL = (function () {
       </ul>
       <p>Buyers and sellers both agree not to use the marketplace for scams, harassment, or anything illegal, and not to ask for payment in ways that remove buyer protection. Check a dress with your teacher before you buy: schools may have their own rules.</p>
       <p>We may remove listings, messages or reviews, hide a listing while we check a report, and stop anyone from using the marketplace, at any time. If something goes wrong with a sale, report it in the app, and use the protection of your payment method (such as PayPal Goods &amp; Services or your card company) to get your money back.</p>
-      <p style="margin-bottom:0">Listing is free for now. If we ever charge for anything, such as Pocket Verified, we'll show the price clearly first, and you won't pay unless you choose to.</p>`)}
+      <p style="margin-bottom:0">Listing is free. Pocket Verified is optional and paid: we tell you the price before we start, and you only pay if you choose to. Paying gets our check, not a guaranteed badge: if we can't verify you, we'll explain why.</p>`)}
 
     ${sec("Notes about judges", `
       <p style="margin:0">Judge history and notes are private to your phone, to help you understand your own dancer's results. Please don't publish them or use them to target any judge.</p>`)}
