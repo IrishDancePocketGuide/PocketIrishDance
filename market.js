@@ -501,7 +501,7 @@
           </div>
           <p class="small muted" style="margin-top:0">Buyers see your first name, ${esc(dn.name)}'s school (${esc(school.name)}), your region, and how long you've been on Pocket. Never your email, surname or your dancer's name.</p>
           <label class="toggle top"><input type="checkbox" name="adult" required> <span>I'm a parent or guardian aged 18 or over.</span></label>
-          <label class="toggle top"><input type="checkbox" name="rules" required> <span>I've read the <a href="#/terms">marketplace terms</a>. I'll describe dresses honestly, and I understand the sale is between me and the buyer, not Pocket.</span></label>
+          <label class="toggle top"><input type="checkbox" name="rules" required> <span>I've read the <a href="#/terms">marketplace terms</a>. I'm selling my own family's things, not as a business. I'll describe dresses honestly, and I understand the sale is between me and the buyer, not Pocket.</span></label>
           <button class="btn block">Start selling</button>
           <p class="small muted" style="margin:8px 0 0">To check, we keep the names and dates of ${n === 1 ? "the feis" : `the ${n} feiseanna`} (not the placings or photos), and ${esc(dn.name)}'s school.</p>
         </form>` : ""}`);
@@ -549,7 +549,7 @@
         <form data-mform="listing" novalidate>
           <div class="card">
             <h3 style="margin-top:0">Photos</h3>
-            <p class="small muted" style="margin-top:0">At least 3: the front, the back and a close-up. Good light, no filters. Up to 8.</p>
+            <p class="small muted" style="margin-top:0">At least 3: the front, the back and a close-up. Good light, no filters. Up to 8. Keep children private: no faces, names or anything that shows who your dancer is.</p>
             <div class="mk-phs">${d.photos.map((p, i) => photoThumb(p, i)).join("")}
               ${d.photos.length < 8 ? `<label class="mk-ph mk-add">＋<span>Add</span><input type="file" accept="image/*" multiple hidden data-m="addphoto"></label>` : ""}</div>
             <h3>Dated photo</h3>
@@ -598,7 +598,7 @@
           </div>
 
           <div class="card small">
-            <label class="toggle top"><input type="checkbox" name="honest" required ${d.honest ? "checked" : ""}> <span>This dress is mine to sell, the photos are of this dress, and I've described any wear, damage or alterations honestly.</span></label>
+            <label class="toggle top"><input type="checkbox" name="honest" required ${d.honest ? "checked" : ""}> <span>This dress is mine to sell, the photos are of this dress and show no child's face or name, and I've described any wear, damage or alterations honestly.</span></label>
           </div>
           <button class="btn block" id="mkSave">${id ? "Save changes" : "List my dress"}</button>
           ${id ? "" : `<p class="small muted center">Free to list. Your listing shows for 60 days, and you can renew it.</p>`}
