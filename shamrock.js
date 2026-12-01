@@ -11,11 +11,11 @@
     { at: 0, name: "Seed", line: "A tiny seed, waiting for its first practice." },
     { at: 15, name: "Sprout", line: "Look, it's popped out of the soil!" },
     { at: 60, name: "Little shamrock", line: "Three little leaves. It's a real shamrock now." },
-    { at: 180, name: "Shamrock", line: "Big, green and proud." },
-    { at: 360, name: "Lucky four-leaf", line: "A fourth leaf! That's very lucky." },
-    { at: 720, name: "Golden shamrock", line: "Practice has turned it gold." },
-    { at: 1500, name: "Feis champion", line: "It's wearing a crown. A true champion." },
-    { at: 3000, name: "Shamrock legend", line: "Rainbows and sparkles. A legend!" }
+    { at: 120, name: "Shamrock", line: "Big, green and proud." },
+    { at: 240, name: "Lucky four-leaf", line: "A fourth leaf! That's very lucky." },
+    { at: 480, name: "Golden shamrock", line: "Practice has turned it gold." },
+    { at: 840, name: "Feis champion", line: "It's wearing a crown. A true champion." },
+    { at: 1200, name: "Shamrock legend", line: "Rainbows and sparkles. A legend!" }
   ];
   const MINS = [10, 15, 20, 30, 45, 60];
   const WHAT = ["Reel", "Light jig", "Slip jig", "Single jig", "Treble jig", "Hornpipe", "Set dance", "Drills", "Stretch & strength", "Class"];
