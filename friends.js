@@ -40,7 +40,7 @@
     }
 
     const F = { user: null, profile: undefined, groups: [], members: [], wins: [], loadedAt: 0, loading: null, step: "email", email: "", openMsg: "" };
-    const onFriendsPage = () => /^#\/(friends|group|join|share|school|teach|admin)\b/.test(location.hash);
+    const onFriendsPage = () => /^#\/(friends|group|join|share|school|teach|admin|market)\b/.test(location.hash);
     const myId = () => F.user && F.user.id;
     const groupById = (id) => F.groups.find((g) => g.id === id);
     const isOrganiser = (gid) => F.members.some((m) => m.group_id === gid && m.user_id === myId() && m.role === "organiser");

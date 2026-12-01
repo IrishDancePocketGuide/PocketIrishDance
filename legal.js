@@ -9,7 +9,7 @@ window.PID_LEGAL = (function () {
     operator: "Pocket Irish Dance",
     lawState: "",
     email: "pocketirishdance@gmail.com",
-    updated: "2026-11-25"
+    updated: "2026-12-01"
   };
 
   const mail = `<a href="mailto:${L.email}">${L.email}</a>`;
@@ -61,6 +61,19 @@ window.PID_LEGAL = (function () {
       <p><strong>Teachers' own information.</strong> If you ask to be a school's teacher, we keep the name, qualification and details you give us, and your email address, to check your request. Families at that school see your name once you're approved. To help us check requests, our school list also keeps the teacher names and school contact details that the dance organizations publish on their own public school lists. Only our team sees these.</p>
       <p style="margin-bottom:0">Our team approves teachers, but doesn't look at families' shared results.</p>`)}
 
+    ${sec("Dress marketplace (only if you use it)", `
+      <p style="margin-top:0">Anyone with an account can browse. If you message a seller or buyer, we keep your messages so you both can read them, and we send a short email when you have a new one (it doesn't include the message).</p>
+      <p><strong>If you sell</strong>, we keep:</p>
+      <ul>
+        <li>your first name, region and country, and your dancer's school, which buyers can see</li>
+        <li>the names and dates of the feiseanna that show you have a dancer competing (not the placings or the results photos), to check you can sell</li>
+        <li>your listings and their photos. Photos are made smaller on your phone first, which also removes any location saved in them. Only signed-in people can see them.</li>
+        <li>reviews buyers leave you, shown without the buyer's name</li>
+      </ul>
+      <p><strong>Pocket Verified (optional).</strong> If you ask for it, you give us your dancer's name as it appears in feis results, competitor numbers and links to results, so our team can check them by hand. Only our team sees these. They are never shown to buyers.</p>
+      <p><strong>Never shown to other families:</strong> your email address, your surname, your dancer's name, and your results.</p>
+      <p style="margin-bottom:0"><strong>Reports.</strong> If someone reports a listing or conversation, our team can read that conversation to check it. Taking a listing down, or deleting your account, removes your listings, messages and reviews.</p>`)}
+
     ${sec("Counting visits", `
       <p style="margin-top:0">To know whether the app is helping anyone, we count how often the website is visited and the app is opened, whether it was opened from a home screen, and which sections and games are used. We use <strong>GoatCounter</strong>, a privacy-friendly counter, for this.</p>
       <ul>
@@ -74,8 +87,8 @@ window.PID_LEGAL = (function () {
     ${sec("Companies that help us run the app", `
       <p style="margin-top:0">We use a small number of service providers. They may only use information to provide their service to us.</p>
       <ul>
-        <li><strong>Supabase</strong> stores Friends accounts, groups, shared wins and cheers, schools, teacher requests and results shared with teachers, in a data centre in the United States.</li>
-        <li><strong>Resend</strong> sends the sign-in code emails, so it receives your email address. It also emails our team the details of each new teacher request, so we can check it.</li>
+        <li><strong>Supabase</strong> stores Friends accounts, groups, shared wins and cheers, schools, teacher requests, results shared with teachers, and the dress marketplace (listings, photos, messages and reviews), in a data centre in the United States.</li>
+        <li><strong>Resend</strong> sends the sign-in code emails, so it receives your email address. It also emails our team the details of each new teacher request, so we can check it, and sends marketplace emails (new message alerts, and reports and checks to our team).</li>
         <li><strong>GitHub Pages</strong> delivers the app's pages to your phone.</li>
         <li><strong>GoatCounter</strong> counts visits, as described above.</li>
       </ul>
@@ -143,6 +156,20 @@ window.PID_LEGAL = (function () {
     ${sec("Teachers", `
       <p style="margin-top:0">If you ask to be a school's teacher in the app, you must really teach at that school, and give us true details so we can check. We may decline or remove a teacher at any time, for example if a family tells us something is wrong.</p>
       <p style="margin-bottom:0">Results families share with you are for helping their dancers. Don't pass them on, publish them, or use them for anything else, and don't pressure families to share. Families can stop sharing at any time.</p>`)}
+
+    ${sec("Dress marketplace", `
+      <p style="margin-top:0"><strong>Pocket is a noticeboard, not a shop.</strong> We let families list dresses and costumes and talk to each other. We never own, hold, inspect or ship anything, and we don't take or hold payments. Any sale is a contract between the buyer and the seller only. We are not a party to it, and we aren't responsible for the dress, its description, its delivery, payment, refunds or returns.</p>
+      <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least one feis saved in the app). "Pocket Verified" is an optional, paid check: our team checked results from at least 2 feiseanna and confirmed the school by hand. Badges are about the person, not a promise about any dress or sale.</p>
+      <p>To sell, you must be a parent or guardian aged 18 or over, and you agree to:</p>
+      <ul>
+        <li>only list items that are yours to sell, with your own, current photos, including the dated photo</li>
+        <li>describe the item honestly, including size, wear, damage, alterations, let-outs and let-downs</li>
+        <li>keep to the price, shipping and returns you list, and answer buyers in reasonable time</li>
+        <li>not ship until you have been paid, and follow the shipping and customs rules where you and the buyer live</li>
+      </ul>
+      <p>Buyers and sellers both agree not to use the marketplace for scams, harassment, or anything illegal, and not to ask for payment in ways that remove buyer protection. Check a dress with your teacher before you buy: schools may have their own rules.</p>
+      <p>We may remove listings, messages or reviews, hide a listing while we check a report, and stop anyone from using the marketplace, at any time. If something goes wrong with a sale, report it in the app, and use the protection of your payment method (such as PayPal Goods &amp; Services or your card company) to get your money back.</p>
+      <p style="margin-bottom:0">Listing is free. Pocket Verified is optional and paid: we tell you the price before we start, and you only pay if you choose to. Paying gets our check, not a guaranteed badge: if we can't verify you, we'll explain why.</p>`)}
 
     ${sec("Notes about judges", `
       <p style="margin:0">Judge history and notes are private to your phone, to help you understand your own dancer's results. Please don't publish them or use them to target any judge.</p>`)}
