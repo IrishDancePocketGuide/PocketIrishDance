@@ -33,8 +33,8 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "77"; // keep in step with VERSION in sw.js
-  const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [] });
+  const APP_VERSION = "78"; // keep in step with VERSION in sw.js
+  const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
   const saveHooks = []; // school.js keeps the copy shared with a teacher up to date
@@ -275,6 +275,7 @@
           <span>Boredom busters for feis day: daily trivia, word search, bingo, rhythm tap and Name that dance</span>
           <span class="games-play">Play now ›</span>
         </a>
+        ${ext.shamrockTile ? ext.shamrockTile() : ""}
         <a class="tile wide mk-tile" href="#/market"><span class="ico">👗</span><strong>Dress marketplace</strong><span>Buy and sell solo dresses with verified dance families. Search by your dancer's measurements.</span></a>
         <a class="tile wide" href="#/feis"><span class="ico">📅</span><strong>Feis calendar</strong><span>Upcoming feiseanna by organization</span></a>
         <a class="tile wide" href="#/scores"><span class="ico">🏆</span><strong>Score tracker</strong><span>Keep every result in one place</span></a>
@@ -804,6 +805,7 @@
         ${dancerLevel(dn, "champ") ? `<div class="dance-row"><span class="name">Championship</span><span class="chip">${esc(levelById(dancerLevel(dn, "champ")).name)}</span></div>` : ""}
       </div>
       ${ext.schoolCard ? ext.schoolCard(dn) : ""}
+      ${ext.shamrockTile ? ext.shamrockTile(dn) : ""}
       ${tabs !== "comments" ? (() => { const top = commentTrends(rs).list.slice(0, 3).map((m) => m.t.icon + " " + m.t.name);
         return `<button type="button" class="workon-cta" data-dview="comments"><span class="ico" aria-hidden="true">⭐</span><span><strong>What ${esc(dn.name)} needs to work on</strong><span>${top.length ? esc(top.join(" · ")) : "Judges' comments, practice tips and a journal"}</span></span><span aria-hidden="true">›</span></button>`; })() : ""}
       ${true ? `<div class="pill-tabs"><button data-dview="recent" class="${tabs === "recent" ? "on" : ""}">Latest results</button><button data-dview="dance" class="${tabs === "dance" ? "on" : ""}">By dance</button><button data-dview="judge" class="${tabs === "judge" ? "on" : ""}">By judge</button><button data-dview="comments" class="workon-pill ${tabs === "comments" ? "on" : ""}">⭐ To work on</button></div>` : ""}
@@ -1464,6 +1466,7 @@
       const gone = S.results.filter((x) => x.dancerId === id && x.photoId).map((x) => x.photoId);
       S.results = S.results.filter((x) => x.dancerId !== id); S.dancers = S.dancers.filter((d) => d.id !== id); S.journal = (S.journal || []).filter((x) => x.dancerId !== id);
       gone.forEach((pid) => releasePhoto(pid));
+      if (ext.forgetPractice) ext.forgetPractice(id);
       if (friendsApi.onDancerDeleted) friendsApi.onDancerDeleted(id);
       save(); toast("Deleted"); location.hash = "#/scores";
     }
@@ -1552,6 +1555,7 @@
   if (window.PID_SCHOOL) window.PID_SCHOOL(friendsApi); // school.js: schools, teachers and sharing scores
   if (window.PID_MARKET) window.PID_MARKET(friendsApi); // market.js: the dress marketplace
   if (window.PID_GAMES) window.PID_GAMES(friendsApi); // games.js adds the Games screens
+  if (window.PID_SHAMROCK) window.PID_SHAMROCK(friendsApi); // shamrock.js: Feed your shamrock practice log
 
   route();
 })();
