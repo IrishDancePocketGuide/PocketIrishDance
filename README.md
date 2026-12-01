@@ -23,6 +23,7 @@ It's an installable web app: open the link on a phone and choose "Add to Home Sc
 | `supabase/market.sql` | The marketplace database, its rules and the private `dress-photos` bucket. Run once in the Supabase SQL Editor, after `teacher-emails.sql`. |
 | `legal.js` | The privacy policy and terms of use (shown at `#/privacy` and `#/terms`). Change the company name and governing-law state at the top once the LLC is formed. |
 | `config.js` | The Supabase project address and public key for Friends. Empty means Friends shows "coming soon". |
+| `supabase/functions/strava/` | Strava import for Feed your shamrock: swaps the Strava sign-in for tokens (it holds the client secret) and fetches recent workouts. Stores nothing. Setup steps are at the top of `index.ts`; the public Client ID goes in `config.js`. |
 | `supabase/schema.sql` | The Friends database and its privacy rules. Run once in the Supabase SQL Editor. |
 | `vendor/supabase/` | The Supabase browser library (supabase-js 2.118.0, MIT). |
 | `styles.css` | Colors and layout. |

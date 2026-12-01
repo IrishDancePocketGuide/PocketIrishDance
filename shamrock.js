@@ -86,6 +86,114 @@
     const total = (id) => mine(id).reduce((a, p) => a + (Number(p.mins) || 0), 0);
     const petName = (dn) => (dn.shamrockName || "").trim() || "Shamrocky";
     let fedJust = false;
+    const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+    // Add practice for a dancer, then bounce the shamrock (and celebrate if it reached a new stage).
+    function feed(dn, items) {
+      const name = petName(dn), before = stageOf(total(dn.id));
+      items.forEach((x) => log().push(Object.assign({ id: newId(), dancerId: dn.id, what: [] }, x)));
+      A.save();
+      const after = stageOf(total(dn.id)), mins = items.reduce((a, x) => a + x.mins, 0);
+      fedJust = true; A.rerender();
+      if (after > before && window.PID_CELEBRATE) {
+        setTimeout(() => window.PID_CELEBRATE(`${name} grew!`, `Now a ${STAGES[after].name}. ${STAGES[after].line}`, { shamrocks: true }), 700);
+      } else A.toast(`Yum! +${hm(mins)} for ${name} ☘️`);
+    }
+
+    // ---- Strava import ----
+    // Strava's sign-in code is swapped for tokens by the "strava" Supabase function (it holds the
+    // client secret). Tokens stay on this phone in their own key, so they're not in the backup file.
+    // Apple Watch, Garmin, Fitbit, Wahoo, COROS and Polar can all send workouts to Strava.
+    const strava = (function () {
+      const C = window.PID_CONFIG || {};
+      const KEY = "pid.strava";
+      const st = { list: null, busy: false, err: "" };
+      const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+      const put = (v) => { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) { /* ignore */ } };
+      const on = () => !!(C.stravaClientId && C.supabaseUrl);
+      const fnUrl = () => C.supabaseUrl.replace(/\/$/, "") + "/functions/v1/strava";
+      const back = () => location.origin + location.pathname;
+      async function call(body) {
+        const r = await fetch(fnUrl(), { method: "POST", headers: { "content-type": "application/json", apikey: C.supabaseKey || "" }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { const e = new Error(j.error || "strava"); e.code = j.error; throw e; }
+        return j;
+      }
+      function connect(dn) {
+        const u = new URL("https://www.strava.com/oauth/authorize");
+        u.search = new URLSearchParams({ client_id: C.stravaClientId, redirect_uri: back(), response_type: "code", approval_prompt: "auto", scope: "activity:read_all", state: "strava:" + dn.id }).toString();
+        location.href = u.toString();
+      }
+      // Coming back from Strava's sign-in page: ?code=…&state=strava:<dancerId>
+      async function finish() {
+        const q = new URLSearchParams(location.search); const state = q.get("state") || "";
+        if (!state.startsWith("strava:")) return;
+        const id = state.slice(7), code = q.get("code");
+        history.replaceState(null, "", back() + "#/practice/" + encodeURIComponent(id));
+        if (!code || !on()) { A.toast(q.get("error") ? "Strava wasn't connected" : "Couldn't connect Strava"); A.rerender(); return; }
+        st.busy = true; A.rerender();
+        try {
+          const j = await call({ code });
+          if (j.tokens) put({ refresh: j.tokens.refresh, name: (j.athlete && j.athlete.firstname) || "" });
+          st.list = j.activities || []; A.toast("Strava connected");
+        } catch (e) { st.err = "Couldn't connect Strava. Please try again."; }
+        st.busy = false; A.rerender();
+      }
+      async function load() {
+        const t = get(); if (!t) return;
+        st.busy = true; st.err = ""; A.rerender();
+        try {
+          const j = await call({ refresh: t.refresh });
+          if (j.tokens) put(Object.assign(t, { refresh: j.tokens.refresh }));
+          st.list = j.activities || [];
+        } catch (e) {
+          if (e.code === "strava_sign_in") { put(null); st.err = "Strava asked to sign in again. Tap Connect with Strava."; }
+          else st.err = e.code === "busy" ? "Strava is busy right now. Try again in 15 minutes." : "Couldn't reach Strava. Check your connection and try again.";
+        }
+        st.busy = false; A.rerender();
+      }
+      async function disconnect() {
+        const t = get(); put(null); st.list = null;
+        if (t) call({ refresh: t.refresh, deauth: true }).catch(() => {});
+        A.toast("Strava disconnected"); A.rerender();
+      }
+      const DANCY = /danc|irish|feis|reel|jig|hornpipe|ceili|céilí|step|practi|class|treble|hard ?shoe|soft ?shoe|drill/i;
+      const imported = () => { const m = {}; log().forEach((p) => { if (p.ext) m[p.ext] = 1; }); return m; };
+      const minsOf = (a) => Math.max(1, Math.min(300, Math.round(a.secs / 60)));
+      function card(dn) {
+        if (!on()) return `<section class="card sh-sync"><h3 style="margin:0 0 4px">⌚ Fitness trackers</h3><p class="small muted" style="margin:0">Importing practice from Strava (and the Apple Watch, Garmin and Fitbit through it) is coming soon.</p></section>`;
+        const t = get();
+        if (!t) return `<section class="card sh-sync"><h3 style="margin:0 0 4px">⌚ Use a fitness tracker?</h3>
+          <p class="small muted" style="margin:0 0 10px">Connect Strava to bring in practice from an Apple Watch, Garmin, Fitbit or the Strava app. You pick which workouts count.</p>
+          <button type="button" class="btn block sh-strava" data-sh-strava="connect">Connect with Strava</button>
+          ${st.err ? `<p class="small" style="color:var(--warn);margin:8px 0 0">${esc(st.err)}</p>` : ""}</section>`;
+        const done = imported();
+        const list = (st.list || []).filter((a) => !done[a.id] && a.secs >= 60);
+        return `<section class="card sh-sync"><div class="row between"><h3 style="margin:0">⌚ Strava${t.name ? ` <span class="small muted">· ${esc(t.name)}</span>` : ""}</h3><button type="button" class="btn plain sm" data-sh-strava="off">Disconnect</button></div>
+          ${st.busy ? `<p class="small muted">Checking Strava…</p>` : st.err ? `<p class="small" style="color:var(--warn)">${esc(st.err)}</p><button type="button" class="btn ghost block" data-sh-strava="load">Try again</button>`
+          : st.list == null ? `<p class="small muted" style="margin:4px 0 10px">See workouts from the last 60 days and add the dance ones to ${esc(petName(dn))}.</p><button type="button" class="btn block sh-strava" data-sh-strava="load">Import from Strava</button>`
+          : !list.length ? `<p class="small muted">No new workouts from the last 60 days. Everything's been added.</p><button type="button" class="btn ghost block" data-sh-strava="load">Check again</button>`
+          : `<form id="shStrava"><p class="small muted" style="margin:4px 0 6px">Tick the workouts that were dance practice for ${esc(dn.name)}.</p>
+            ${list.map((a) => `<label class="dance-row sh-act"><input type="checkbox" name="act" value="${esc(a.id)}" ${DANCY.test(a.name + " " + a.type) ? "checked" : ""}><span class="name">${esc(a.name || a.type || "Workout")}<br><span class="small muted">${esc(A.fmtDate(a.start.slice(0, 10)))} · ${esc(hm(minsOf(a)))}${a.type ? " · " + esc(a.type.replace(/([a-z])([A-Z])/g, "$1 $2")) : ""}</span></span></label>`).join("")}
+            <button class="btn block" style="margin-top:10px">Feed the shamrock 💧</button></form>`}
+          <p class="small muted sh-powered">Powered by Strava</p></section>`;
+      }
+      function wire(dn) {
+        const f = document.getElementById("shStrava"); if (!f) return;
+        f.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ids = Array.from(f.querySelectorAll('input[name="act"]:checked')).map((x) => x.value);
+          if (!ids.length) { A.toast("Tick at least one workout"); return; }
+          const td = today();
+          const items = (st.list || []).filter((a) => ids.includes(a.id)).map((a) => {
+            const d = /^\d{4}-\d{2}-\d{2}/.test(a.start) ? a.start.slice(0, 10) : td;
+            return { date: d > td ? td : d, mins: minsOf(a), what: [], src: "strava", ext: a.id, title: a.name.slice(0, 80) };
+          });
+          feed(dn, items);
+        });
+      }
+      return { on, get, card, wire, connect, load, disconnect, finish };
+    })();
 
     function moodOf(id) {
       const days = mine(id).map((p) => p.date).sort();
@@ -149,6 +257,8 @@
           <button class="btn block" style="margin-top:12px">Feed the shamrock 💧</button>
         </form>
 
+        ${strava.card(dn)}
+
         <section class="card">
           <div class="row between"><h3 style="margin:0">This week</h3><span class="small muted">${wkDays} day${wkDays === 1 ? "" : "s"} · ${esc(hm(wkTotal))}</span></div>
           <div class="sh-week">${wk.map((d) => { const m = wkMins(d); return `<div class="${m ? "on" : ""}${d === td ? " today" : ""}"><span class="dot">${m ? "☘️" : ""}</span><span class="small">${new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "narrow" })}</span></div>`; }).join("")}</div>
@@ -161,7 +271,7 @@
         </section>
 
         ${recent.length ? `<section class="card"><h3 style="margin:0 0 6px">Recent practice</h3>
-          ${recent.map((p) => `<div class="dance-row"><span class="name">${esc(A.fmtDate(p.date))} · <strong>${esc(hm(p.mins))}</strong>${p.what && p.what.length ? `<br><span class="small muted">${esc(p.what.join(", "))}</span>` : ""}</span><button type="button" class="btn plain sm" data-sh-del="${esc(p.id)}" aria-label="Delete this practice">✕</button></div>`).join("")}</section>` : ""}
+          ${recent.map((p) => `<div class="dance-row"><span class="name">${esc(A.fmtDate(p.date))} · <strong>${esc(hm(p.mins))}</strong>${p.src === "strava" ? `<br><span class="small muted">${esc(p.title || "Workout")} · from Strava</span>` : p.what && p.what.length ? `<br><span class="small muted">${esc(p.what.join(", "))}</span>` : ""}</span><button type="button" class="btn plain sm" data-sh-del="${esc(p.id)}" aria-label="Delete this practice">✕</button></div>`).join("")}</section>` : ""}
 
         <p class="small muted center" style="margin:14px 8px">${esc(name)} never wilts. If it's been a while, it just naps until the next practice. Practice is saved only on this phone.</p>`,
         after() {
@@ -174,22 +284,25 @@
             if (!(mins > 0 && mins <= 300)) { A.toast("How many minutes? (1 to 300)"); return; }
             const date = /^\d{4}-\d{2}-\d{2}$/.test(f.date.value) && f.date.value <= today() ? f.date.value : today();
             const what = Array.from(f.querySelectorAll('input[name="what"]:checked')).map((x) => x.value);
-            const before = stageOf(total(dn.id));
-            log().push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), dancerId: dn.id, date, mins, what });
-            A.save();
-            const after = stageOf(total(dn.id));
-            fedJust = true; A.rerender();
-            if (after > before && window.PID_CELEBRATE) {
-              setTimeout(() => window.PID_CELEBRATE(`${name} grew!`, `Now a ${STAGES[after].name}. ${STAGES[after].line}`, { shamrocks: true }), 700);
-            } else A.toast(`Yum! +${hm(mins)} for ${name} ☘️`);
+            feed(dn, [{ date, mins, what }]);
           });
+          if (strava.on()) strava.wire(dn);
         }
       };
     }
 
     document.getElementById("app").addEventListener("click", (e) => {
-      const t = e.target.closest("[data-sh-del], [data-sh-rename]"); if (!t) return;
+      const t = e.target.closest("[data-sh-del], [data-sh-rename], [data-sh-strava]"); if (!t) return;
       const s = S();
+      if (t.dataset.shStrava) {
+        const id = (location.hash.split("/")[2] || "");
+        const dn = s.dancers.find((d) => d.id === id) || s.dancers[0]; if (!dn) return;
+        const a = t.dataset.shStrava;
+        if (a === "connect") strava.connect(dn);
+        else if (a === "load") strava.load();
+        else if (a === "off" && confirm("Disconnect Strava? Practice you already added stays.")) strava.disconnect();
+        return;
+      }
       if (t.dataset.shDel) {
         if (!confirm("Delete this practice?")) return;
         s.practice = log().filter((p) => p.id !== t.dataset.shDel); A.save(); A.rerender(); return;
@@ -204,6 +317,7 @@
     });
 
     A.ext.practice = screen;
+    strava.finish();
     // A small card for the home screen and the dancer page.
     A.ext.shamrockTile = function (dn) {
       const s = S(); dn = dn || s.dancers[0];
