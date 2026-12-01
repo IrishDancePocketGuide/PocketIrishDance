@@ -91,6 +91,7 @@ window.PID_LEGAL = (function () {
         <li><strong>Resend</strong> sends the sign-in code emails, so it receives your email address. It also emails our team the details of each new teacher request, so we can check it, and sends marketplace emails (new message alerts, and reports and checks to our team).</li>
         <li><strong>GitHub Pages</strong> delivers the app's pages to your phone.</li>
         <li><strong>GoatCounter</strong> counts visits, as described above.</li>
+        <li><strong>Strava</strong>, only if you choose to connect it in Feed your shamrock. The app then reads the name, type, date and length of your recent Strava workouts, passing through a small Supabase function that keeps nothing. Only the workouts you tick are saved, on your phone. You can disconnect at any time, which also tells Strava to remove the app's access.</li>
       </ul>
       <p style="margin-bottom:0">Like any website, these providers may briefly record technical details such as your IP address and device type, to keep their services secure and working. We don't use these details to track you.</p>`)}
 
