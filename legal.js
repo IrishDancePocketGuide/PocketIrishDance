@@ -6,8 +6,8 @@
    These were written in plain language as a starting point. They are not legal advice: have a lawyer check them before launch. */
 window.PID_LEGAL = (function () {
   const L = {
-    operator: "Pocket Irish Dance",
-    lawState: "",
+    operator: "Pocket Irish Dance LLC",
+    lawState: "Wyoming",
     email: "pocketirishdance@gmail.com",
     updated: "2026-12-01"
   };
@@ -160,16 +160,28 @@ window.PID_LEGAL = (function () {
     ${sec("Dress marketplace", `
       <p style="margin-top:0"><strong>Pocket is a noticeboard, not a shop.</strong> We let families list dresses and costumes and talk to each other. We never own, hold, inspect or ship anything, and we don't take or hold payments. Any sale is a contract between the buyer and the seller only. We are not a party to it, and we aren't responsible for the dress, its description, its delivery, payment, refunds or returns.</p>
       <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least one feis saved in the app). "Pocket Verified" is an optional, paid check: our team checked results from at least 2 feiseanna and confirmed the school by hand. Badges are about the person, not a promise about any dress or sale.</p>
-      <p>To sell, you must be a parent or guardian aged 18 or over, and you agree to:</p>
+      <p><strong>Families only, not businesses.</strong> The marketplace is for families selling their own dancers' things. To sell, you must be a parent or guardian aged 18 or over, selling as a private person, not as a business, shop or dressmaker. Have one account only, and don't pretend to be someone else.</p>
+      <p>When you sell, you agree to:</p>
       <ul>
         <li>only list items that are yours to sell, with your own, current photos, including the dated photo</li>
-        <li>describe the item honestly, including size, wear, damage, alterations, let-outs and let-downs</li>
+        <li>describe the item honestly, including size, wear, damage, alterations, let-outs and let-downs, and use a real price</li>
         <li>keep to the price, shipping and returns you list, and answer buyers in reasonable time</li>
         <li>not ship until you have been paid, and follow the shipping and customs rules where you and the buyer live</li>
+        <li>keep children private in photos: no dancer's face, name, school jacket or anything else that shows who a child is</li>
       </ul>
-      <p>Buyers and sellers both agree not to use the marketplace for scams, harassment, or anything illegal, and not to ask for payment in ways that remove buyer protection. Check a dress with your teacher before you buy: schools may have their own rules.</p>
-      <p>We may remove listings, messages or reviews, hide a listing while we check a report, and stop anyone from using the marketplace, at any time. If something goes wrong with a sale, report it in the app, and use the protection of your payment method (such as PayPal Goods &amp; Services or your card company) to get your money back.</p>
-      <p style="margin-bottom:0">Listing is free. Pocket Verified is optional and paid: we tell you the price before we start, and you only pay if you choose to. Paying gets our check, not a guaranteed badge: if we can't verify you, we'll explain why.</p>`)}
+      <p><strong>What you can list.</strong> Only Irish dance dresses, costumes and accessories, such as solo dresses, school costumes, boys' outfits, capes, wigs, tiaras, bloomers, socks and shoes. Worn bloomers, socks and shoes must be clean. You can't list:</p>
+      <ul>
+        <li>fake or copied designer dresses, or anything that uses a designer's or school's name or design without permission</li>
+        <li>stolen items, or anything recalled, unsafe or illegal where you or the buyer live</li>
+        <li>services (such as dressmaking or alterations), adverts for businesses, or items you don't have yet</li>
+        <li>anything that isn't for sale, or links to other websites</li>
+      </ul>
+      <p><strong>Taxes and customs.</strong> Sellers are responsible for any tax on their sales. Buyers and sellers are responsible for any customs duty or import charges. Payment services such as PayPal may report sales to tax authorities.</p>
+      <p><strong>Problems between buyers and sellers.</strong> Buyers and sellers both agree not to use the marketplace for scams, harassment, or anything illegal, and not to ask for payment in ways that remove buyer protection. Check a dress with your teacher before you buy: schools may have their own rules. Any problem with a sale is between the buyer and the seller. We may try to help, but we don't have to. Lost or damaged parcels are for the buyer and seller to sort out between them, so we recommend tracked, insured shipping. If something goes wrong, report it in the app, and use the protection of your payment method (such as PayPal Goods &amp; Services or your card company) to get your money back.</p>
+      <p><strong>Reviews.</strong> Only leave a review for a sale that really happened, and be honest. Don't offer or accept anything in return for a review, and don't review yourself. We may remove reviews that break these rules.</p>
+      <p><strong>Removing listings and accounts.</strong> We may remove listings, messages or reviews, hide a listing while we check a report, and stop anyone from using the marketplace, at any time. If you think we got it wrong, email ${mail} and we'll take another look.</p>
+      <p><strong>If a sale leads to a claim against us.</strong> If someone makes a claim against ${L.operator} because of something you listed, sold, bought or said in the marketplace, or because you broke these terms, you agree to cover our reasonable costs and losses from that claim, including legal fees, as far as the law allows.</p>
+      <p style="margin-bottom:0"><strong>Fees.</strong> Listing is free. Pocket Verified is optional and paid: we tell you the price before we start, and you only pay if you choose to. Paying gets our check, not a guaranteed badge: if we can't verify you, we'll explain why. If we ever add other fees, we'll tell you in the app before they start, and they won't apply to listings already up.</p>`)}
 
     ${sec("Notes about judges", `
       <p style="margin:0">Judge history and notes are private to your phone, to help you understand your own dancer's results. Please don't publish them or use them to target any judge.</p>`)}
