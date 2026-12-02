@@ -1179,7 +1179,7 @@ window.PID_DATA = {
       ] }
   ],
 
-  // Trusted resources tab. Free listings we choose ourselves: nobody pays to be here (no advertising).
+  // Trusted resources tab. Listings we choose ourselves.
   // To add one, copy an entry. logo is optional (falls back to the name in brand colours).
   // kind groups the cards: "Magazines & news", "Learning", "Shops", ...
   resources: [

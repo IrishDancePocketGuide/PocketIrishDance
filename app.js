@@ -606,7 +606,7 @@
     return {
       title: "Trusted resources", tab: "resources",
       html: `<h2>Trusted resources</h2>
-      <p class="muted" style="margin-top:0">Places we think dance families will find useful. Nobody pays to be listed here, and we don't run ads.</p>
+      <p class="muted" style="margin-top:0">Places we think dance families will find useful.</p>
       ${kinds.map((k) => `<div class="az">${esc(k.toUpperCase())}</div>` + list.filter((r) => (r.kind || "More") === k).map(card).join("")).join("")}
       <p class="small muted" style="text-align:center;margin-top:18px">Know a resource other families would love? <a href="${feedbackLink(FEEDBACK[1])}">Tell us</a>. Links open the other site, which has its own privacy policy.</p>`
     };
