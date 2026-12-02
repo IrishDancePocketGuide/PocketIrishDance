@@ -1057,7 +1057,7 @@
 
   // ---------- the studio screen ----------
   const LOCK_KEY = "pid.plus";
-  // Locked until payments exist. A preview switch (#/studio/<dancer>/preview) lets the team test it.
+  // Locked until payments exist. A preview switch (#/studio/preview or #/studio/<dancer>/preview) unlocks it on one phone for testing.
   function open() { try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; } }
 
   // The steps, in the order a dress is built: collar, shoulders, sleeves, skirt, then the designs on top (Shannon, Dec 2).
@@ -1086,7 +1086,7 @@
 
     function screen(parts) {
       const dn = dancerOf(parts[1]);
-      if (parts[2] === "preview") { try { localStorage.setItem(LOCK_KEY, "preview"); } catch (x) { /* */ } location.replace(`#/studio/${dn ? dn.id : ""}`); }
+      if (parts[1] === "preview" || parts[2] === "preview") { try { localStorage.setItem(LOCK_KEY, "preview"); } catch (x) { /* */ } location.replace(`#/studio/${dn ? dn.id : ""}`); }
       if (!dn) return { title: "Dress studio", tab: "scores", back: true, html: `<div class="empty">Add your dancer first.<br><a class="btn" href="#/dancer/new" style="margin-top:10px">Add a dancer</a></div>` };
       if (!open()) return lockedScreen(dn);
       const d = designOf(dn); const av = dn.avatar || {};
