@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T02:28:48.583Z",
+ "checked": "2026-12-02T08:43:11.798Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 40,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 2,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 7,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   },
   {
@@ -33,8 +33,8 @@
    "org": "crn",
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
-   "count": 6,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "count": 7,
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 22,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 27,
-   "lastGood": "2026-12-02T02:28:48.583Z",
+   "lastGood": "2026-12-02T08:43:11.798Z",
    "problem": ""
   }
  ],
@@ -201,6 +201,15 @@
    "end": "2026-12-12",
    "place": "Moscow, Russia",
    "url": "https://www.irish.dance/competitions-list/2026/12/12/russian-open-moscow-feis"
+  },
+  {
+   "source": "crn",
+   "org": "crn",
+   "name": "Winter Wonderland Digital Féile",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "region": "North America Western",
+   "url": "https://crn.feishost.com/"
   },
   {
    "source": "idtana",
