@@ -203,8 +203,9 @@
     if (o.fit && o.fit.rows && o.fit.rows.length) P.push(fitMarks(o.fit.rows, { sw, cw, ww, shY, waistY, hemWant, o }));
 
     // crop: a close-up of the dress, from the chin to just below the hem.
-    const cropH = hemWant + 22 - (shY - 9), cropW = cropH * 0.86;
-    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${(shY - 9).toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
+    const cropTop = shY - (isStudio && look.collar === "queen" ? hr * 0.93 + 4 : 9); // the Queen collar stands up behind the neck
+    const cropH = hemWant + 22 - cropTop, cropW = cropH * 0.86;
+    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
     return `<svg class="av-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.label || "Dancer avatar")}">${P.join("")}</svg>`;
   }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

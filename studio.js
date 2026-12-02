@@ -33,15 +33,16 @@
   // ---------- the choices ----------
   const NECKS = [{ id: "round", name: "Round" }, { id: "high", name: "High neck" }, { id: "v", name: "V neck" }, { id: "sweetheart", name: "Sweetheart" },
     { id: "square", name: "Square" }, { id: "illusion", name: "Illusion (sheer yoke)" }, { id: "keyhole", name: "Keyhole" }, { id: "boat", name: "Boat neck" }];
-  const COLLARS = [{ id: "none", name: "No collar" }, { id: "lace", name: "Lace" }, { id: "peter", name: "Peter Pan" }, { id: "ruffle", name: "Ruffle" },
+  const COLLARS = [{ id: "queen", name: "Queen" }, { id: "none", name: "No collar" }, { id: "lace", name: "Lace" }, { id: "peter", name: "Peter Pan" }, { id: "ruffle", name: "Ruffle" },
     { id: "pleats", name: "3D pleats" }, { id: "crystal", name: "Crystal band" }];
   const SHOULDERS = [{ id: "none", name: "Plain" }, { id: "crystal", name: "Crystal epaulettes" }, { id: "pleats", name: "Sculpted pleats" },
     { id: "ruffle", name: "Ruffle frill" }, { id: "bows", name: "Bows" }, { id: "florals", name: "Flowers on one shoulder" }, { id: "cape", name: "Sheer mini cape" }];
   const WAISTS = [{ id: "natural", name: "Natural waist" }, { id: "v", name: "Dropped V" }, { id: "basque", name: "Deep basque" }];
   const SKIRTS = [{ id: "aline", name: "Stiff A-line panels" }, { id: "pleats", name: "Knife pleats" }, { id: "puff", name: "Puffball" },
     { id: "tiers", name: "Tiered ruffles" }, { id: "petal", name: "Petals" }, { id: "tulle", name: "Ethereal tulle" }];
-  const SLEEVES = [{ id: "solid", name: "Long, solid" }, { id: "sheer", name: "Long, sheer" }, { id: "cage", name: "Crystal cage" },
-    { id: "puff", name: "Puff and sheer" }, { id: "bell", name: "Bell cuff" }, { id: "cap", name: "Cap sleeve" }];
+  const SLEEVES = [{ id: "long", name: "Long" }, { id: "puff", name: "Puff at the shoulder" }, { id: "bell", name: "Bell cuff" }, { id: "cap", name: "Cap sleeve" }];
+  // Sleeve fabric (Shannon, Dec 2): solid, sheer or net.
+  const SLEEVE_FABS = [{ id: "solid", name: "Solid" }, { id: "sheer", name: "Sheer" }, { id: "net", name: "Net" }];
   const FABRICS = [{ id: "satin", name: "Satin" }, { id: "velvet", name: "Velvet" }, { id: "sequin", name: "Sequins" },
     { id: "metallic", name: "Metallic" }, { id: "glitter", name: "Glitter" }, { id: "ombre", name: "Ombré fade" }];
   const MOTIFS = [{ id: "celtic", name: "Celtic knots" }, { id: "spiral", name: "Celtic spirals" }, { id: "floral", name: "Roses and vines" },
@@ -57,11 +58,18 @@
     { id: "detail", name: "Design details" }, { id: "trim", name: "Trim and edges" }, { id: "sleeve", name: "Sleeves" }, { id: "collar", name: "Collar" },
     { id: "lining", name: "Underskirt" }, { id: "crystal", name: "Crystals" }];
 
-  const BASE = { neck: "sweetheart", collar: "ruffle", shoulder: "none", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "satin", skirtFabric: "satin",
+  const BASE = { neck: "sweetheart", collar: "ruffle", shoulder: "none", waist: "v", skirt: "aline", sleeves: "long", sleeveFab: "sheer", fabric: "satin", skirtFabric: "satin",
     motif: "celtic", tech: "applique", panels: "centre", sparkle: "cascade", stone: "ab",
     c: { bodice: "#024445", skirt: "#024445", panel: "#f3836e", motif: "#f7d27a", detail: "#ffffff", trim: "#f3836e", sleeve: "#024445", collar: "#ffffff", lining: "#f3836e", crystal: "#ffffff" } };
   function full(d) {
-    d = Object.assign({}, BASE, d || {}); d.c = Object.assign({}, BASE.c, (d && d.c) || {});
+    const look0 = d || {};
+    d = Object.assign({}, BASE, look0);
+    // Older designs kept the sleeve fabric inside the sleeve choice.
+    const OLD = { solid: ["long", "solid"], sheer: ["long", "sheer"], cage: ["long", "net"] };
+    if (OLD[d.sleeves]) { if (!look0.sleeveFab) d.sleeveFab = OLD[d.sleeves][1]; d.sleeves = OLD[d.sleeves][0]; }
+    if (!SLEEVES.some((x) => x.id === d.sleeves)) d.sleeves = "long";
+    if (!SLEEVE_FABS.some((x) => x.id === d.sleeveFab)) d.sleeveFab = "sheer";
+    if (d.collar === "queen") d.neck = "v"; d.c = Object.assign({}, BASE.c, (d && d.c) || {});
     Object.keys(d.c).forEach((k) => { d.c[k] = okHex(d.c[k]) || BASE.c[k]; });
     return d;
   }
@@ -74,8 +82,8 @@
     { id: "lagoon", name: "Lagoon", blurb: "Teal sequins that sparkle all over, silver spirals",
       d: { shoulder: "none", neck: "v", collar: "ruffle", waist: "v", skirt: "aline", sleeves: "cage", fabric: "satin", skirtFabric: "sequin", motif: "spiral", tech: "both", panels: "trio", sparkle: "allover", stone: "ab",
         c: { bodice: "#0f7c7d", skirt: "#0f7c7d", panel: "#2cc3c0", motif: "#dfe4ea", detail: "#ffffff", trim: "#c9ced6", sleeve: "#0b5c5d", collar: "#c9ced6", lining: "#2cc3c0", crystal: "#e6fbff" } } },
-    { id: "roselace", name: "Rose lace", blurb: "Rich red with soft lace and a lace collar",
-      d: { shoulder: "ruffle", neck: "illusion", collar: "lace", waist: "basque", skirt: "petal", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "lace", tech: "embroidery", panels: "none", sparkle: "cascade", stone: "clear",
+    { id: "roselace", name: "Rose lace", blurb: "Rich red, soft lace and a pearl Queen collar",
+      d: { shoulder: "none", neck: "v", collar: "queen", waist: "basque", skirt: "petal", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "lace", tech: "embroidery", panels: "none", sparkle: "cascade", stone: "clear",
         c: { bodice: "#9e1b2a", skirt: "#b3202f", panel: "#7a1e33", motif: "#fbe9ec", detail: "#ffffff", trim: "#fbe9ec", sleeve: "#9e1b2a", collar: "#fff7f4", lining: "#f4d6db", crystal: "#ffffff" } } },
     { id: "emerald", name: "Emerald knot", blurb: "Kelly green, white Celtic knotwork, lace collar",
       d: { shoulder: "none", neck: "round", collar: "lace", waist: "natural", skirt: "pleats", sleeves: "solid", fabric: "velvet", skirtFabric: "velvet", motif: "celtic", tech: "embroidery", panels: "centre", sparkle: "accents", stone: "clear",
@@ -83,8 +91,8 @@
     { id: "golden", name: "Golden hour", blurb: "Ivory and gold, filigree that drips from the bodice",
       d: { shoulder: "pleats", neck: "sweetheart", collar: "pleats", waist: "basque", skirt: "puff", sleeves: "puff", fabric: "satin", skirtFabric: "metallic", motif: "scroll", tech: "both", panels: "yoke", sparkle: "cascade", stone: "tinted",
         c: { bodice: "#f6efe0", skirt: "#d9b35b", panel: "#f6efe0", motif: "#c99a2e", detail: "#fff3c4", trim: "#c99a2e", sleeve: "#f6efe0", collar: "#e7c76f", lining: "#f6efe0", crystal: "#ffe7a3" } } },
-    { id: "phoenix", name: "Phoenix", blurb: "Black velvet bodice, flame ombré skirt, gold flames",
-      d: { shoulder: "crystal", neck: "high", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "ombre", motif: "flame", tech: "both", panels: "none", sparkle: "hem", stone: "tinted",
+    { id: "phoenix", name: "Phoenix", blurb: "Black velvet, a pearl Queen collar, flame ombré skirt",
+      d: { shoulder: "crystal", neck: "v", collar: "queen", waist: "v", skirt: "aline", sleeves: "long", sleeveFab: "sheer", fabric: "velvet", skirtFabric: "ombre", motif: "flame", tech: "both", panels: "none", sparkle: "hem", stone: "tinted",
         c: { bodice: "#17151a", skirt: "#ffb020", panel: "#c81d25", motif: "#ffd35a", detail: "#ff6a1a", trim: "#e3a92b", sleeve: "#17151a", collar: "#e3a92b", lining: "#c81d25", crystal: "#ffd27a" } } },
     { id: "starlight", name: "Starlight", blurb: "Navy velvet, crystal stars and a crystal cage",
       d: { shoulder: "cape", neck: "illusion", collar: "none", waist: "v", skirt: "tulle", sleeves: "cage", fabric: "velvet", skirtFabric: "glitter", motif: "star", tech: "crystal", panels: "none", sparkle: "cage", stone: "ab",
@@ -225,6 +233,7 @@
       <linearGradient id="${u}side" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity=".05"/><stop offset=".42" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
       <linearGradient id="${u}shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset=".78" stop-color="#fff" stop-opacity="0"/></linearGradient>
       <linearGradient id="${u}vert" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+      <radialGradient id="${u}pearl" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fbf7ee"/><stop offset=".8" stop-color="#ddd6c8"/><stop offset="1" stop-color="#a9a194"/></radialGradient>
       <radialGradient id="${u}puffhi" cx=".42" cy=".3" r=".65"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient>
       <filter id="${u}nap" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     </defs>`;
@@ -537,11 +546,43 @@
     }
   }
 
+  // The Queen collar: a tall, stand-up fan collar behind the neck, edged with pearls (worn over a V neck).
+  function queenCollar(d, G, u) {
+    const C = d.c, c = C.collar, { shY, hr, nW } = G;
+    const H = hr * 0.72, W = hr * 1.0, b = nW * 1.25, y0 = shY - 1;
+    const cub = (p0, p1, p2, p3, t) => { const m = 1 - t; return [0, 1].map((i) => m * m * m * p0[i] + 3 * m * m * t * p1[i] + 3 * m * t * t * p2[i] + t * t * t * p3[i]); };
+    // Left side up, a scalloped top edge across, right side down.
+    const L = [[100 - b, y0], [100 - W * 0.75, y0 - H * 0.35], [100 - W * 1.08, y0 - H * 0.8], [100 - W, y0 - H]];
+    const R = L.map(([x, y]) => [200 - x, y]).reverse();
+    const topY = (x) => y0 - H - Math.pow(1 - Math.abs(x - 100) / W, 0.6) * H * 0.28;
+    const edge = [];
+    for (let i = 0; i <= 10; i++) edge.push(cub(L[0], L[1], L[2], L[3], i / 10));
+    for (let i = 1; i < 24; i++) { const x = 100 - W + (2 * W * i) / 24; edge.push([x, topY(x)]); }
+    for (let i = 0; i <= 10; i++) edge.push(cub(R[0], R[1], R[2], R[3], i / 10));
+    const outline = "M" + edge.map(([x, y]) => P2(x, y)).join("L") + "Z";
+    const id = u + "qc";
+    let rays = ""; for (let i = 0; i <= 16; i++) { const x = 100 - W + (2 * W * i) / 16; rays += `M100 ${F(y0 + 4)}L${P2(x, topY(x))}`; }
+    let s = `<clipPath id="${id}"><path d="${outline}"/></clipPath>
+      <path d="${outline}" fill="${c}"/>
+      <g clip-path="url(#${id})"><path d="${outline}" fill="url(#${u}lace)" opacity=".55"/><path d="${rays}" stroke="${shade(c, -0.3)}" stroke-width=".45" fill="none" opacity=".7"/>
+      <ellipse cx="100" cy="${F(y0)}" rx="${F(W * 0.75)}" ry="${F(H * 0.55)}" fill="#000" opacity=".16"/>
+      <path d="${outline}" fill="url(#${u}side)"/></g>
+      <path d="${outline}" fill="none" stroke="${shade(c, -0.4)}" stroke-width=".5"/>`;
+    // Pearls: big ones along the edge, a row of smaller ones just inside.
+    const along = (pts, step) => { const out = []; let acc = step; for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by] = pts[i]; const L1 = Math.hypot(bx - ax, by - ay); let t = 0; while (acc <= L1 - t) { t += acc; out.push([ax + (bx - ax) * (t / L1), ay + (by - ay) * (t / L1)]); acc = step; } acc -= L1 - t; } return out; };
+    const rim = edge.slice(0, -1);
+    const inner = rim.map(([x, y]) => { const dx = 100 - x, dy = y0 + 2 - y, l = Math.hypot(dx, dy) || 1; return [x + (dx / l) * 3.2, y + (dy / l) * 3.2]; });
+    s += along(rim, 2.7).map(([x, y]) => pearl(x, y, 1.35, u)).join("") + along(inner, 2.1).map(([x, y]) => pearl(x, y, 0.8, u)).join("");
+    return s;
+  }
+  function pearl(x, y, r, u) { return `<circle cx="${F(x)}" cy="${F(y)}" r="${F(r + 0.2)}" fill="#000" opacity=".18"/><circle cx="${F(x)}" cy="${F(y)}" r="${F(r)}" fill="url(#${u}pearl)"/>`; }
+
   // Behind the dancer: the back of a tulle skirt.
   function back(look, g) {
-    const d = full(look); if (d.skirt !== "tulle") return "";
-    const G = geo(d, g);
-    return `<path d="M${P2(100 - G.bww, G.wSeam)}L${P2(100 - G.hemW * 1.12, G.hem - 8)}Q100 ${F(G.hem - 2)} ${P2(100 + G.hemW * 1.12, G.hem - 8)}L${P2(100 + G.bww, G.wSeam)}Z" fill="${shade(d.c.skirt, -0.25)}" opacity=".55"/>`;
+    const d = full(look); const G = geo(d, g);
+    const q = d.collar === "queen" ? queenCollar(d, G, g.u + "d") : "";
+    if (d.skirt !== "tulle") return q;
+    return q + `<path d="M${P2(100 - G.bww, G.wSeam)}L${P2(100 - G.hemW * 1.12, G.hem - 8)}Q100 ${F(G.hem - 2)} ${P2(100 + G.hemW * 1.12, G.hem - 8)}L${P2(100 + G.bww, G.wSeam)}Z" fill="${shade(d.c.skirt, -0.25)}" opacity=".55"/>`;
   }
 
   function art(look, g) {
@@ -585,6 +626,7 @@
     if (d.neck === "keyhole") front.push(`<path d="M100 ${F(shY + 4)}C${P2(104, shY + 8)} ${P2(103.5, shY + 16)} 100 ${F(shY + 18)}C${P2(96.5, shY + 16)} ${P2(96, shY + 8)} 100 ${F(shY + 4)}Z" fill="${skin}" stroke="${C.trim}" stroke-width="1.2"/>` + (d.sparkle !== "none" ? stoneLine(`M100 ${F(shY + 4)}C${P2(104, shY + 8)} ${P2(103.5, shY + 16)} 100 ${F(shY + 18)}C${P2(96.5, shY + 16)} ${P2(96, shY + 8)} 100 ${F(shY + 4)}`, d, 0.8, 1.4) : ""));
     if (d.neck === "high") front.push(`<path d="M${P2(100 - nW * 0.92, shY - 3)}L${P2(100 - nW * 0.85, shY - 10)}Q100 ${F(shY - 7)} ${P2(100 + nW * 0.85, shY - 10)}L${P2(100 + nW * 0.92, shY - 3)}Q100 ${F(shY)} ${P2(100 - nW * 0.92, shY - 3)}Z" fill="${C.collar}" stroke="${shade(C.collar, -0.35)}" stroke-width=".6"/>` + (d.sparkle !== "none" || d.collar === "crystal" ? stoneLine(`M${P2(100 - nW * 0.85, shY - 6)}Q100 ${F(shY - 3)} ${P2(100 + nW * 0.85, shY - 6)}`, d, 1.2, 1.7) : ""));
     front.push(collar(d, G, u));
+    if (d.collar === "queen") front.push(neckPts(d, G, 14).map(([x, y]) => pearl(x, y + 1.2, 0.95, u)).join(""));
 
     // ---- the skirt ----
     const so = skirtOutline(d, G);
@@ -737,20 +779,21 @@
     };
     const piping = () => out.push(`<path d="M${P2(x0 - armW - 1, shY + 7)}Q${P2(x0, shY + 3)} ${P2(x0 + armW + 1, shY + 7)}" stroke="${C.trim}" stroke-width="1.5" fill="none"/>`);
     const fab = fabric(u + "lf" + (s > 0 ? "r" : "l"), d.fabric === "ombre" ? "satin" : d.fabric, C.sleeve, C.sleeve);
+    // The long part of the sleeve in its fabric: solid (the bodice fabric), sheer, or a fine net.
+    const longArm = d.sleeves === "long" || d.sleeves === "puff";
+    const fillSleeve = (p) => {
+      if (d.sleeveFab === "solid") { out.push(fab.defs + cloth(p, fab, u, ` stroke="${shade(C.sleeve, -0.4)}" stroke-width=".5"`)); return; }
+      if (d.sleeveFab === "sheer") { sheerFill(p, d.sparkle === "none" || !longArm ? 0 : 14); return; }
+      const id = `${u}net${s > 0 ? "r" : "l"}`; let dd = "";
+      for (let k = -14; k <= 40; k++) { const y = shY + k * 2.6; dd += `M${P2(x0 - 16, y - 16)}L${P2(x0 + 16, y + 16)}M${P2(x0 + 16, y - 16)}L${P2(x0 - 16, y + 16)}`; }
+      out.push(`<clipPath id="${id}"><path d="${p}"/></clipPath><path d="${p}" fill="${C.sleeve}" fill-opacity=".12"/>
+        <g clip-path="url(#${id})"><path d="${dd}" stroke="${shade(C.sleeve, -0.45)}" stroke-width=".55" fill="none" opacity=".55"/><path d="${dd}" stroke="${C.sleeve}" stroke-width=".35" fill="none" opacity=".9"/></g>
+        <path d="${p}" fill="none" stroke="${shade(C.sleeve, -0.3)}" stroke-width=".5"/>`);
+      if (d.sparkle !== "none" && longArm) { const R = rng(s > 0 ? 31 : 32); const pts = []; for (let i = 0; i < 9; i++) { const y = shY + 6 + (longEnd - shY - 10) * R(); pts.push([at(y) + (R() * 2 - 1) * armW * 0.7, y, 0.45 + R() * 0.35]); } out.push(stones(pts, d, u, false)); }
+    };
     switch (d.sleeves) {
-      case "solid": { const p = shape(longEnd, armW * 0.95); out.push(fab.defs + cloth(p, fab, u)); cuff(longEnd, armW * 0.95); piping(); break; }
-      case "sheer": { sheerFill(shape(longEnd, armW * 0.95), 16); cuff(longEnd, armW * 0.95); piping(); break; }
-      case "cage": {
-        const p = shape(longEnd, armW * 0.95); sheerFill(p, 0);
-        out.push(`<clipPath id="${u}cg${s > 0 ? "r" : "l"}"><path d="${p}"/></clipPath>`);
-        let dd = "", pts = [];
-        for (let k = -6; k <= 12; k++) { const y = shY + k * 6; dd += `M${P2(x0 - 14, y - 7)}L${P2(x0 + 14, y + 7)}M${P2(x0 + 14, y - 7)}L${P2(x0 - 14, y + 7)}`; }
-        for (let k = 0; k <= 30; k++) { const y = shY + 2 + k * 3.5; if (y > longEnd - 6) break; const cx = at(y); [-1, 0, 1].forEach((j) => { if ((k + j) % 2 === 0) pts.push([cx + j * armW * 0.6, y, j === 0 && k % 4 === 0 ? 1.1 : 0.7]); }); }
-        out.push(`<g clip-path="url(#${u}cg${s > 0 ? "r" : "l"})"><path d="${dd}" stroke="${C.trim}" stroke-width=".35" fill="none" opacity=".8" transform="translate(0 0)"/>${stones(pts, d, u, false)}</g>`);
-        cuff(longEnd, armW * 0.95); piping(); break;
-      }
       case "puff": {
-        sheerFill(shape(longEnd, armW * 0.95), 12); cuff(longEnd, armW * 0.95);
+        fillSleeve(shape(longEnd, armW * 0.95)); cuff(longEnd, armW * 0.95);
         const pw = armW * 1.7, py = shY + 8;
         const pp = `M${P2(x0 - armW - 1, shY + 1)}C${P2(x0 - pw, shY - 7)} ${P2(x0 - pw * 1.12, py + 8)} ${P2(x0 - armW * 0.9, shY + 18)}Q${P2(x0, shY + 21)} ${P2(x0 + armW * 0.9, shY + 18)}C${P2(x0 + pw * 1.12, py + 8)} ${P2(x0 + pw, shY - 7)} ${P2(x0 + armW + 1, shY + 1)}Q${P2(x0, shY - 8)} ${P2(x0 - armW - 1, shY + 1)}Z`;
         out.push(fab.defs + cloth(pp, fab, u, ` stroke="${shade(C.sleeve, -0.4)}" stroke-width=".5"`));
@@ -763,7 +806,7 @@
         const end = shY + (handY - shY) * 0.72, wE = armW * 1.55;
         const p = `M${P2(x0 - armW - 1, shY + 6)}Q${P2(x0 - armW - 1, shY - 5)} ${P2(x0, shY - 4)}Q${P2(x0 + armW + 1, shY - 5)} ${P2(x0 + armW + 1, shY + 6)}L${P2(at(end - 12) + armW * 0.9, end - 12)}Q${P2(at(end) + wE * 0.7, end - 6)} ${P2(at(end) + wE, end)}L${P2(at(end) - wE, end)}Q${P2(at(end) - wE * 0.7, end - 6)} ${P2(at(end - 12) - armW * 0.9, end - 12)}Z`;
         out.push(`<ellipse cx="${F(at(end))}" cy="${F(end)}" rx="${F(wE)}" ry="2.2" fill="${C.lining}"/>`);
-        out.push(fab.defs + cloth(p, fab, u, ` stroke="${shade(C.sleeve, -0.4)}" stroke-width=".5"`));
+        fillSleeve(p);
         const hb = `M${P2(at(end) - wE, end)}Q${P2(at(end), end + 2.4)} ${P2(at(end) + wE, end)}`;
         out.push(`<path d="${hb}" stroke="${C.trim}" stroke-width="2" fill="none"/>`);
         if (d.sparkle !== "none") out.push(stoneLine(`M${P2(at(end - 2) - wE * 0.85, end - 2)}Q${P2(at(end), end + 0.4)} ${P2(at(end - 2) + wE * 0.85, end - 2)}`, d, 1, 1.6));
@@ -772,12 +815,13 @@
       case "cap": {
         const end = shY + 17;
         const p = `M${P2(x0 - armW - 2, shY + 6)}Q${P2(x0 - armW - 2, shY - 6)} ${P2(x0, shY - 5)}Q${P2(x0 + armW + 2, shY - 6)} ${P2(x0 + armW + 2, shY + 6)}L${P2(at(end) + armW * 1.15, end)}Q${P2(at(end), end + 3)} ${P2(at(end) - armW * 1.15, end)}Z`;
-        out.push(fab.defs + cloth(p, fab, u, ` stroke="${shade(C.sleeve, -0.4)}" stroke-width=".5"`));
+        fillSleeve(p);
         const hb = `M${P2(at(end) - armW * 1.15, end)}Q${P2(at(end), end + 3)} ${P2(at(end) + armW * 1.15, end)}`;
         out.push(`<path d="${hb}" stroke="${C.trim}" stroke-width="1.8" fill="none"/>`);
         if (d.sparkle !== "none") out.push(stoneLine(hb, d, 1, 1.6));
         break;
       }
+      default: { fillSleeve(shape(longEnd, armW * 0.95)); cuff(longEnd, armW * 0.95); piping(); }
     }
     out.push(shoulderArt(d, a, u));
     return out.join("");
@@ -862,10 +906,11 @@
       let panel = "";
       if (tab === "looks") panel = `<p class="small muted" style="margin-top:0">Start from a finished look, then change anything.</p>
         <div class="ds-looks">${LOOKS.map((l, i) => `<button type="button" class="ds-look" data-ds="look" data-v="${l.id}"><span class="ds-look-art">${H.draw(av, { uid: "l" + i, body: H.bodyOf(dn), design: full(l.d), crop: true, label: l.name })}</span><strong>${e(l.name)}</strong><span class="small muted">${e(l.blurb)}</span></button>`).join("")}</div>`;
-      else if (tab === "collar") panel = `<h3>Neckline</h3>${chips(NECKS, "neck", d.neck)}<h3>Collar</h3>${chips(COLLARS, "collar", d.collar)}`;
+      else if (tab === "collar") panel = `<h3>Collar</h3>${chips(COLLARS, "collar", d.collar)}` + (d.collar === "queen"
+        ? `<p class="small muted">The Queen collar stands up behind the neck, edged with pearls, over a V neck.</p>` : `<h3>Neckline</h3>${chips(NECKS, "neck", d.neck)}`);
       else if (tab === "shoulders") panel = `<h3>Shoulder details</h3>${chips(SHOULDERS, "shoulder", d.shoulder)}<h3>Bodice fabric</h3>${chips(FABRICS, "fabric", d.fabric)}
         ${d.fabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
-      else if (tab === "sleeves") panel = `<h3>Sleeves</h3>${chips(SLEEVES, "sleeves", d.sleeves)}<p class="small muted">Sleeves are made in the bodice fabric. Their colour is under Colours.</p>`;
+      else if (tab === "sleeves") panel = `<h3>Sleeve fabric</h3>${chips(SLEEVE_FABS, "sleeveFab", d.sleeveFab)}<h3>Sleeve shape</h3>${chips(SLEEVES, "sleeves", d.sleeves)}<p class="small muted">Solid sleeves are made in the bodice fabric. The sleeve colour is under Colours.</p>`;
       else if (tab === "skirt") panel = `<h3>Waist</h3>${chips(WAISTS, "waist", d.waist)}<h3>Skirt</h3>${chips(SKIRTS, "skirt", d.skirt)}<h3>Skirt fabric</h3>${chips(FABRICS, "skirtFabric", d.skirtFabric)}
         ${d.skirtFabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
       else if (tab === "designs") panel = `<h3>Designs</h3>${chips(MOTIFS, "motif", d.motif)}<h3>Made with</h3>${chips(TECHS, "tech", d.tech)}<h3>Colour panels</h3>${chips(PANELS, "panels", d.panels)}
@@ -921,7 +966,7 @@
       const p = (a) => a[Math.floor(Math.random() * a.length)].id;
       const st = STORIES[Math.floor(Math.random() * STORIES.length)];
       const c = {}; PART_IDS.forEach((k, i) => { c[k] = st.c[i]; });
-      return full({ neck: p(NECKS), collar: p(COLLARS), shoulder: p(SHOULDERS), waist: p(WAISTS), skirt: p(SKIRTS), sleeves: p(SLEEVES), fabric: p(FABRICS.slice(0, 5)), skirtFabric: p(FABRICS),
+      return full({ neck: p(NECKS), collar: p(COLLARS), shoulder: p(SHOULDERS), waist: p(WAISTS), skirt: p(SKIRTS), sleeves: p(SLEEVES), sleeveFab: p(SLEEVE_FABS), fabric: p(FABRICS.slice(0, 5)), skirtFabric: p(FABRICS),
         motif: p(MOTIFS.slice(0, -1)), tech: p(TECHS), panels: p(PANELS), sparkle: p(SPARKLES.slice(1)), stone: p(STONES), c });
     }
 
@@ -973,5 +1018,5 @@
     A.ext.studio = screen;
   }
 
-  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, FABRICS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
+  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, SLEEVE_FABS, FABRICS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
 })();
