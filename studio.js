@@ -47,20 +47,27 @@
     { id: "metallic", name: "Metallic" }, { id: "glitter", name: "Glitter" }, { id: "ombre", name: "Ombré fade" }];
   const MOTIFS = [{ id: "celtic", name: "Celtic knots" }, { id: "spiral", name: "Celtic spirals" }, { id: "floral", name: "Roses and vines" },
     { id: "feather", name: "Feathers" }, { id: "flame", name: "Flames" }, { id: "star", name: "Stars" }, { id: "heart", name: "Hearts" },
-    { id: "butterfly", name: "Butterflies" }, { id: "geo", name: "Art deco" }, { id: "lace", name: "Lace overlay" }, { id: "scroll", name: "Filigree scrolls" }, { id: "none", name: "No designs" }];
+    { id: "butterfly", name: "Butterflies" }, { id: "shamrock", name: "Shamrocks" }, { id: "geo", name: "Art deco" }, { id: "lace", name: "Lace overlay" }, { id: "scroll", name: "Filigree scrolls" }, { id: "none", name: "No designs" }];
   const TECHS = [{ id: "applique", name: "Appliqué" }, { id: "embroidery", name: "Embroidery" }, { id: "crystal", name: "Crystal outline" }, { id: "both", name: "Appliqué and crystals" }];
   const PANELS = [{ id: "none", name: "No panels" }, { id: "centre", name: "Centre panel" }, { id: "trio", name: "Three panels" }, { id: "sides", name: "Side panels" },
-    { id: "sash", name: "Diagonal sash" }, { id: "yoke", name: "Yoke and hem band" }];
+    { id: "sash", name: "Diagonal sash" }, { id: "yoke", name: "Yoke and hem band" }, { id: "chevron", name: "Colour V stripes" }];
+  // Along the hem, the centre piece and where it goes (Shannon, Dec 2).
+  const BORDERS = [{ id: "none", name: "Nothing" }, { id: "knots", name: "Celtic knot band" }, { id: "roses", name: "Roses" }, { id: "shamrocks", name: "Shamrocks" },
+    { id: "vine", name: "Leafy vine" }, { id: "hearts", name: "Hearts" }];
+  const EMBLEMS = [{ id: "none", name: "None" }, { id: "provinces", name: "Four provinces" }, { id: "harp", name: "Harp" }, { id: "claddagh", name: "Claddagh" },
+    { id: "brigid", name: "St Brigid's cross" }, { id: "tara", name: "Tara brooch" }, { id: "cross", name: "Celtic cross" }, { id: "shamrock", name: "Shamrock" }];
+  const EMBLEM_AT = [{ id: "chest", name: "Centre of the chest" }, { id: "shoulder", name: "Left shoulder" }, { id: "skirt", name: "Front of the skirt" }];
+  const EMBLEM_COLS = [{ id: "heraldic", name: "Province colours" }, { id: "dress", name: "My dress colours" }];
   const SPARKLES = [{ id: "none", name: "No crystals" }, { id: "accents", name: "Collar, cuffs and hem" }, { id: "cascade", name: "Waterfall from the waist" },
     { id: "hem", name: "Rising from the hem" }, { id: "allover", name: "All over" }, { id: "cage", name: "Crystal cage" }];
   const STONES = [{ id: "clear", name: "Clear" }, { id: "ab", name: "AB rainbow" }, { id: "tinted", name: "Coloured" }];
   const PARTS = [{ id: "bodice", name: "Bodice" }, { id: "skirt", name: "Skirt" }, { id: "panel", name: "Panels" }, { id: "motif", name: "Designs" },
-    { id: "detail", name: "Design details" }, { id: "trim", name: "Trim and edges" }, { id: "sleeve", name: "Sleeves" }, { id: "collar", name: "Collar" },
+    { id: "detail", name: "Design details" }, { id: "panel2", name: "Second panel" }, { id: "trim", name: "Trim and edges" }, { id: "sleeve", name: "Sleeves" }, { id: "collar", name: "Collar" },
     { id: "lining", name: "Underskirt" }, { id: "crystal", name: "Crystals" }];
 
   const BASE = { neck: "sweetheart", collar: "ruffle", shoulder: "none", waist: "v", skirt: "aline", sleeves: "long", sleeveFab: "sheer", fabric: "satin", skirtFabric: "satin",
-    motif: "celtic", tech: "applique", panels: "centre", sparkle: "cascade", stone: "ab",
-    c: { bodice: "#024445", skirt: "#024445", panel: "#f3836e", motif: "#f7d27a", detail: "#ffffff", trim: "#f3836e", sleeve: "#024445", collar: "#ffffff", lining: "#f3836e", crystal: "#ffffff" } };
+    motif: "celtic", tech: "applique", panels: "centre", sparkle: "cascade", stone: "ab", border: "none", emblem: "none", emblemAt: "chest", emblemCol: "heraldic",
+    c: { bodice: "#024445", skirt: "#024445", panel: "#f3836e", motif: "#f7d27a", detail: "#ffffff", panel2: "#f7d27a", trim: "#f3836e", sleeve: "#024445", collar: "#ffffff", lining: "#f3836e", crystal: "#ffffff" } };
   function full(d) {
     const look0 = d || {};
     d = Object.assign({}, BASE, look0);
@@ -71,11 +78,25 @@
     if (!SLEEVE_FABS.some((x) => x.id === d.sleeveFab)) d.sleeveFab = "sheer";
     if (d.collar === "queen") d.neck = "v"; d.c = Object.assign({}, BASE.c, (d && d.c) || {});
     Object.keys(d.c).forEach((k) => { d.c[k] = okHex(d.c[k]) || BASE.c[k]; });
+    // A design from before the second panel colour gets its trim colour there.
+    if (!(look0.c && okHex(look0.c.panel2))) d.c.panel2 = d.c.trim;
     return d;
   }
 
   // Finished looks to start from. Ideas from the 2023-2026 solo dress trends, not copies of any dress.
   const LOOKS = [
+    { id: "provinces", name: "Four provinces", blurb: "Emerald velvet, colour V stripes, the four provinces on the skirt, a knotwork hem",
+      d: { shoulder: "none", neck: "round", collar: "crystal", waist: "v", skirt: "aline", sleeves: "long", sleeveFab: "solid", fabric: "velvet", skirtFabric: "satin", motif: "none", tech: "both", panels: "chevron", sparkle: "accents", stone: "clear",
+        border: "knots", emblem: "provinces", emblemAt: "skirt", emblemCol: "heraldic",
+        c: { bodice: "#0b3d2a", skirt: "#0e5a3c", panel: "#f4f1e6", panel2: "#d4a73a", motif: "#d4a73a", detail: "#ffffff", trim: "#d4a73a", sleeve: "#0b3d2a", collar: "#f4f1e6", lining: "#d4a73a", crystal: "#ffffff" } } },
+    { id: "shamrockrose", name: "Shamrock garden", blurb: "Ivory satin, shamrocks all over, roses round the hem, a Claddagh on the chest",
+      d: { shoulder: "florals", neck: "sweetheart", collar: "ruffle", waist: "v", skirt: "pleats", sleeves: "long", sleeveFab: "sheer", fabric: "satin", skirtFabric: "satin", motif: "shamrock", tech: "applique", panels: "none", sparkle: "cascade", stone: "clear",
+        border: "roses", emblem: "claddagh", emblemAt: "chest", emblemCol: "dress",
+        c: { bodice: "#f7f5ee", skirt: "#f7f5ee", panel: "#1f8a4c", panel2: "#f3836e", motif: "#1f8a4c", detail: "#f3836e", trim: "#1f8a4c", sleeve: "#f7f5ee", collar: "#1f8a4c", lining: "#1f8a4c", crystal: "#ffffff" } } },
+    { id: "neonv", name: "Neon V", blurb: "Black with bold coral and pink V stripes and a crystal harp",
+      d: { shoulder: "none", neck: "v", collar: "none", waist: "basque", skirt: "aline", sleeves: "long", sleeveFab: "net", fabric: "velvet", skirtFabric: "satin", motif: "none", tech: "both", panels: "chevron", sparkle: "allover", stone: "ab",
+        border: "none", emblem: "harp", emblemAt: "chest", emblemCol: "dress",
+        c: { bodice: "#141418", skirt: "#141418", panel: "#ff5a3c", panel2: "#ff2e8a", motif: "#ffd23f", detail: "#ffd23f", trim: "#ffffff", sleeve: "#141418", collar: "#ffffff", lining: "#ff2e8a", crystal: "#ffffff" } } },
     { id: "midnight", name: "Midnight AB", blurb: "Black velvet, big rainbow AB stones on the collar, cuffs and hem",
       d: { shoulder: "crystal", neck: "round", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "scroll", tech: "crystal", panels: "none", sparkle: "accents", stone: "ab",
         c: { bodice: "#141418", skirt: "#18181d", panel: "#26262e", motif: "#c9ced6", detail: "#ffffff", trim: "#2a2a33", sleeve: "#1b1b1f", collar: "#ffffff", lining: "#1b1b1f", crystal: "#ffffff" } } },
@@ -127,7 +148,7 @@
     { name: "Orange and navy", c: ["#1d2b57", "#ef7d22", "#1d2b57", "#ef7d22", "#ffffff", "#ef7d22", "#1d2b57", "#ef7d22", "#1d2b57", "#ffe0b0"] },
     { name: "Pocket green", c: ["#024445", "#024445", "#f3836e", "#f7d27a", "#ffffff", "#f3836e", "#024445", "#ffffff", "#f3836e", "#ffffff"] }
   ];
-  const PART_IDS = PARTS.map((p) => p.id);
+  const PART_IDS = PARTS.map((p) => p.id).filter((id) => id !== "panel2"); // colour stories list the other ten in this order
   // Quick colours under the colour picker, from soft to neon.
   const QUICK = ["#ffffff", "#f6efe0", "#c9ced6", "#8a8f98", "#1b1b1f", "#d4a93a", "#e0b43a", "#b87333", "#cf2630", "#8e1626", "#ff5a4e", "#f3836e", "#ef7d22",
     "#ffb020", "#ffe14d", "#c6f432", "#9ad13b", "#2f9e44", "#0c7a3c", "#024445", "#0f7c7d", "#2cc3c0", "#8cc8ee", "#1f49d6", "#1d2b57", "#6a3aa8", "#b597e0", "#e6337f", "#f4a7c6", "#ff3fd8"];
@@ -351,6 +372,143 @@
     return band.map((it) => Object.assign({}, it, { d: it.d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g, (m, c, a, b) => `${c}${F(x + Number(b))} ${a}`) }));
   }
 
+  // A shamrock: three heart-shaped leaves round a centre, and a little stem.
+  function shamrock(cx, cy, r, ang) {
+    const out = []; const a0 = ((ang || 0) * Math.PI) / 180;
+    const T = (a, px, py) => P2(cx + px * Math.cos(a) - py * Math.sin(a), cy + px * Math.sin(a) + py * Math.cos(a));
+    [0, 1, 2].forEach((k) => { const a = a0 + (k * 2 * Math.PI) / 3; // leaf points to the centre, lobes outward (up when a = 0)
+      out.push({ d: `M${T(a, 0, 0)}C${T(a, -r * 0.75, -r * 0.5)} ${T(a, -r * 0.45, -r * 1.05)} ${T(a, 0, -r * 0.68)}C${T(a, r * 0.45, -r * 1.05)} ${T(a, r * 0.75, -r * 0.5)} ${T(a, 0, 0)}Z`, closed: true }); });
+    out.push({ d: `M${T(a0, 0, 0)}Q${T(a0, r * 0.15, r * 0.6)} ${T(a0, r * 0.45, r * 1.0)}`, w: Math.max(0.5, r * 0.14) });
+    out.push({ d: `M${P2(cx, cy)}m${F(-r * 0.13)} 0a${F(r * 0.13)} ${F(r * 0.13)} 0 1 0 ${F(r * 0.26)} 0a${F(r * 0.13)} ${F(r * 0.13)} 0 1 0 ${F(-r * 0.26)} 0`, closed: true, col: "detail" });
+    return out;
+  }
+  // Emblems, drawn in a box from -1 to 1 around (cx, cy), r = half its size.
+  function harpShape(cx, cy, r, col) {
+    const p = (x, y) => P2(cx + x * r, cy + y * r);
+    let strings = ""; for (let i = 0; i < 6; i++) { const x = -0.3 + i * 0.13, yb = -0.8 + (1.65 * (0.6 - x)) / 1.05; strings += `M${p(x, -0.66 + (x > 0.15 ? -0.08 : 0))}L${p(x, yb)}`; }
+    return [{ d: `M${p(-0.48, -0.55)}L${p(-0.4, 0.85)}`, w: Math.max(0.6, r * 0.16), cord: true, col },
+      { d: `M${p(-0.55, -0.5)}Q${p(-0.1, -1.0)} ${p(0.2, -0.62)}Q${p(0.42, -0.35)} ${p(0.62, -0.82)}`, w: Math.max(0.6, r * 0.14), cord: true, col },
+      { d: `M${p(0.62, -0.82)}L${p(-0.42, 0.86)}`, w: Math.max(0.7, r * 0.2), cord: true, col },
+      { d: strings, ink: true, w: Math.max(0.2, r * 0.035), col: col || "detail" }];
+  }
+  function crownShape(cx, cy, r, col) {
+    const p = (x, y) => P2(cx + x * r, cy + y * r);
+    return [{ d: `M${p(-0.8, 0.55)}L${p(-0.95, -0.45)}L${p(-0.45, 0.05)}L${p(0, -0.7)}L${p(0.45, 0.05)}L${p(0.95, -0.45)}L${p(0.8, 0.55)}Z`, closed: true, col }];
+  }
+  function emblemItems(d, cx, cy, r) {
+    const p = (x, y) => P2(cx + x * r, cy + y * r);
+    const circ = (x, y, rr, col) => ({ d: `M${p(x - rr, y)}a${F(rr * r)} ${F(rr * r)} 0 1 0 ${F(rr * r * 2)} 0a${F(rr * r)} ${F(rr * r)} 0 1 0 ${F(-rr * r * 2)} 0`, closed: true, col });
+    switch (d.emblem) {
+      case "harp": return harpShape(cx, cy, r);
+      case "shamrock": return shamrock(cx, cy - r * 0.12, r * 0.78, 0);
+      case "claddagh": return [
+        { d: `M${p(-0.95, 0.75)}Q${p(-1.0, -0.05)} ${p(-0.42, -0.2)}M${p(0.95, 0.75)}Q${p(1.0, -0.05)} ${p(0.42, -0.2)}`, w: Math.max(0.7, r * 0.2), cord: true, col: "detail" },
+        { d: heart(cx, cy + r * 0.12, r * 0.55), closed: true },
+        { d: `M${p(-0.42, -0.34)}L${p(-0.5, -0.82)}L${p(-0.22, -0.58)}L${p(0, -0.92)}L${p(0.22, -0.58)}L${p(0.5, -0.82)}L${p(0.42, -0.34)}Z`, closed: true, col: "detail" }];
+      case "brigid": {
+        const out = []; for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2, R = (x, y) => P2(cx + (x * Math.cos(a) - y * Math.sin(a)) * r, cy + (x * Math.sin(a) + y * Math.cos(a)) * r);
+          out.push({ d: `M${R(-0.28, -0.3)}L${R(0.98, -0.3)}L${R(0.98, -0.06)}L${R(-0.28, -0.06)}Z`, closed: true });
+          out.push({ d: `M${R(0.72, -0.36)}L${R(0.72, 0)}M${R(0.8, -0.36)}L${R(0.8, 0)}`, ink: true, w: Math.max(0.3, r * 0.06), col: "detail" }); }
+        out.push({ d: `M${p(-0.3, -0.3)}L${p(0.3, -0.3)}L${p(0.3, 0.3)}L${p(-0.3, 0.3)}Z`, closed: true, col: "detail" });
+        return out;
+      }
+      case "tara": return [
+        { d: `M${p(-0.95, 0.95)}L${p(0.8, -0.8)}`, w: Math.max(0.6, r * 0.12), cord: true, col: "detail" },
+        { d: `M${p(-0.72, 0)}a${F(r * 0.72)} ${F(r * 0.72)} 0 1 0 ${F(r * 1.44)} 0a${F(r * 0.72)} ${F(r * 0.72)} 0 1 0 ${F(-r * 1.44)} 0`, w: Math.max(0.9, r * 0.24), cord: true },
+        ...triquetra(cx, cy, r * 0.32), circ(0, -0.72, 0.13, "detail"), circ(0.72, 0, 0.13, "detail"), circ(0, 0.72, 0.13, "detail"), circ(-0.72, 0, 0.13, "detail")];
+      case "cross": return [
+        { d: `M${p(-0.16, -1)}L${p(0.16, -1)}L${p(0.16, -0.5)}L${p(0.62, -0.5)}L${p(0.62, -0.2)}L${p(0.16, -0.2)}L${p(0.16, 1.05)}L${p(-0.16, 1.05)}L${p(-0.16, -0.2)}L${p(-0.62, -0.2)}L${p(-0.62, -0.5)}L${p(-0.16, -0.5)}Z`, closed: true },
+        { d: `M${p(-0.42, -0.35)}a${F(r * 0.42)} ${F(r * 0.42)} 0 1 0 ${F(r * 0.84)} 0a${F(r * 0.42)} ${F(r * 0.42)} 0 1 0 ${F(-r * 0.84)} 0`, w: Math.max(0.6, r * 0.12), cord: true, col: "detail" },
+        circ(0, -0.35, 0.12, "detail")];
+      default: return [];
+    }
+  }
+  // The four provinces of Ireland on a quartered shield: Leinster (harp), Ulster (red hand),
+  // Munster (three crowns) and Connacht (half eagle and sword).
+  function provinces(d, cx, cy, r, u) {
+    const her = d.emblemCol !== "dress", C = d.c;
+    const p = (x, y) => P2(cx + x * r, cy + y * r);
+    const shield = `M${p(-0.85, -0.95)}H${F(cx + 0.85 * r)}V${F(cy + 0.1 * r)}Q${p(0.85, 0.78)} ${p(0, 1.08)}Q${p(-0.85, 0.78)} ${p(-0.85, 0.1)}Z`;
+    const q = [[-0.85, -0.95], [0, -0.95], [-0.85, 0.06], [0, 0.06]];
+    const bg = her ? ["#1f7a3a", "#f2c230", "#1d4f9c", "#1d4f9c"] : [C.panel, C.panel2, C.panel2, C.panel];
+    const ink = her ? ["#e8b923", "#c8102e", "#e8b923", "#ffffff"] : [C.motif, C.motif, C.motif, C.motif];
+    const id = u + "pv" + Math.round(cx) + Math.round(cy);
+    let s = `<clipPath id="${id}"><path d="${shield}"/></clipPath><g clip-path="url(#${id})">`;
+    q.forEach(([x, y], i) => { s += `<rect x="${F(cx + x * r)}" y="${F(cy + y * r)}" width="${F(0.85 * r)}" height="${F(1.1 * r)}" fill="${bg[i]}"/>`; });
+    if (her) s += `<rect x="${F(cx + 0)}" y="${F(cy + 0.06 * r)}" width="${F(0.42 * r)}" height="${F(1.1 * r)}" fill="#f4f4f4"/>`;
+    s += `<path d="${shield}" fill="url(#${u}side)"/></g>`;
+    const one = (items, col) => paint(items.map((it) => Object.assign({}, it, { fill: col })), Object.assign({}, d, { tech: "applique" }), u);
+    const k = r * 0.42;
+    // Leinster: harp
+    s += one(harpShape(cx - 0.42 * r, cy - 0.42 * r, k * 0.95), ink[0]);
+    // Ulster: red cross with a red hand on a white shield
+    const ux = cx + 0.42 * r, uy = cy - 0.42 * r;
+    if (her) s += `<path d="M${P2(ux - k * 0.9, uy - k * 0.1)}h${F(k * 1.8)}v${F(k * 0.2)}h${F(-k * 1.8)}ZM${P2(ux - k * 0.1, uy - k * 0.95)}v${F(k * 1.9)}h${F(k * 0.2)}v${F(-k * 1.9)}Z" fill="#c8102e"/><circle cx="${F(ux)}" cy="${F(uy)}" r="${F(k * 0.55)}" fill="#fff"/>`;
+    s += one([{ d: `M${P2(ux - k * 0.3, uy + k * 0.42)}L${P2(ux - k * 0.32, uy - k * 0.05)}L${P2(ux + k * 0.3, uy - k * 0.05)}L${P2(ux + k * 0.3, uy + k * 0.42)}Z`, closed: true },
+      { d: `M${P2(ux - k * 0.24, uy - k * 0.05)}L${P2(ux - k * 0.26, uy - k * 0.48)}M${P2(ux - k * 0.08, uy - k * 0.05)}L${P2(ux - k * 0.08, uy - k * 0.56)}M${P2(ux + k * 0.08, uy - k * 0.05)}L${P2(ux + k * 0.08, uy - k * 0.54)}M${P2(ux + k * 0.24, uy - k * 0.05)}L${P2(ux + k * 0.26, uy - k * 0.44)}M${P2(ux - k * 0.3, uy + k * 0.15)}L${P2(ux - k * 0.52, uy - k * 0.08)}`, w: Math.max(0.35, k * 0.13) }], ink[1]);
+    // Munster: three crowns
+    const mx = cx - 0.42 * r, my = cy + 0.5 * r;
+    s += one([...crownShape(mx - k * 0.42, my - k * 0.38, k * 0.32), ...crownShape(mx + k * 0.42, my - k * 0.38, k * 0.32), ...crownShape(mx, my + k * 0.38, k * 0.32)], ink[2]);
+    // Connacht: half an eagle (left) and an arm with a sword (right)
+    const cxx = cx + 0.42 * r, cyy = cy + 0.5 * r;
+    s += one([{ d: `M${P2(cxx, cyy - k * 0.7)}Q${P2(cxx - k * 0.35, cyy - k * 0.75)} ${P2(cxx - k * 0.3, cyy - k * 0.45)}L${P2(cxx - k * 0.85, cyy - k * 0.55)}L${P2(cxx - k * 0.55, cyy - k * 0.2)}L${P2(cxx - k * 0.85, cyy)}L${P2(cxx - k * 0.5, cyy + k * 0.15)}L${P2(cxx - k * 0.7, cyy + k * 0.45)}L${P2(cxx, cyy + k * 0.35)}Z`, closed: true }], her ? "#1b1b1f" : ink[3]);
+    s += one([{ d: `M${P2(cxx + k * 0.42, cyy - k * 0.75)}L${P2(cxx + k * 0.42, cyy + k * 0.45)}M${P2(cxx + k * 0.22, cyy + k * 0.22)}L${P2(cxx + k * 0.62, cyy + k * 0.22)}`, w: Math.max(0.4, k * 0.14) }], ink[3]);
+    s += `<path d="${shield}" fill="none" stroke="${shade(C.trim, -0.35)}" stroke-width="${F(r * 0.16 + 0.35)}"/><path d="${shield}" fill="none" stroke="${C.trim}" stroke-width="${F(r * 0.16)}"/>`;
+    s += `<path d="M${p(0, -0.95)}V${F(cy + 1.06 * r)}M${p(-0.85, 0.06)}H${F(cx + 0.85 * r)}" stroke="${C.trim}" stroke-width="${F(r * 0.07)}"/>`;
+    if (d.sparkle !== "none") s += stoneLine(shield, d, Math.max(0.7, r * 0.07), Math.max(1.2, r * 0.13));
+    return s;
+  }
+  // The centre piece: a little appliqué patch with an emblem, on the chest, left shoulder or skirt.
+  function emblemArt(d, G, u, where) {
+    if (d.emblem === "none" || d.emblemAt !== where) return "";
+    const { shY, wSeam, hem, bw, chestY } = G; const sH = hem - wSeam;
+    // The dancer's left shoulder is on the right as you look at her.
+    const [cx, cy, r] = where === "chest" ? [100, chestY + 1, Math.min(bw * 0.5, 9.5)] : where === "shoulder" ? [100 + bw * 0.48, shY + 17, 4.8] : [100, wSeam + sH * 0.6, Math.min(12.5, sH * 0.28)];
+    if (d.emblem === "provinces") return provinces(d, cx, cy, r, u);
+    const C = d.c, pr = r * 1.12;
+    const ring = `M${P2(cx - pr, cy)}a${F(pr)} ${F(pr)} 0 1 0 ${F(pr * 2)} 0a${F(pr)} ${F(pr)} 0 1 0 ${F(-pr * 2)} 0`;
+    // The patch takes whichever dress colour shows the design best.
+    const patch = [C.panel, C.panel2, where === "skirt" ? C.skirt : C.bodice].sort((a, b) => Math.abs(lum(b) - lum(C.motif)) - Math.abs(lum(a) - lum(C.motif)))[0];
+    let s = `<path d="${ring}" fill="${patch}" stroke="${shade(C.trim, -0.35)}" stroke-width="${F(pr * 0.14 + 0.4)}"/><path d="${ring}" fill="none" stroke="${C.trim}" stroke-width="${F(pr * 0.14)}"/><path d="${ring}" fill="url(#${u}side)"/>`;
+    s += paint(emblemItems(d, cx, cy, r * 0.86), d, u);
+    if (d.sparkle !== "none") s += stoneLine(ring, d, Math.max(0.7, r * 0.07), Math.max(1.2, r * 0.13));
+    return s;
+  }
+  // Along the hem: a band of knots, roses, shamrocks, a vine or hearts.
+  function border(d, G) {
+    const { hemW, hy } = G; const out = []; const y = (x) => hy(x) - 8.5;
+    const W = hemW * 0.97;
+    switch (d.border) {
+      case "knots": {
+        const n = 10; for (let i = 0; i < n; i++) { const x0 = 100 - W + (i * W * 2) / n, x1 = x0 + (W * 2) / n; out.push(...knotBand(x0 + 0.5, x1 - 0.5, y, 1.9, 0.9)); }
+        const rule = (off) => { let dd = ""; for (let x = 100 - W; x <= 100 + W; x += 3) dd += (dd ? "L" : "M") + P2(x, y(x) + off); return dd; };
+        out.push({ d: rule(-3.6) + rule(3.6), w: 0.5, col: "detail" });
+        break;
+      }
+      case "roses": {
+        const n = 9; for (let i = 0; i < n; i++) { const x = 100 - W * 0.92 + (i * W * 1.84) / (n - 1);
+          out.push(...leaf(x - 2.5, y(x) + 0.5, 4.6, 170), ...leaf(x + 2.5, y(x) + 0.5, 4.6, 10)); out.push(...rose(x, y(x) - 0.5, i % 2 ? 2.8 : 3.4)); }
+        break;
+      }
+      case "shamrocks": {
+        const n = 11; for (let i = 0; i < n; i++) { const x = 100 - W * 0.93 + (i * W * 1.86) / (n - 1); out.push(...shamrock(x, y(x) - 0.8, 2.9, i % 2 ? 14 : -14)); }
+        break;
+      }
+      case "vine": {
+        let dd = ""; for (let x = 100 - W; x <= 100 + W; x += 1.5) dd += (dd ? "L" : "M") + P2(x, y(x) + 2 * Math.sin((x - 100) / 4.2));
+        out.push({ d: dd, w: 0.8 });
+        for (let x = 100 - W + 3; x < 100 + W - 2; x += 6.6) { const up = Math.round((x - 100) / 6.6) % 2; out.push(...leaf(x, y(x) + 2 * Math.sin((x - 100) / 4.2), 4.2, up ? -50 : 50, "motif")); }
+        break;
+      }
+      case "hearts": {
+        const n = 13; for (let i = 0; i < n; i++) { const x = 100 - W * 0.94 + (i * W * 1.88) / (n - 1); out.push({ d: heart(x, y(x) - 0.5, i % 2 ? 1.8 : 2.4), closed: true, col: i % 2 ? "detail" : "motif" }); }
+        break;
+      }
+      default: break;
+    }
+    return out;
+  }
+
   // Where each design goes on the skirt and the bodice.
   function motifs(d, G) {
     const { shY, wSeam, hem, at, hy, bw, chestY, seamC, nW } = G;
@@ -363,7 +521,7 @@
         push(sk, quatKnot(100, midY + 1, Math.min(12, sH * 0.24)));
         mirror((s) => push(sk, triquetra(100 + s * at(midY + 4) * 0.6, midY + 4, Math.min(6.5, sH * 0.13))));
         mirror((s) => push(sk, triquetra(100 + s * at(wSeam + sH * 0.3) * 0.34, wSeam + sH * 0.3, Math.min(3.6, sH * 0.08))));
-        for (let i = 0; i < 10; i++) { const x0 = 100 - G.hemW + (i * G.hemW * 2) / 10, x1 = x0 + (G.hemW * 2) / 10; push(sk, knotBand(x0 + 0.5, x1 - 0.5, (x) => hy(x) - 8, 1.9, 0.9)); }
+        if (d.border === "none") for (let i = 0; i < 10; i++) { const x0 = 100 - G.hemW + (i * G.hemW * 2) / 10, x1 = x0 + (G.hemW * 2) / 10; push(sk, knotBand(x0 + 0.5, x1 - 0.5, (x) => hy(x) - 8, 1.9, 0.9)); }
         push(bo, braid(100, neckBottom + 2, seamC - 6, 2.3, 0.9));
         mirror((s) => push(bo, triquetra(100 + s * bw * 0.58, chestY + 3, 4)));
         break;
@@ -423,6 +581,14 @@
         push(bo, butterfly(100 + bw * 0.45, chestY - 2, 5.5, 20)); push(bo, butterfly(100 - bw * 0.38, seamC - 13, 4, -15));
         break;
       }
+      case "shamrock": {
+        // A big shamrock in the middle of the skirt and smaller ones tumbling round it.
+        push(sk, shamrock(100, midY - 2, Math.min(10, sH * 0.22), 0));
+        const R = rng(17); for (let i = 0; i < 14; i++) { const y = wSeam + 5 + R() * (sH - 12), x = 100 + (R() * 2 - 1) * (at(y) - 5); if (Math.hypot(x - 100, y - midY) < 16) continue; push(sk, shamrock(x, y, 2.4 + R() * 2, (R() * 2 - 1) * 35)); }
+        push(bo, shamrock(100, (neckBottom + seamC) / 2 + 1, 5, 0));
+        mirror((s) => { push(bo, shamrock(100 + s * bw * 0.56, chestY - 3, 2.8, s * 20)); push(bo, shamrock(100 + s * bw * 0.4, seamC - 11, 2.2, -s * 15)); });
+        break;
+      }
       case "geo": {
         // Art deco: a fan of rays from the waist and rows of diamonds.
         let rays = ""; for (let i = -6; i <= 6; i++) { const a = Math.PI / 2 + (i / 6) * 1.15; rays += `M${P2(100 + Math.cos(a) * 4, seamC + Math.sin(a) * 4)}L${P2(100 + Math.cos(a) * sH * 1.4, seamC + Math.sin(a) * sH * 1.4)}`; }
@@ -450,7 +616,7 @@
   function paint(items, d, u) {
     const t = d.tech; const out = [];
     items.forEach((it) => {
-      const c = it.col === "detail" ? d.c.detail : d.c.motif, cd = shade(c, lum(c) > 0.75 ? -0.35 : -0.45), cl = shade(c, 0.45);
+      const c = it.fill || (it.col === "detail" ? d.c.detail : d.c.motif), cd = shade(c, lum(c) > 0.75 ? -0.35 : -0.45), cl = shade(c, 0.45);
       const thr = `url(#${u}${it.col === "detail" ? "thD" : "thM"})`;
       const w = it.w || 0.8;
       if (it.ink) { out.push(`<path d="${it.d}" fill="none" stroke="${it.col ? c : shade(d.c.motif, -0.45)}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`); return; }
@@ -525,6 +691,17 @@
       case "trio": return P(wedge(-0.22, 0.22)) + P(wedge(-0.98, -0.7)) + P(wedge(0.7, 0.98));
       case "sides": return P(wedge(-0.92, -0.5)) + P(wedge(0.5, 0.92));
       case "sash": return P(`M${P2(100 + bww * 0.2, wSeam + vDrop * 0.8)}L${P2(100 + bww + 2, wSeam - 1)}L${P2(100 - hemW * 0.2, hem + 8)}L${P2(100 - hemW * 0.75, hem + 8)}Z`);
+      case "chevron": {
+        // V stripes, one inside the other, in the panel and second panel colours.
+        const fab2 = fabric(u + "pf2", d.skirtFabric === "ombre" ? "satin" : d.skirtFabric, d.c.panel2, d.c.panel2);
+        const W = hemW * 1.2, sH = hem - wSeam, depth = sH * 0.55, step = sH * 0.17;
+        const vee = (k) => `M${P2(100 - W, wSeam + k * step - depth * 0.15)}L${P2(100, wSeam + k * step + depth)}L${P2(100 + W, wSeam + k * step - depth * 0.15)}`;
+        let s = fab2.defs;
+        for (let k = 0; k < 4; k++) { const a = vee(k * 1.25), b = vee(k * 1.25 + 0.75);
+          const band = a + `L${P2(100 + W, wSeam + (k * 1.25 + 0.75) * step - depth * 0.15)}L${P2(100, wSeam + (k * 1.25 + 0.75) * step + depth)}L${P2(100 - W, wSeam + (k * 1.25 + 0.75) * step - depth * 0.15)}Z`;
+          s += (k % 2 ? fab2.defs + cloth(band, fab2, u) : P(band)) + `<path d="${a}" stroke="${d.c.trim}" stroke-width=".9" fill="none"/><path d="${b}" stroke="${d.c.trim}" stroke-width=".9" fill="none"/>`; }
+        return s;
+      }
       case "yoke": { const y = hem - (hem - wSeam) * 0.36; return P(`M${P2(100 - hemW - 4, y + 4)}` + Array.from({ length: 9 }, (_, i) => { const x0 = 100 - hemW - 4 + (i * (hemW * 2 + 8)) / 9, x1 = x0 + (hemW * 2 + 8) / 9; return `Q${P2((x0 + x1) / 2, y - 3 + 7 * Math.pow((((x0 + x1) / 2) - 100) / hemW, 2))} ${P2(x1, y + 4 + 7 * Math.pow((x1 - 100) / hemW, 2) * 0)}`; }).join("") + `L${P2(100 + hemW + 4, hem + 12)}L${P2(100 - hemW - 4, hem + 12)}Z`); }
       default: return "";
     }
@@ -541,6 +718,13 @@
       case "trio": return P(shield) + P(princess(-1)) + P(princess(1));
       case "sides": return P(princess(-1)) + P(princess(1));
       case "sash": return P(`M${P2(100 - bsw - 3, shY - 4)}L${P2(100 - bsw + 9, shY - 4)}L${P2(100 + bww + 4, wSeam - 6)}L${P2(100 + bww + 4, wSeam + 6)}L${P2(100 + bww * 0.2, seamC + 3)}Z`);
+      case "chevron": {
+        const fab2 = fabric(u + "pb2", d.fabric === "ombre" ? "satin" : d.fabric, d.c.panel2, d.c.panel2);
+        const vee = (y) => `M${P2(100 - bw - 4, y - 9)}L${P2(100, y + 4)}L${P2(100 + bw + 4, y - 9)}`;
+        const band = (y0, y1) => vee(y0) + `L${P2(100 + bw + 4, y1 - 9)}L${P2(100, y1 + 4)}L${P2(100 - bw - 4, y1 - 9)}Z`;
+        const y0 = seamC - 15;
+        return P(band(y0, y0 + 4.5)) + fab2.defs + cloth(band(y0 + 7, y0 + 11.5), fab2, u) + [y0, y0 + 4.5, y0 + 7, y0 + 11.5].map((y) => `<path d="${vee(y)}" stroke="${d.c.trim}" stroke-width=".8" fill="none"/>`).join("");
+      }
       case "yoke": return P(`M${P2(100 - bsw - 3, shY - 6)}L${P2(100 + bsw + 3, shY - 6)}L${P2(100 + bw + 3, chestY - 6)}` + Array.from({ length: 6 }, (_, i) => { const x1 = 100 + bw + 3 - ((i + 1) * (bw * 2 + 6)) / 6, xm = x1 + (bw * 2 + 6) / 12; return `Q${P2(xm, chestY + 1)} ${P2(x1, chestY - 6)}`; }).join("") + "Z");
       default: return "";
     }
@@ -616,6 +800,7 @@
     front.push(`<path d="M${P2(100 - bw * 0.55, shY + 2)}Q${P2(100 - bw * 0.62, chestY + 8)} ${P2(100 - bww * 0.5, wSeam + 2)}M${P2(100 + bw * 0.55, shY + 2)}Q${P2(100 + bw * 0.62, chestY + 8)} ${P2(100 + bww * 0.5, wSeam + 2)}" stroke="${shade(C.bodice, -0.4)}" stroke-width=".5" fill="none" opacity=".5"/>`);
     if (d.motif === "lace") front.push(`<path d="${bp}" fill="url(#${u}lace)" opacity=".8"/>`);
     front.push(paint(M.bo, d, u));
+    front.push(emblemArt(d, G, u, "chest"));
     if (SP.lines.bo.length) front.push(`<path d="${SP.lines.bo.join("")}" stroke="${C.trim}" stroke-width=".35" fill="none" opacity=".75"/>`);
     front.push(stones(SP.bo, d, u));
     front.push(`</g><path d="${bp}" fill="none" stroke="${shade(C.bodice, -0.45)}" stroke-width=".9"/>`);
@@ -627,6 +812,7 @@
     if (d.neck === "high") front.push(`<path d="M${P2(100 - nW * 0.92, shY - 3)}L${P2(100 - nW * 0.85, shY - 10)}Q100 ${F(shY - 7)} ${P2(100 + nW * 0.85, shY - 10)}L${P2(100 + nW * 0.92, shY - 3)}Q100 ${F(shY)} ${P2(100 - nW * 0.92, shY - 3)}Z" fill="${C.collar}" stroke="${shade(C.collar, -0.35)}" stroke-width=".6"/>` + (d.sparkle !== "none" || d.collar === "crystal" ? stoneLine(`M${P2(100 - nW * 0.85, shY - 6)}Q100 ${F(shY - 3)} ${P2(100 + nW * 0.85, shY - 6)}`, d, 1.2, 1.7) : ""));
     front.push(collar(d, G, u));
     if (d.collar === "queen") front.push(neckPts(d, G, 14).map(([x, y]) => pearl(x, y + 1.2, 0.95, u)).join(""));
+    front.push(emblemArt(d, G, u, "shoulder"));
 
     // ---- the skirt ----
     const so = skirtOutline(d, G);
@@ -685,6 +871,8 @@
       sk.push(`<path d="${sc}" stroke="${C.motif}" stroke-width=".8" fill="none"/>`);
     }
     sk.push(paint(M.sk, d, u));
+    sk.push(paint(border(d, G), d, u));
+    sk.push(emblemArt(d, G, u, "skirt"));
     if (SP.lines.sk.length) sk.push(`<path d="${SP.lines.sk.join("")}" stroke="${C.trim}" stroke-width=".35" fill="none" opacity=".75"/>`);
     sk.push(stones(SP.sk, d, u));
     sk.push(`<path d="${so}" fill="url(#${u}vert)"/>`);
@@ -913,7 +1101,10 @@
       else if (tab === "sleeves") panel = `<h3>Sleeve fabric</h3>${chips(SLEEVE_FABS, "sleeveFab", d.sleeveFab)}<h3>Sleeve shape</h3>${chips(SLEEVES, "sleeves", d.sleeves)}<p class="small muted">Solid sleeves are made in the bodice fabric. The sleeve colour is under Colours.</p>`;
       else if (tab === "skirt") panel = `<h3>Waist</h3>${chips(WAISTS, "waist", d.waist)}<h3>Skirt</h3>${chips(SKIRTS, "skirt", d.skirt)}<h3>Skirt fabric</h3>${chips(FABRICS, "skirtFabric", d.skirtFabric)}
         ${d.skirtFabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
-      else if (tab === "designs") panel = `<h3>Designs</h3>${chips(MOTIFS, "motif", d.motif)}<h3>Made with</h3>${chips(TECHS, "tech", d.tech)}<h3>Colour panels</h3>${chips(PANELS, "panels", d.panels)}
+      else if (tab === "designs") panel = `<h3>Designs</h3>${chips(MOTIFS, "motif", d.motif)}<h3>Along the hem</h3>${chips(BORDERS, "border", d.border)}
+        <h3>Centre piece</h3>${chips(EMBLEMS, "emblem", d.emblem)}${d.emblem === "none" ? "" : `<h3>Where it goes</h3>${chips(EMBLEM_AT, "emblemAt", d.emblemAt)}`}
+        ${d.emblem === "provinces" ? `<h3>Shield colours</h3>${chips(EMBLEM_COLS, "emblemCol", d.emblemCol)}<p class="small muted">Leinster's harp, Ulster's red hand, Munster's three crowns and Connacht's eagle and sword. My dress colours uses your panel colours.</p>` : ""}
+        <h3>Made with</h3>${chips(TECHS, "tech", d.tech)}<h3>Colour panels</h3>${chips(PANELS, "panels", d.panels)}
         <h3>Crystals</h3>${chips(SPARKLES, "sparkle", d.sparkle)}<h3>Stones</h3>${chips(STONES, "stone", d.stone)}`;
       else {
         const cur = d.c[part]; const [h, s, l] = toHsl(cur);
@@ -967,7 +1158,7 @@
       const st = STORIES[Math.floor(Math.random() * STORIES.length)];
       const c = {}; PART_IDS.forEach((k, i) => { c[k] = st.c[i]; });
       return full({ neck: p(NECKS), collar: p(COLLARS), shoulder: p(SHOULDERS), waist: p(WAISTS), skirt: p(SKIRTS), sleeves: p(SLEEVES), sleeveFab: p(SLEEVE_FABS), fabric: p(FABRICS.slice(0, 5)), skirtFabric: p(FABRICS),
-        motif: p(MOTIFS.slice(0, -1)), tech: p(TECHS), panels: p(PANELS), sparkle: p(SPARKLES.slice(1)), stone: p(STONES), c });
+        motif: p(MOTIFS.slice(0, -1)), tech: p(TECHS), panels: p(PANELS), sparkle: p(SPARKLES.slice(1)), stone: p(STONES), border: p(BORDERS), emblem: Math.random() < 0.5 ? "none" : p(EMBLEMS), emblemAt: p(EMBLEM_AT), emblemCol: p(EMBLEM_COLS), c });
     }
 
     const root = document.getElementById("app");
@@ -1018,5 +1209,5 @@
     A.ext.studio = screen;
   }
 
-  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, SLEEVE_FABS, FABRICS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
+  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, SLEEVE_FABS, FABRICS, BORDERS, EMBLEMS, EMBLEM_AT, EMBLEM_COLS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
 })();
