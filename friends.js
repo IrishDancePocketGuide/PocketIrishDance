@@ -361,8 +361,43 @@
           <button class="btn ghost block" data-f="signout">Sign out</button>
         </div>
         <h2 style="margin-top:22px">Delete account</h2>
-        <div class="card"><p class="small" style="margin-top:0">This deletes your account, everything you shared (including scores shared with a teacher) and your cheers, straight away. Results saved on this phone are not affected.</p>
-        <button class="btn danger block" data-f="delete">Delete my account</button></div>`);
+        <div class="card"><p class="small" style="margin-top:0">Deletes your account and everything you put online, straight away. You'll be asked to confirm first.</p>
+        <a class="btn danger block" href="#/friends/delete">Delete my account</a></div>`);
+    }
+
+    // Delete account: explains what goes, then asks the parent to type DELETE before anything happens.
+    function deletePage() {
+      return page("Delete account", `
+        <div class="card">
+          <p style="margin-top:0"><strong>This can't be undone.</strong> Deleting your account removes, straight away:</p>
+          <ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
+            <li>your sign-in, email address and the name your friends see</li>
+            <li>your place in Friends groups, the wins you shared and your cheers (a group you're alone in is deleted)</li>
+            <li>scores shared with a teacher, and any request to be a school's teacher</li>
+            <li>your dress marketplace listings, photos, messages and reviews</li>
+          </ul>
+          ${F.user && F.user.email ? `<p class="small muted" style="margin-bottom:0">Signed in as ${esc(F.user.email)}</p>` : ""}
+        </div>
+        <form class="card" data-fform="delete-account">
+          <label class="check"><input type="checkbox" name="local"><span>Also erase everything saved on this phone<span class="tip">Results, dancers, photos, checklists and practice log. If you leave this off, they stay on this phone. Save a backup first in Settings if you might want them later.</span></span></label>
+          <label class="field"><span>Type DELETE to confirm</span><input name="confirm" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+          <button class="btn block" style="background:var(--danger);color:#fff">Delete my account</button>
+        </form>
+        <a class="btn ghost block" href="#/friends/account">Keep my account</a>`);
+    }
+
+    // Dress photos live in file storage, which the database can't clear, so remove them first.
+    async function removeMyPhotos() {
+      try {
+        const b = sb.storage.from("dress-photos"), me = myId(), paths = [];
+        const top = await b.list(me, { limit: 1000 });
+        for (const d of top.data || []) {
+          if (d.id) { paths.push(`${me}/${d.name}`); continue; }
+          const inner = await b.list(`${me}/${d.name}`, { limit: 1000 });
+          (inner.data || []).forEach((x) => { if (x.id) paths.push(`${me}/${d.name}/${x.name}`); });
+        }
+        for (let i = 0; i < paths.length; i += 100) await b.remove(paths.slice(i, i + 100));
+      } catch (e) { console.warn("photo clean-up", e); }
     }
 
     // ---------- routes ----------
@@ -377,6 +412,11 @@
     }
 
     ext.friends = (parts) => {
+      if (parts[1] === "delete") {
+        if (ready && F.user && F.profile === null && !F.err) return deletePage(); // signed in but never set up a name
+        if (!F.user) ls.set(AFTER_KEY, location.hash);
+        return gate("Delete account", { title: "Delete account", html: `<div class="card"><p style="margin:0">To delete your account, first sign in with the email address you used. We'll send you a code, then bring you back here to confirm.</p></div>` }) || deletePage();
+      }
       const g = gate(); if (g) return g;
       if (parts[1] === "new") return newGroup();
       if (parts[1] === "join") return joinForm(parts[2]);
@@ -445,6 +485,16 @@
           const { error } = await sb.from("profiles").update({ display_name: f.name.value.trim() }).eq("id", myId());
           if (error) throw error;
           await refresh(true); toast("Saved");
+        } else if (kind === "delete-account") {
+          if (f.confirm.value.trim().toUpperCase() !== "DELETE") throw new Error("Type DELETE in the box to confirm");
+          const wipePhone = f.local.checked;
+          await removeMyPhotos();
+          const { error } = await sb.rpc("delete_my_account"); if (error) throw error;
+          const S = A.S(); S.shared = {}; A.save();
+          try { await sb.auth.signOut({ scope: "local" }); } catch (e) { console.warn(e); }
+          F.user = null; F.profile = undefined; F.groups = []; F.members = []; F.wins = []; F.loadedAt = 0; F.step = "email";
+          if (wipePhone && A.eraseLocal) return A.eraseLocal("Your account and everything on this phone were deleted");
+          toast("Your account was deleted"); location.hash = "#/settings"; return;
         } else if (kind === "share") {
           const S = A.S(); const r = S.results.find((x) => x.id === f.dataset.result);
           const ids = [...f.querySelectorAll('input[name="g"]:checked:not(:disabled)')].map((x) => x.value);
@@ -532,13 +582,6 @@
             a.download = "pocket-irish-dance-friends-data.json"; document.body.appendChild(a); a.click(); a.remove(); break;
           }
           case "signout": await sb.auth.signOut(); toast("Signed out"); location.hash = "#/friends"; break;
-          case "delete": {
-            if (!confirm("Delete your Friends account and everything you shared? This can't be undone.")) return;
-            const { error } = await sb.rpc("delete_my_account"); if (error) throw error;
-            const S = A.S(); S.shared = {}; A.save();
-            await sb.auth.signOut({ scope: "local" }).catch(() => {});
-            toast("Your account was deleted"); location.hash = "#/friends"; break;
-          }
         }
       } catch (err) { fail(err); t.disabled = false; }
     });
