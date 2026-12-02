@@ -644,12 +644,16 @@
             <label class="field"><span>Second colour</span><select name="look_accent">${opt(AV.COLOURS, look.accent)}</select></label>
             <label class="field"><span>Trim and crystals</span><select name="look_trim">${opt(AV.COLOURS, look.trim)}</select></label>
             <label class="field"><span>Pattern</span><select name="look_pattern">${opt(AV.PATTERNS, look.pattern)}</select></label>
+            <label class="field"><span>Sleeves</span><select name="look_sleeves">${opt(AV.SLEEVES, look.sleeves)}</select></label>
+            <label class="field"><span>Neckline</span><select name="look_collar">${opt(AV.COLLARS, look.collar)}</select></label>
+            <label class="field"><span>Crystals</span><select name="look_bling">${opt(AV.BLING, look.bling)}</select></label>
           </div></div></div>`;
     }
     const lookPreview = (look) => window.PID_AVATAR.draw({ skin: "s3", hair: "bun", hairColor: "brown", head: "none" }, { uid: "lk", dress: look, label: "Preview of the dress" });
     function readLook(f) {
       if (!f || !f.look_main) return null;
-      return { style: f.look_style.value, main: f.look_main.value, accent: f.look_accent.value, trim: f.look_trim.value, pattern: f.look_pattern.value };
+      return { style: f.look_style.value, main: f.look_main.value, accent: f.look_accent.value, trim: f.look_trim.value, pattern: f.look_pattern.value,
+        sleeves: f.look_sleeves.value, collar: f.look_collar.value, bling: f.look_bling.value };
     }
 
     async function saveListing(f) {

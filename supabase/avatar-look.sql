@@ -14,7 +14,7 @@ begin
   if not exists (select 1 from public.market_listings where id = lid and seller_id = auth.uid() and status not in ('hidden', 'removed')) then
     raise exception 'That listing isn''t yours';
   end if;
-  foreach k in array array['style', 'main', 'accent', 'trim', 'pattern'] loop
+  foreach k in array array['style', 'main', 'accent', 'trim', 'pattern', 'sleeves', 'collar', 'bling'] loop
     if look ? k and (look->>k) ~ '^[a-z]{1,12}$' then clean := clean || jsonb_build_object(k, look->>k); end if;
   end loop;
   update public.market_listings set look = case when clean = '{}'::jsonb then null else clean end where id = lid;
