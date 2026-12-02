@@ -123,7 +123,12 @@
     const P = [];
     const isBoy = av.outfit === "boys" || (o.dress && o.dress.style === "boys");
     const own = DESIGNER ? av.dress : DEFAULT.dress;
-    const look = o.dress || (av.outfit === "dress" ? own : av.outfit === "boys" ? Object.assign({}, DESIGNER ? av.dress : BOYS_FREE, { style: "boys" }) : null);
+    // A dress from the dress studio (studio.js): o.design while designing, or the one the avatar wears.
+    const ST = window.PID_STUDIO;
+    const studioLook = ST && (o.design || (!o.dress && av.outfit === "designed" && av.studio && ST.open() ? av.studio : null));
+    const look = studioLook ? Object.assign({ kind: "studio" }, studioLook)
+      : o.dress || (av.outfit === "dress" || av.outfit === "designed" ? own : av.outfit === "boys" ? Object.assign({}, DESIGNER ? av.dress : BOYS_FREE, { style: "boys" }) : null);
+    const isStudio = !!(look && look.kind === "studio");
 
     P.push(`<defs><radialGradient id="${u}ck"><stop offset="0" stop-color="#ff8f8f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
       <linearGradient id="${u}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
@@ -132,8 +137,8 @@
 
     // Back hair and the classic dress's cape go behind everything.
     P.push(backHair(av, { cy, hr, hairC, hairD, hairL, shY, sw }));
-    const dg = look ? { u, sw, cw, ww, hw, shY, waistY, hipY, kneeY, hemWant, neckY, hr, legX, legW, ankleY, body, dress: o.dressMeasure } : null;
-    if (look) P.push(dressBack(look, dg));
+    const dg = look ? { u, sw, cw, ww, hw, shY, waistY, hipY, kneeY, hemWant, neckY, hr, legX, legW, ankleY, body, dress: o.dressMeasure, skin, skinD } : null;
+    if (look) P.push(isStudio ? ST.back(look, dg) : dressBack(look, dg));
 
     // Legs, socks and shoes.
     const sockC = av.socks === "tights" || av.socks === "black" || isBoy ? "#1b1b1f" : "#ffffff";
@@ -157,7 +162,7 @@
     // Neck and body.
     P.push(`<path d="M${100 - hr * 0.26} ${neckY - 6}L${100 - hr * 0.26} ${shY}L${100 + hr * 0.26} ${shY}L${100 + hr * 0.26} ${neckY - 6}Z" fill="${skinD}"/>`);
     const torso = `M${100 - sw} ${shY + 4}Q${100 - sw} ${shY - 3} ${100 - sw + 8} ${shY - 3}L${100 + sw - 8} ${shY - 3}Q${100 + sw} ${shY - 3} ${100 + sw} ${shY + 4}L${100 + cw} ${shY + (waistY - shY) * 0.45}L${100 + ww} ${waistY}L${100 + hw} ${hipY + 4}L${100 - hw} ${hipY + 4}L${100 - ww} ${waistY}L${100 - cw} ${shY + (waistY - shY) * 0.45}Z`;
-    const da = look ? dressArt(look, Object.assign(dg, { torso })) : null;
+    const da = look ? (isStudio ? ST.art(look, Object.assign(dg, { torso })) : dressArt(look, Object.assign(dg, { torso }))) : null;
     if (da) P.push(typeof da === "string" ? da : da.front);
     else if (av.outfit === "class") {
       P.push(`<path d="${torso}" fill="#1b1b1f"/>`);
@@ -177,7 +182,8 @@
       const sc = look ? (look.style === "boys" ? "#ffffff" : col(COLOURS, look.main)) : av.outfit === "class" ? "#1b1b1f" : "#0f7c7d";
       const end = sleeve === "long" ? handY - 2 : sleeve === "cap" ? shY + 18 : shY + 26;
       const t = (end - shY) / (handY - shY), xe = x0 + (x1 - x0) * t;
-      if (look && look.style !== "boys") P.push(sleeveArt(look, x0, xe, armW, shY, end, s));
+      if (isStudio) P.push(ST.sleeve(look, { x0, x1, armW, shY, handY, s }, dg));
+      else if (look && look.style !== "boys") P.push(sleeveArt(look, x0, xe, armW, shY, end, s));
       else P.push(`<path d="M${x0 - armW - 1} ${shY + 6}Q${x0 - armW - 1} ${shY - 5} ${x0} ${shY - 4}Q${x0 + armW + 1} ${shY - 5} ${x0 + armW + 1} ${shY + 6}L${xe + armW * 0.95} ${end}L${xe - armW * 0.95} ${end}Z" fill="${sc}" stroke="${shade(sc, -0.15)}" stroke-width="1"/>`);
     });
 
@@ -196,7 +202,10 @@
     // Fit markers drawn on the dancer.
     if (o.fit && o.fit.rows && o.fit.rows.length) P.push(fitMarks(o.fit.rows, { sw, cw, ww, shY, waistY, hemWant, o }));
 
-    const vb = o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
+    // crop: a close-up of the dress, from the chin to just below the hem.
+    const cropTop = shY - (isStudio && look.collar === "queen" ? hr * 0.93 + 4 : 9); // the Queen collar stands up behind the neck
+    const cropH = hemWant + 22 - cropTop, cropW = cropH * 0.86;
+    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
     return `<svg class="av-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.label || "Dancer avatar")}">${P.join("")}</svg>`;
   }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -528,6 +537,7 @@
       const unitCm = (() => { try { return localStorage.getItem("pid.market.unit") === "cm"; } catch (x) { return false; } })();
       const hVal = av.height ? (unitCm ? Math.round(av.height * 2.54) : av.height) : "";
       const fitN = Object.keys((S().fit || {})[dn.id] || {}).filter((k) => ((S().fit || {})[dn.id] || {})[k]).length;
+      const studioOpen = !!(window.PID_STUDIO && window.PID_STUDIO.open());
       let panel = "";
       if (tab === "look") panel = `
         <h3>Skin</h3>${sw(SKIN, "skin", av.skin, "Skin tone")}
@@ -539,9 +549,9 @@
         <h3>On the head</h3>${chips(HEAD, "head", av.head)}
         ${av.head !== "none" ? sw(COLOURS, "headColor", av.headColor, "Headpiece colour") : ""}`;
       else if (tab === "outfit") panel = `
-        <h3>Wearing</h3>${chips(OUTFITS, "outfit", av.outfit)}
-        ${!DESIGNER ? `<div class="av-pro"><strong>👗 Design your own dress</strong><span class="chip av-plus">Pocket Plus · coming soon</span>
-          <p class="small muted" style="margin:6px 0 0">Every avatar gets the green and gold school dress. Soon you'll be able to design a solo dress: the shape, colours, Celtic knots or crystals, sleeves and sparkle.</p></div>` : ""}
+        <h3>Wearing</h3>${chips(studioOpen && av.studio ? OUTFITS.concat([{ id: "designed", name: "My design ✨" }]) : OUTFITS, "outfit", av.outfit === "designed" && !studioOpen ? "dress" : av.outfit)}
+        ${!DESIGNER ? `<a class="av-pro" href="#/studio/${dn.id}"><strong>👗 Design your own dress</strong><span class="chip av-plus">Pocket Plus${studioOpen ? "" : " · coming soon"}</span>
+          <p class="small muted" style="margin:6px 0 0">Every avatar gets the green school dress. In the dress studio you design a solo dress: neckline, skirt, sleeves, Celtic knots, roses, lace or crystals, and any colour for every part.</p></a>` : ""}
         ${DESIGNER && (av.outfit === "dress" || av.outfit === "boys") ? `
           ${av.outfit === "dress" ? `<h3>Style</h3>${chips(STYLES.filter((s) => s.id !== "boys"), "d.style", av.dress.style)}` : ""}
           <h3>Main colour</h3>${sw(COLOURS, "d.main", av.dress.main, "Main colour")}
@@ -612,6 +622,8 @@
     };
     A.ext.avatarArt = (dn, o) => draw(dn && dn.avatar, Object.assign({ body: dn ? bodyOf(dn) : {} }, o || {}));
     A.ext.avatarBody = bodyOf;
+    // The dress studio (studio.js), a Pocket Plus extra.
+    if (window.PID_STUDIO) window.PID_STUDIO.init(A, { draw, norm, bodyOf });
   };
 
   // For market.js (the dress look and the try-on) and for tests.

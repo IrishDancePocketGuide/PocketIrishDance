@@ -33,13 +33,12 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "82"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "83"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
   const saveHooks = []; // school.js keeps the copy shared with a teacher up to date
-  let erased = false; // after "erase everything", nothing is written back before the reload
-  function save() { if (erased) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Couldn't save on this phone"); } saveHooks.forEach((f) => { try { f(); } catch (e) { console.warn(e); } }); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Couldn't save on this phone"); } saveHooks.forEach((f) => { try { f(); } catch (e) { console.warn(e); } }); }
 
   // Photos are bigger, so they go in IndexedDB.
   const photos = (function () {
@@ -57,10 +56,7 @@
     return {
       put: (id, blob) => tx("readwrite", (s) => s.put(blob, id)),
       get: (id) => tx("readonly", (s) => s.get(id)),
-      del: (id) => tx("readwrite", (s) => s.delete(id)),
-      wipe: () => (dbp ? dbp.then((d) => d.close()).catch(() => {}) : Promise.resolve()).then(() => { dbp = null; return new Promise((res) => {
-        try { const r = indexedDB.deleteDatabase("pid-photos"); r.onsuccess = r.onerror = r.onblocked = () => res(); } catch (e) { res(); }
-      }); })
+      del: (id) => tx("readwrite", (s) => s.delete(id))
     };
   })();
 
@@ -1366,14 +1362,6 @@
         <a class="btn ghost block" href="#/teach">🎓 I'm a dance teacher</a>
       </div>
 
-      <h2 id="account" style="margin-top:22px">Your account and data</h2>
-      <div class="card stack">
-        ${friendsApi.canShare ? `<p class="small muted" style="margin:0">You only need an account for Friends, sharing with a teacher and the dress marketplace.</p>
-        <a class="btn ghost block" href="#/friends/account">Account and privacy</a>
-        <a class="btn ghost block" href="#/friends/delete" style="color:var(--danger)">Delete my account</a>` : ""}
-        <a class="btn ghost block" href="#/erase">Erase everything on this phone</a>
-      </div>
-
       <h2 id="help" style="margin-top:22px">Help and feedback</h2>
       <p class="muted" style="margin-top:0">Each button opens an email to us from your own email app, with your app details filled in so we can help faster.</p>
       <div class="card stack">
@@ -1407,40 +1395,6 @@
     };
   };
 
-  // Erase everything this app saved on this phone (results, dancers, photos, ticks, games), then start fresh.
-  async function eraseLocal(msg) {
-    erased = true;
-    try { Object.keys(localStorage).filter((k) => /^(pid[.-]|sb-)/.test(k)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* private mode */ }
-    await photos.wipe().catch(() => {});
-    try { sessionStorage.setItem("pid.erased", msg || "Everything on this phone was erased"); } catch (e) { /* private mode */ }
-    location.replace(location.pathname + "#/"); location.reload();
-  }
-  try { const m = sessionStorage.getItem("pid.erased"); if (m) { sessionStorage.removeItem("pid.erased"); setTimeout(() => toast(m), 300); } } catch (e) { /* private mode */ }
-
-  screens.erase = function () {
-    return {
-      title: "Erase this phone", tab: "", back: true,
-      html: `<div class="card">
-        <p style="margin-top:0"><strong>This can't be undone.</strong> It erases everything Pocket Irish Dance saved on this phone:</p>
-        <ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
-          <li>dancers, results, photos, judge notes and the journal</li>
-          <li>checklist ticks, practice log, avatars and game progress</li>
-          <li>your settings, and your sign-in on this phone</li>
-        </ul>
-        <p class="small muted" style="margin-bottom:0">Your online account isn't deleted by this. To delete it, use Delete my account in Settings.</p>
-      </div>
-      <div class="card stack">
-        <button class="btn ghost block" id="eraseBackup">Save a backup file first</button>
-        <button class="btn block" id="eraseBtn" style="background:var(--danger);color:#fff">Erase everything on this phone</button>
-      </div>
-      <a class="btn ghost block" href="#/settings">Cancel</a>`,
-      after() {
-        document.getElementById("eraseBackup").addEventListener("click", () => { location.hash = "#/settings"; setTimeout(() => { const b = document.getElementById("exportBtn"); if (b) b.click(); }, 60); });
-        document.getElementById("eraseBtn").addEventListener("click", (e) => { e.target.disabled = true; eraseLocal(); });
-      }
-    };
-  };
-
   // ---------- router ----------
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
@@ -1468,7 +1422,6 @@
       case "edit": v = screens.resultForm(parts[1], parts[2]); break;
       case "result": v = screens.result(parts[1]); break;
       case "settings": v = screens.settings(); break;
-      case "erase": v = screens.erase(); break;
       case "schools": v = screens.schools(); break;
       case "feis": v = screens.feis(); break;
       case "resources": v = screens.resources(); break;
@@ -1623,7 +1576,7 @@
   }
 
   const friendsApi = { ext, rerender, toast, esc, fmtDate, ordinal, danceById, levelById, save, S: () => S, canShare: false,
-    shareRows, onSave: (f) => saveHooks.push(f), contactEmail: CONTACT_EMAIL, eraseLocal };
+    shareRows, onSave: (f) => saveHooks.push(f), contactEmail: CONTACT_EMAIL };
   if (window.PID_FRIENDS) window.PID_FRIENDS(friendsApi);
   if (window.PID_SCHOOL) window.PID_SCHOOL(friendsApi); // school.js: schools, teachers and sharing scores
   if (window.PID_MARKET) window.PID_MARKET(friendsApi); // market.js: the dress marketplace
