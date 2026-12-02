@@ -129,7 +129,7 @@
         html: `
         ${s.dancers.length > 1 ? `<nav class="kid-switch" aria-label="Your dancers">${s.dancers.map((d) => `<a href="#/practice/${d.id}" class="${d.id === dn.id ? "on" : ""}">${esc(d.name)}</a>`).join("")}</nav>` : ""}
         <section class="card sh-card${fed ? " fed" : ""}">
-          ${art(I.st, md.m, { uid: "m", bonus: I.bonus, label: `${name}, ${STAGES[I.st].name}, ${md.t}` })}
+          ${A.ext.avatarArt && dn.avatar ? `<div class="sh-duo"><a class="sh-av" href="#/avatar/${dn.id}" aria-label="${esc(dn.name)}'s avatar">${A.ext.avatarArt(dn, { uid: "sp" })}</a>${art(I.st, md.m, { uid: "m", bonus: I.bonus, label: `${name}, ${STAGES[I.st].name}, ${md.t}` })}</div>` : art(I.st, md.m, { uid: "m", bonus: I.bonus, label: `${name}, ${STAGES[I.st].name}, ${md.t}` })}
           <h2 class="sh-name">${esc(name)} <button type="button" class="btn plain sm" data-sh-rename aria-label="Rename the shamrock">✏️</button></h2>
           <p class="sh-mood">${esc(md.t)}</p>
           <p class="small muted" style="margin:2px 0 10px">${esc(dn.name)}'s shamrock · <strong>${esc(STAGES[I.st].name)}</strong> (stage ${I.st + 1} of ${STAGES.length})</p>

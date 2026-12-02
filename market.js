@@ -299,6 +299,26 @@
         <p class="small muted" style="margin:8px 0 0">A rough guide only. A dress should be a little bigger than the dancer around the chest and waist. Ask your teacher or dressmaker before you buy.</p></div>`;
     }
 
+    // ---------- See it on your dancer (avatar try-on) ----------
+    // Puts this dress, in the seller's colours and at its measured size, on the dancer's cartoon avatar,
+    // with the fit check drawn on. A paid Pocket Plus extra later; free while we test it.
+    function tryOnCard(l) {
+      const AV = window.PID_AVATAR; if (!AV || !AV.draw) return "";
+      const dn = fitDancer(); if (!dn) return "";
+      const look = AV.lookOf(l), body = Object.assign({}, bodyFor() || {}, dn.avatar && dn.avatar.height ? { height: dn.avatar.height } : {});
+      const f = bodyFor() ? fitCheck(l, bodyFor()) : null;
+      const say = { good: "fits", alter: "let out", close: "check", small: "too small", big: "too big" };
+      const legend = f && f.rows.length ? `<ul class="av-legend">${f.rows.map((r) => `<li class="v-${r.v}"><span></span>${esc(r.m.name)}: ${say[r.v]}</li>`).join("")}</ul>` : "";
+      const art = AV.draw(dn.avatar, { uid: "try", body, dress: look, dressMeasure: l, fit: f, label: `${dn.name}'s avatar wearing this dress` });
+      return `<div class="card av-try">
+        <div class="row between"><h3 style="margin:0">👗 See it on ${esc(dn.name)}</h3><span class="chip av-plus">Pocket Plus</span></div>
+        <div class="av-try-row"><div class="av-try-art">${art}</div>
+          <div class="av-try-side">${f ? fitChip(f) : ""}${legend}
+            ${!dn.avatar ? `<p class="small" style="margin:8px 0 0"><a href="#/avatar/${esc(dn.id)}">Make ${esc(dn.name)}'s avatar</a> so it looks like them.</p>` : ""}
+            ${!bodyFor() ? `<p class="small" style="margin:8px 0 0"><a href="#/market/fit">Add ${esc(dn.name)}'s measurements</a> to see the dress at its real size.</p>` : ""}</div></div>
+        <p class="small muted" style="margin:8px 0 0">${look.guessed ? "Colours guessed from the listing. " : ""}A cartoon guide, not a photo: the real dress will look different. Free while we test it.</p></div>`;
+    }
+
     function safetyBox(l) {
       const country = myCountry();
       const abroad = country && customsArea(country) !== customsArea(l.ships_from);
@@ -363,6 +383,7 @@
           ${l.description ? `<p style="white-space:pre-line;margin:10px 0 0">${esc(l.description)}</p>` : ""}
         </div>
         ${actions}
+        ${l.mine ? "" : tryOnCard(l)}
         ${l.mine ? "" : fitCard(l)}
         ${measureTable(l)}
         <h2 style="margin:18px 4px 6px">Seller</h2>
@@ -529,6 +550,7 @@
         .forEach((k) => { if (f[k]) d[k] = f[k].value; });
       d.ships_abroad = !!(f.ships_abroad && f.ships_abroad.checked);
       MEASURES.forEach((m) => { if (f[m.k]) d[m.k] = toInches(f[m.k].value); });
+      const lk = readLook(f); if (lk) d.look = lk;
       ["let_out", "let_down"].forEach((k) => { if (f[k]) d[k] = f[k].value === "" ? null : toInches(f[k].value) || 0; });
     }
     const photoThumb = (p, i, proof) => `<div class="mk-ph">${p.url ? `<img src="${esc(p.url)}" alt="">` : img(p.path, "", "")}<button type="button" class="mk-x" data-m="${proof ? "unproof" : "unphoto"}" data-i="${i}" aria-label="Remove photo">×</button></div>`;
@@ -571,6 +593,8 @@
             <label class="field"><span>Description</span><textarea name="description" maxlength="1500" placeholder="Anything a buyer should know: any wear, marks or repairs, missing crystals, alterations, smoke-free home…">${esc(d.description || "")}</textarea></label>
           </div>
 
+          ${lookCard(d)}
+
           <div class="card">
             <div class="row between"><h3 style="margin:0">Measurements of the dress</h3>${unitSwitch()}</div>
             <p class="small muted" style="margin:6px 0 0">Lay it flat and zipped. Measure the dress, not the dancer. Chest, waist and back neck to waist matter most. <a href="#/market/measure">How to measure</a></p>
@@ -605,6 +629,33 @@
         </form>`);
     }
 
+    // The seller picks the dress's style and colours, so buyers can see it on their dancer's avatar.
+    function lookCard(d) {
+      const AV = window.PID_AVATAR; if (!AV || !AV.draw) return "";
+      const look = d.look && d.look.main ? d.look : AV.lookOf(d);
+      const opt = (list, v) => list.map((o) => `<option value="${o.id}" ${o.id === v ? "selected" : ""}>${esc(o.name)}</option>`).join("");
+      return `<div class="card">
+        <h3 style="margin-top:0">How it looks on a dancer</h3>
+        <p class="small muted" style="margin-top:0">Buyers can see your dress on their own dancer's cartoon avatar. Pick the style and colours that match it best.</p>
+        <div class="av-look"><div class="av-look-art" id="mkLookArt">${lookPreview(look)}</div>
+          <div class="av-look-fields">
+            <label class="field"><span>Style</span><select name="look_style">${opt(AV.STYLES, look.style)}</select></label>
+            <label class="field"><span>Main colour</span><select name="look_main">${opt(AV.COLOURS, look.main)}</select></label>
+            <label class="field"><span>Second colour</span><select name="look_accent">${opt(AV.COLOURS, look.accent)}</select></label>
+            <label class="field"><span>Trim and crystals</span><select name="look_trim">${opt(AV.COLOURS, look.trim)}</select></label>
+            <label class="field"><span>Pattern</span><select name="look_pattern">${opt(AV.PATTERNS, look.pattern)}</select></label>
+            <label class="field"><span>Sleeves</span><select name="look_sleeves">${opt(AV.SLEEVES, look.sleeves)}</select></label>
+            <label class="field"><span>Neckline</span><select name="look_collar">${opt(AV.COLLARS, look.collar)}</select></label>
+            <label class="field"><span>Crystals</span><select name="look_bling">${opt(AV.BLING, look.bling)}</select></label>
+          </div></div></div>`;
+    }
+    const lookPreview = (look) => window.PID_AVATAR.draw({ skin: "s3", hair: "bun", hairColor: "brown", head: "none" }, { uid: "lk", dress: look, label: "Preview of the dress" });
+    function readLook(f) {
+      if (!f || !f.look_main) return null;
+      return { style: f.look_style.value, main: f.look_main.value, accent: f.look_accent.value, trim: f.look_trim.value, pattern: f.look_pattern.value,
+        sleeves: f.look_sleeves.value, collar: f.look_collar.value, bling: f.look_bling.value };
+    }
+
     async function saveListing(f) {
       readForm(f);
       const d = M.draft;
@@ -634,6 +685,8 @@
         MEASURES.forEach((m) => { body[m.k] = d[m.k] || null; });
         body.price = Math.round(parseFloat(String(d.price).replace(",", ".")) * 100) / 100;
         await call(sb.rpc("market_save_listing", { lid: d.id, d: body }));
+        // The look is saved separately, so listing still works before supabase/avatar-look.sql is run.
+        if (d.look) await call(sb.rpc("market_set_look", { lid: d.id, look: d.look })).catch((err) => console.warn("look not saved", err));
         if (d.removed.length) sb.storage.from(BUCKET).remove(d.removed).catch(() => {});
         const id = d.id; const isNew = !M.listings[id];
         M.draft = null; M.feed = null; M.mine = null; delete M.listings[id];
@@ -910,6 +963,13 @@
           M.admin = null; M.feed = null; toast("Done"); rerender();
         }
       } catch (err) { acct.fail(err); t.disabled = false; }
+    });
+
+    // Redraw the dress preview as the seller changes the style or colours.
+    document.addEventListener("change", (e) => {
+      if (!e.target.matches('[data-mform="listing"] select[name^="look_"]')) return;
+      const box = document.getElementById("mkLookArt"); const lk = readLook(e.target.form);
+      if (box && lk) { box.innerHTML = lookPreview(lk); if (M.draft) M.draft.look = lk; }
     });
 
     // Warn before sending a message that mentions an unsafe way to pay.

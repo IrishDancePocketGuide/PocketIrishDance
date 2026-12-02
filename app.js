@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "79"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "80"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -804,6 +804,7 @@
         ${D.dances.filter((d) => dancerLevel(dn, d.id)).map((d) => `<div class="dance-row"><span class="name">${esc(d.name)}</span><span class="chip">${esc(levelById(dancerLevel(dn, d.id)).name)}</span></div>`).join("") || '<p class="small muted">No levels set yet.</p>'}
         ${dancerLevel(dn, "champ") ? `<div class="dance-row"><span class="name">Championship</span><span class="chip">${esc(levelById(dancerLevel(dn, "champ")).name)}</span></div>` : ""}
       </div>
+      ${ext.avatarCard ? ext.avatarCard(dn) : ""}
       ${ext.schoolCard ? ext.schoolCard(dn) : ""}
       ${ext.shamrockTile ? ext.shamrockTile(dn) : ""}
       ${tabs !== "comments" ? (() => { const top = commentTrends(rs).list.slice(0, 3).map((m) => m.t.icon + " " + m.t.name);
@@ -1556,6 +1557,7 @@
   if (window.PID_MARKET) window.PID_MARKET(friendsApi); // market.js: the dress marketplace
   if (window.PID_GAMES) window.PID_GAMES(friendsApi); // games.js adds the Games screens
   if (window.PID_SHAMROCK) window.PID_SHAMROCK(friendsApi); // shamrock.js: Feed your shamrock practice log
+  if (window.PID_AVATAR) window.PID_AVATAR(friendsApi); // avatar.js: cartoon dancer avatars and dress try-on
 
   route();
 })();
