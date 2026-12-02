@@ -1,5 +1,5 @@
 /* Dress studio: design your own solo dress for the dancer's avatar (a Pocket Plus extra).
-   Pick the neckline, collar, waist, skirt and sleeves, the fabric, the designs on it (Celtic knots,
+   Build it in order: the neckline and collar, the shoulders, the sleeves, the skirt, then the designs (Celtic knots,
    roses, feathers, flames, lace and more, in appliqué, embroidery or crystals), how the crystals are
    laid out, and any colour at all for every part of the dress.
    Ideas come from looking at today's solo dresses (see avatar-tryon/dress-benchmark.md in the
@@ -35,6 +35,8 @@
     { id: "square", name: "Square" }, { id: "illusion", name: "Illusion (sheer yoke)" }, { id: "keyhole", name: "Keyhole" }, { id: "boat", name: "Boat neck" }];
   const COLLARS = [{ id: "none", name: "No collar" }, { id: "lace", name: "Lace" }, { id: "peter", name: "Peter Pan" }, { id: "ruffle", name: "Ruffle" },
     { id: "pleats", name: "3D pleats" }, { id: "crystal", name: "Crystal band" }];
+  const SHOULDERS = [{ id: "none", name: "Plain" }, { id: "crystal", name: "Crystal epaulettes" }, { id: "pleats", name: "Sculpted pleats" },
+    { id: "ruffle", name: "Ruffle frill" }, { id: "bows", name: "Bows" }, { id: "florals", name: "Flowers on one shoulder" }, { id: "cape", name: "Sheer mini cape" }];
   const WAISTS = [{ id: "natural", name: "Natural waist" }, { id: "v", name: "Dropped V" }, { id: "basque", name: "Deep basque" }];
   const SKIRTS = [{ id: "aline", name: "Stiff A-line panels" }, { id: "pleats", name: "Knife pleats" }, { id: "puff", name: "Puffball" },
     { id: "tiers", name: "Tiered ruffles" }, { id: "petal", name: "Petals" }, { id: "tulle", name: "Ethereal tulle" }];
@@ -55,7 +57,7 @@
     { id: "detail", name: "Design details" }, { id: "trim", name: "Trim and edges" }, { id: "sleeve", name: "Sleeves" }, { id: "collar", name: "Collar" },
     { id: "lining", name: "Underskirt" }, { id: "crystal", name: "Crystals" }];
 
-  const BASE = { neck: "sweetheart", collar: "ruffle", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "satin", skirtFabric: "satin",
+  const BASE = { neck: "sweetheart", collar: "ruffle", shoulder: "none", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "satin", skirtFabric: "satin",
     motif: "celtic", tech: "applique", panels: "centre", sparkle: "cascade", stone: "ab",
     c: { bodice: "#024445", skirt: "#024445", panel: "#f3836e", motif: "#f7d27a", detail: "#ffffff", trim: "#f3836e", sleeve: "#024445", collar: "#ffffff", lining: "#f3836e", crystal: "#ffffff" } };
   function full(d) {
@@ -67,37 +69,37 @@
   // Finished looks to start from. Ideas from the 2023-2026 solo dress trends, not copies of any dress.
   const LOOKS = [
     { id: "midnight", name: "Midnight AB", blurb: "Black velvet, big rainbow AB stones on the collar, cuffs and hem",
-      d: { neck: "round", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "scroll", tech: "crystal", panels: "none", sparkle: "accents", stone: "ab",
+      d: { shoulder: "crystal", neck: "round", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "scroll", tech: "crystal", panels: "none", sparkle: "accents", stone: "ab",
         c: { bodice: "#141418", skirt: "#18181d", panel: "#26262e", motif: "#c9ced6", detail: "#ffffff", trim: "#2a2a33", sleeve: "#1b1b1f", collar: "#ffffff", lining: "#1b1b1f", crystal: "#ffffff" } } },
     { id: "lagoon", name: "Lagoon", blurb: "Teal sequins that sparkle all over, silver spirals",
-      d: { neck: "v", collar: "ruffle", waist: "v", skirt: "aline", sleeves: "cage", fabric: "satin", skirtFabric: "sequin", motif: "spiral", tech: "both", panels: "trio", sparkle: "allover", stone: "ab",
+      d: { shoulder: "none", neck: "v", collar: "ruffle", waist: "v", skirt: "aline", sleeves: "cage", fabric: "satin", skirtFabric: "sequin", motif: "spiral", tech: "both", panels: "trio", sparkle: "allover", stone: "ab",
         c: { bodice: "#0f7c7d", skirt: "#0f7c7d", panel: "#2cc3c0", motif: "#dfe4ea", detail: "#ffffff", trim: "#c9ced6", sleeve: "#0b5c5d", collar: "#c9ced6", lining: "#2cc3c0", crystal: "#e6fbff" } } },
     { id: "roselace", name: "Rose lace", blurb: "Rich red with soft lace and a lace collar",
-      d: { neck: "illusion", collar: "lace", waist: "basque", skirt: "petal", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "lace", tech: "embroidery", panels: "none", sparkle: "cascade", stone: "clear",
+      d: { shoulder: "ruffle", neck: "illusion", collar: "lace", waist: "basque", skirt: "petal", sleeves: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "lace", tech: "embroidery", panels: "none", sparkle: "cascade", stone: "clear",
         c: { bodice: "#9e1b2a", skirt: "#b3202f", panel: "#7a1e33", motif: "#fbe9ec", detail: "#ffffff", trim: "#fbe9ec", sleeve: "#9e1b2a", collar: "#fff7f4", lining: "#f4d6db", crystal: "#ffffff" } } },
     { id: "emerald", name: "Emerald knot", blurb: "Kelly green, white Celtic knotwork, lace collar",
-      d: { neck: "round", collar: "lace", waist: "natural", skirt: "pleats", sleeves: "solid", fabric: "velvet", skirtFabric: "velvet", motif: "celtic", tech: "embroidery", panels: "centre", sparkle: "accents", stone: "clear",
+      d: { shoulder: "none", neck: "round", collar: "lace", waist: "natural", skirt: "pleats", sleeves: "solid", fabric: "velvet", skirtFabric: "velvet", motif: "celtic", tech: "embroidery", panels: "centre", sparkle: "accents", stone: "clear",
         c: { bodice: "#0c7a3c", skirt: "#0c7a3c", panel: "#ffffff", motif: "#0c7a3c", detail: "#f2c94c", trim: "#ffffff", sleeve: "#0c7a3c", collar: "#ffffff", lining: "#ffffff", crystal: "#ffffff" } } },
     { id: "golden", name: "Golden hour", blurb: "Ivory and gold, filigree that drips from the bodice",
-      d: { neck: "sweetheart", collar: "pleats", waist: "basque", skirt: "puff", sleeves: "puff", fabric: "satin", skirtFabric: "metallic", motif: "scroll", tech: "both", panels: "yoke", sparkle: "cascade", stone: "tinted",
+      d: { shoulder: "pleats", neck: "sweetheart", collar: "pleats", waist: "basque", skirt: "puff", sleeves: "puff", fabric: "satin", skirtFabric: "metallic", motif: "scroll", tech: "both", panels: "yoke", sparkle: "cascade", stone: "tinted",
         c: { bodice: "#f6efe0", skirt: "#d9b35b", panel: "#f6efe0", motif: "#c99a2e", detail: "#fff3c4", trim: "#c99a2e", sleeve: "#f6efe0", collar: "#e7c76f", lining: "#f6efe0", crystal: "#ffe7a3" } } },
     { id: "phoenix", name: "Phoenix", blurb: "Black velvet bodice, flame ombré skirt, gold flames",
-      d: { neck: "high", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "ombre", motif: "flame", tech: "both", panels: "none", sparkle: "hem", stone: "tinted",
+      d: { shoulder: "crystal", neck: "high", collar: "crystal", waist: "v", skirt: "aline", sleeves: "sheer", fabric: "velvet", skirtFabric: "ombre", motif: "flame", tech: "both", panels: "none", sparkle: "hem", stone: "tinted",
         c: { bodice: "#17151a", skirt: "#ffb020", panel: "#c81d25", motif: "#ffd35a", detail: "#ff6a1a", trim: "#e3a92b", sleeve: "#17151a", collar: "#e3a92b", lining: "#c81d25", crystal: "#ffd27a" } } },
     { id: "starlight", name: "Starlight", blurb: "Navy velvet, crystal stars and a crystal cage",
-      d: { neck: "illusion", collar: "none", waist: "v", skirt: "tulle", sleeves: "cage", fabric: "velvet", skirtFabric: "glitter", motif: "star", tech: "crystal", panels: "none", sparkle: "cage", stone: "ab",
+      d: { shoulder: "cape", neck: "illusion", collar: "none", waist: "v", skirt: "tulle", sleeves: "cage", fabric: "velvet", skirtFabric: "glitter", motif: "star", tech: "crystal", panels: "none", sparkle: "cage", stone: "ab",
         c: { bodice: "#16214a", skirt: "#1d2b57", panel: "#3b4f9a", motif: "#c9ced6", detail: "#ffffff", trim: "#c9ced6", sleeve: "#16214a", collar: "#c9ced6", lining: "#b9a6e8", crystal: "#ffffff" } } },
     { id: "bloom", name: "Bloom", blurb: "Lilac with roses that cascade over the shoulder",
-      d: { neck: "square", collar: "peter", waist: "natural", skirt: "petal", sleeves: "puff", fabric: "satin", skirtFabric: "satin", motif: "floral", tech: "applique", panels: "none", sparkle: "cascade", stone: "clear",
+      d: { shoulder: "florals", neck: "square", collar: "peter", waist: "natural", skirt: "petal", sleeves: "puff", fabric: "satin", skirtFabric: "satin", motif: "floral", tech: "applique", panels: "none", sparkle: "cascade", stone: "clear",
         c: { bodice: "#c3a6e6", skirt: "#b597e0", panel: "#e9dcfb", motif: "#f06a9b", detail: "#3e9a5a", trim: "#ffffff", sleeve: "#c3a6e6", collar: "#ffffff", lining: "#f8c9dc", crystal: "#ffffff" } } },
     { id: "electric", name: "Electric", blurb: "Electric blue and gold art deco, 3D pleated collar",
-      d: { neck: "square", collar: "pleats", waist: "v", skirt: "pleats", sleeves: "bell", fabric: "metallic", skirtFabric: "satin", motif: "geo", tech: "both", panels: "sash", sparkle: "allover", stone: "tinted",
+      d: { shoulder: "pleats", neck: "square", collar: "pleats", waist: "v", skirt: "pleats", sleeves: "bell", fabric: "metallic", skirtFabric: "satin", motif: "geo", tech: "both", panels: "sash", sparkle: "allover", stone: "tinted",
         c: { bodice: "#1f49d6", skirt: "#1f49d6", panel: "#e0b43a", motif: "#f2cf5b", detail: "#ffffff", trim: "#e0b43a", sleeve: "#1f49d6", collar: "#e0b43a", lining: "#e0b43a", crystal: "#fff1b8" } } },
     { id: "candy", name: "Candy pop", blurb: "Hot pink and sunshine yellow, hearts and ruffles",
-      d: { neck: "sweetheart", collar: "ruffle", waist: "natural", skirt: "tiers", sleeves: "puff", fabric: "sequin", skirtFabric: "satin", motif: "heart", tech: "both", panels: "sides", sparkle: "allover", stone: "ab",
+      d: { shoulder: "bows", neck: "sweetheart", collar: "ruffle", waist: "natural", skirt: "tiers", sleeves: "puff", fabric: "sequin", skirtFabric: "satin", motif: "heart", tech: "both", panels: "sides", sparkle: "allover", stone: "ab",
         c: { bodice: "#e6337f", skirt: "#e6337f", panel: "#ffe14d", motif: "#ffe14d", detail: "#ffffff", trim: "#ffe14d", sleeve: "#e6337f", collar: "#ffffff", lining: "#ffe14d", crystal: "#ffffff" } } },
     { id: "monarch", name: "Monarch", blurb: "Coral and black with butterflies in flight",
-      d: { neck: "keyhole", collar: "none", waist: "v", skirt: "tulle", sleeves: "sheer", fabric: "satin", skirtFabric: "ombre", motif: "butterfly", tech: "both", panels: "centre", sparkle: "cascade", stone: "ab",
+      d: { shoulder: "none", neck: "keyhole", collar: "none", waist: "v", skirt: "tulle", sleeves: "sheer", fabric: "satin", skirtFabric: "ombre", motif: "butterfly", tech: "both", panels: "centre", sparkle: "cascade", stone: "ab",
         c: { bodice: "#f3836e", skirt: "#f3836e", panel: "#1b1b1f", motif: "#1b1b1f", detail: "#ffb35c", trim: "#1b1b1f", sleeve: "#1b1b1f", collar: "#1b1b1f", lining: "#1b1b1f", crystal: "#ffffff" } } },
     { id: "pocket", name: "Pocket green", blurb: "Our own colours: deep green, coral and gold",
       d: Object.assign({}, BASE) }
@@ -777,7 +779,48 @@
         break;
       }
     }
+    out.push(shoulderArt(d, a, u));
     return out.join("");
+  }
+
+  // Shoulder details, drawn over the top of each sleeve.
+  function shoulderArt(d, a, u) {
+    const C = d.c; const { x0, armW, shY, s } = a; const top = shY - 4;
+    switch (d.shoulder) {
+      case "crystal": {
+        const band = `M${P2(x0 - armW - 2, shY + 7)}Q${P2(x0, top - 3)} ${P2(x0 + armW + 2, shY + 7)}`;
+        const pts = []; for (let i = 0; i <= 6; i++) { const t = i / 6, x = x0 - armW * 0.9 + t * armW * 1.8, y = shY + 5 - Math.sin(t * Math.PI) * 8; pts.push([x, y, i % 2 ? 0.9 : 1.2]); }
+        const drops = [-0.5, 0, 0.5].map((k) => [x0 + k * armW, shY + 9 + (k ? 0 : 2), k ? 1.1 : 1.6]);
+        return `<path d="${band}" stroke="${shade(C.trim, -0.35)}" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="${band}" stroke="${C.trim}" stroke-width="3.4" fill="none" stroke-linecap="round"/>` + stones(pts, d, u, false) + stones(drops, d, u);
+      }
+      case "pleats": {
+        let o = ""; const n = 9;
+        for (let i = 0; i < n; i++) { const a0 = Math.PI * (1 + i / n), a1 = Math.PI * (1 + (i + 1) / n), r0 = armW * 0.5, r1 = armW * 1.55, cx = x0, cy = shY + 6;
+          o += `<path d="M${P2(cx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0)}L${P2(cx + Math.cos(a0) * r1, cy + Math.sin(a0) * r1 * 0.9)}L${P2(cx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1 * 0.9)}L${P2(cx + Math.cos(a1) * r0, cy + Math.sin(a1) * r0)}Z" fill="${i % 2 ? shade(C.collar, 0.25) : shade(C.collar, -0.22)}" stroke="${shade(C.collar, -0.4)}" stroke-width=".3"/>`; }
+        return o + `<circle cx="${F(x0)}" cy="${F(shY + 5)}" r="1.6" fill="${C.trim}"/>` + stones([[x0, shY + 5, 1.1]], d, u, false);
+      }
+      case "ruffle": {
+        let o = ""; const n = 8;
+        for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, x1 = x0 - armW * 1.35 + t0 * armW * 2.7, x2 = x0 - armW * 1.35 + t1 * armW * 2.7, f = (t) => shY + 10 - Math.sin(t * Math.PI) * 13;
+          o += `<path d="M${P2(x0, shY + 5)}L${P2(x1, f(t0))}Q${P2((x1 + x2) / 2, f((t0 + t1) / 2) - 2.5)} ${P2(x2, f(t1))}Z" fill="${i % 2 ? C.collar : shade(C.collar, -0.15)}" stroke="${shade(C.collar, -0.4)}" stroke-width=".3"/>`; }
+        return o + (d.sparkle !== "none" ? stoneLine(`M${P2(x0 - armW * 1.2, shY + 7)}Q${P2(x0, shY - 9)} ${P2(x0 + armW * 1.2, shY + 7)}`, d, 0.7, 1.4) : "");
+      }
+      case "bows": {
+        const c = C.trim, cd = shade(c, -0.4), bx = x0 - s * 1, by = shY + 1, w = armW * 0.95;
+        return `<g transform="translate(${F(bx)} ${F(by)}) rotate(${s * 8})"><path d="M0 2L-3 10M0 2L3 10" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M0 0C${F(-w * 0.5)} ${F(-w * 0.8)} ${F(-w * 1.2)} ${F(-w * 0.4)} ${F(-w * 1.05)} ${F(w * 0.25)}C${F(-w * 0.9)} ${F(w * 0.7)} ${F(-w * 0.3)} ${F(w * 0.3)} 0 0ZM0 0C${F(w * 0.5)} ${F(-w * 0.8)} ${F(w * 1.2)} ${F(-w * 0.4)} ${F(w * 1.05)} ${F(w * 0.25)}C${F(w * 0.9)} ${F(w * 0.7)} ${F(w * 0.3)} ${F(w * 0.3)} 0 0Z" fill="${c}" stroke="${cd}" stroke-width=".5"/><path d="M${F(-w * 0.75)} ${F(-w * 0.1)}Q${F(-w * 0.4)} ${F(-w * 0.35)} ${F(-w * 0.15)} 0M${F(w * 0.75)} ${F(-w * 0.1)}Q${F(w * 0.4)} ${F(-w * 0.35)} ${F(w * 0.15)} 0" stroke="${shade(c, 0.45)}" stroke-width=".5" fill="none"/></g>` + stones([[bx, by, 1.5]], d, u);
+      }
+      case "florals": {
+        if (s > 0) return "";
+        const items = [].concat(rose(x0 + 1, shY - 1, 4.4), rose(x0 - armW * 0.9, shY + 6, 3.4), rose(x0 + armW * 0.8, shY + 5, 2.8), leaf(x0 - armW * 0.3, shY + 10, 6, 110), leaf(x0 + armW * 1.1, shY - 2, 5.5, -30), leaf(x0 - armW * 1.4, shY, 5, -150));
+        return paint(items, Object.assign({}, d, { tech: d.tech === "crystal" ? "both" : d.tech }), u);
+      }
+      case "cape": {
+        const p = `M${P2(x0 - armW - 3, shY + 2)}Q${P2(x0, top - 5)} ${P2(x0 + armW + 3, shY + 2)}L${P2(x0 + armW * 1.7, shY + 26)}Q${P2(x0, shY + 33)} ${P2(x0 - armW * 1.7, shY + 26)}Z`;
+        const edge = `M${P2(x0 - armW * 1.7, shY + 26)}Q${P2(x0, shY + 33)} ${P2(x0 + armW * 1.7, shY + 26)}`;
+        return `<path d="${p}" fill="${C.panel}" fill-opacity=".45" stroke="${shade(C.panel, -0.3)}" stroke-width=".4"/><path d="${p}" fill="url(#${u}mesh)" opacity=".5"/><path d="M${P2(x0 - armW * 0.5, shY)}L${P2(x0 - armW * 0.9, shY + 27)}M${P2(x0 + armW * 0.5, shY)}L${P2(x0 + armW * 0.9, shY + 27)}" stroke="${shade(C.panel, -0.3)}" stroke-width=".4" opacity=".6"/>` + stoneLine(edge, d, 1, 1.6);
+      }
+      default: return "";
+    }
   }
 
   // ---------- the studio screen ----------
@@ -785,6 +828,8 @@
   // Locked until payments exist. A preview switch (#/studio/<dancer>/preview) lets the team test it.
   function open() { try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; } }
 
+  // The steps, in the order a dress is built: collar, shoulders, sleeves, skirt, then the designs on top (Shannon, Dec 2).
+  const STEPS = [["looks", "Looks"], ["collar", "Collar"], ["shoulders", "Shoulders"], ["sleeves", "Sleeves"], ["skirt", "Skirt"], ["designs", "Designs"], ["colours", "Colours"]];
   let tab = "looks", part = "bodice", view = "close";
   function init(A, H) {
     const { esc: e, toast } = A;
@@ -817,13 +862,14 @@
       let panel = "";
       if (tab === "looks") panel = `<p class="small muted" style="margin-top:0">Start from a finished look, then change anything.</p>
         <div class="ds-looks">${LOOKS.map((l, i) => `<button type="button" class="ds-look" data-ds="look" data-v="${l.id}"><span class="ds-look-art">${H.draw(av, { uid: "l" + i, body: H.bodyOf(dn), design: full(l.d), crop: true, label: l.name })}</span><strong>${e(l.name)}</strong><span class="small muted">${e(l.blurb)}</span></button>`).join("")}</div>`;
-      else if (tab === "shape") panel = `<h3>Neckline</h3>${chips(NECKS, "neck", d.neck)}<h3>Collar</h3>${chips(COLLARS, "collar", d.collar)}
-        <h3>Waist</h3>${chips(WAISTS, "waist", d.waist)}<h3>Skirt</h3>${chips(SKIRTS, "skirt", d.skirt)}<h3>Sleeves</h3>${chips(SLEEVES, "sleeves", d.sleeves)}`;
-      else if (tab === "designs") panel = `<h3>Designs</h3>${chips(MOTIFS, "motif", d.motif)}<h3>Made with</h3>${chips(TECHS, "tech", d.tech)}<h3>Colour panels</h3>${chips(PANELS, "panels", d.panels)}`;
-      else if (tab === "fabric") panel = `<h3>Bodice and sleeves</h3>${chips(FABRICS, "fabric", d.fabric)}<h3>Skirt</h3>${chips(FABRICS, "skirtFabric", d.skirtFabric)}
-        ${d.fabric === "ombre" || d.skirtFabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
-      else if (tab === "sparkle") panel = `<h3>Crystals</h3>${chips(SPARKLES, "sparkle", d.sparkle)}<h3>Stones</h3>${chips(STONES, "stone", d.stone)}
-        <p class="small muted">Crystal colour is under Colours.</p>`;
+      else if (tab === "collar") panel = `<h3>Neckline</h3>${chips(NECKS, "neck", d.neck)}<h3>Collar</h3>${chips(COLLARS, "collar", d.collar)}`;
+      else if (tab === "shoulders") panel = `<h3>Shoulder details</h3>${chips(SHOULDERS, "shoulder", d.shoulder)}<h3>Bodice fabric</h3>${chips(FABRICS, "fabric", d.fabric)}
+        ${d.fabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
+      else if (tab === "sleeves") panel = `<h3>Sleeves</h3>${chips(SLEEVES, "sleeves", d.sleeves)}<p class="small muted">Sleeves are made in the bodice fabric. Their colour is under Colours.</p>`;
+      else if (tab === "skirt") panel = `<h3>Waist</h3>${chips(WAISTS, "waist", d.waist)}<h3>Skirt</h3>${chips(SKIRTS, "skirt", d.skirt)}<h3>Skirt fabric</h3>${chips(FABRICS, "skirtFabric", d.skirtFabric)}
+        ${d.skirtFabric === "ombre" ? `<p class="small muted">Ombré fades from the main colour into the panel colour.</p>` : ""}`;
+      else if (tab === "designs") panel = `<h3>Designs</h3>${chips(MOTIFS, "motif", d.motif)}<h3>Made with</h3>${chips(TECHS, "tech", d.tech)}<h3>Colour panels</h3>${chips(PANELS, "panels", d.panels)}
+        <h3>Crystals</h3>${chips(SPARKLES, "sparkle", d.sparkle)}<h3>Stones</h3>${chips(STONES, "stone", d.stone)}`;
       else {
         const cur = d.c[part]; const [h, s, l] = toHsl(cur);
         panel = `<h3>Colour stories</h3><div class="ds-stories">${STORIES.map((st, i) => `<button type="button" class="ds-story" data-ds="story" data-v="${i}" title="${e(st.name)}"><span>${st.c.slice(0, 6).map((c) => `<i style="background:${c}"></i>`).join("")}</span>${e(st.name)}</button>`).join("")}</div>
@@ -841,6 +887,7 @@
           <button type="button" class="btn ghost sm" data-ds="matchall" style="margin-top:10px">Use this colour for the whole dress</button>`;
       }
       const wearing = av.outfit === "designed";
+      const si = STEPS.findIndex((x) => x[0] === tab), next = STEPS[si + 1];
       return {
         title: "Dress studio", tab: "scores", back: true,
         html: `
@@ -849,8 +896,8 @@
           <div class="ds-viewsw" role="group" aria-label="View"><button type="button" class="${view === "close" ? "on" : ""}" data-ds="view" data-v="close">Close up</button><button type="button" class="${view === "whole" ? "on" : ""}" data-ds="view" data-v="whole">Whole dancer</button></div>
           <button type="button" class="btn ghost sm av-dice" data-ds="random">🎲 Surprise me</button>
           <span class="chip av-plus ds-chip">Pocket Plus</span></div>
-        <div class="pill-tabs ds-tabs">${[["looks", "Looks"], ["shape", "Shape"], ["designs", "Designs"], ["fabric", "Fabric"], ["sparkle", "Sparkle"], ["colours", "Colours"]].map(([k, n]) => `<button data-ds-tab="${k}" class="${tab === k ? "on" : ""}">${n}</button>`).join("")}</div>
-        <div class="card av-panel">${panel}</div>
+        <div class="pill-tabs ds-tabs">${STEPS.map(([k, n], i) => `<button data-ds-tab="${k}" class="${tab === k ? "on" : ""}">${i && i < STEPS.length - 1 ? `<b>${i}</b> ` : ""}${n}</button>`).join("")}</div>
+        <div class="card av-panel">${panel}${next ? `<button type="button" class="btn block ds-next" data-ds-tab="${next[0]}">Next: ${e(next[1])} →</button>` : ""}</div>
         <div class="ds-actions">
           <button type="button" class="btn" data-ds="wear">${wearing ? `✓ ${e(dn.name)} is wearing it` : `Put it on ${e(dn.name)}`}</button>
           <button type="button" class="btn ghost" data-ds="save">Save to my designs</button>
@@ -874,7 +921,7 @@
       const p = (a) => a[Math.floor(Math.random() * a.length)].id;
       const st = STORIES[Math.floor(Math.random() * STORIES.length)];
       const c = {}; PART_IDS.forEach((k, i) => { c[k] = st.c[i]; });
-      return full({ neck: p(NECKS), collar: p(COLLARS), waist: p(WAISTS), skirt: p(SKIRTS), sleeves: p(SLEEVES), fabric: p(FABRICS.slice(0, 5)), skirtFabric: p(FABRICS),
+      return full({ neck: p(NECKS), collar: p(COLLARS), shoulder: p(SHOULDERS), waist: p(WAISTS), skirt: p(SKIRTS), sleeves: p(SLEEVES), fabric: p(FABRICS.slice(0, 5)), skirtFabric: p(FABRICS),
         motif: p(MOTIFS.slice(0, -1)), tech: p(TECHS), panels: p(PANELS), sparkle: p(SPARKLES.slice(1)), stone: p(STONES), c });
     }
 
@@ -883,7 +930,7 @@
       if (!location.hash.startsWith("#/studio")) return;
       const t = ev.target.closest("[data-ds], [data-ds-tab]"); if (!t) return;
       const dn = dnNow(); if (!dn || !open()) return;
-      if (t.dataset.dsTab) { tab = t.dataset.dsTab; A.rerender(); return; }
+      if (t.dataset.dsTab) { tab = t.dataset.dsTab; A.rerender(); if (t.classList.contains("ds-next")) { const tabs = document.querySelector(".ds-tabs"); if (tabs) tabs.scrollIntoView({ block: "start", behavior: "smooth" }); } return; }
       const k = t.dataset.ds, v = t.dataset.v; let d = designOf(dn);
       switch (k) {
         case "view": view = v; A.rerender(); return;
@@ -926,5 +973,5 @@
     A.ext.studio = screen;
   }
 
-  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, WAISTS, SKIRTS, SLEEVES, FABRICS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
+  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, FABRICS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
 })();
