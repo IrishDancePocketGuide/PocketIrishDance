@@ -17,7 +17,12 @@
     { e: "🧴", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><rect x="15" y="22" width="34" height="32" rx="4" fill="#f7f7f7" stroke="#8fa0a0" stroke-width="1.6"/><path d="M15 31H49V45H15Z" fill="#f3836e"/><text x="32" y="41.5" font-size="9" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif">GLUE</text><ellipse cx="32" cy="54" rx="17" ry="4.5" fill="#e6ecec" stroke="#8fa0a0" stroke-width="1.6"/><ellipse cx="32" cy="10" rx="17" ry="4" fill="#eef3f3" stroke="#8fa0a0" stroke-width="1.6"/><path d="M15 14Q15 9 20 9H44Q49 9 49 14V22H15Z" fill="#dfe9ea" stroke="#8fa0a0" stroke-width="1.6"/><ellipse cx="32" cy="22" rx="17" ry="4" fill="#eef3f3" stroke="#8fa0a0" stroke-width="1.6"/><path d="M19 26V51" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>', n: "Sock glue", t: "A twist-up glue stick that keeps poodle socks from slipping down.", c: "#dbe9fb" },
     { e: "🏆", n: "Trophies", t: "Big prizes for top placings.", c: "#f7e1c6" },
     { e: "🎻", n: "Fiddles", t: "A classic Irish dance instrument, often heard at a feis.", c: "#f3d6d0" },
-    { e: "🥨", n: "Snacks", t: "Every feis bag needs some for the long waits between dances.", c: "#f6e8d6" }
+    { e: "🥨", n: "Snacks", t: "Every feis bag needs some for the long waits between dances.", c: "#f6e8d6" },
+    { e: "⬛", svg: '<svg viewBox="4 10 56 48" width="1em" height="1em"><path d="M41 44L49 56L43 58.5L35 46Z" fill="#111" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 28V40A24 10 0 0 0 56 40V28Z" fill="#111" stroke="#000" stroke-width="1.5"/><ellipse cx="32" cy="28" rx="24" ry="10" fill="#2a2a2a" stroke="#000" stroke-width="1.5"/><ellipse cx="32" cy="28" rx="18" ry="7.5" fill="none" stroke="#000" stroke-width=".7" opacity=".5"/><ellipse cx="32" cy="28" rx="12" ry="5" fill="#d9c7a7" stroke="#b49a6e" stroke-width="1.2"/><ellipse cx="32" cy="28.6" rx="9.5" ry="3.8" fill="#e4e8ea"/></svg>', n: "Black electrical tape", t: "Handy for quick fixes on feis day, like keeping hard shoe straps and buckles in place.", c: "#e4e8ea" },
+    { e: "⬜", svg: '<svg viewBox="4 10 56 48" width="1em" height="1em"><path d="M41 44L49 56L43 58.5L35 46Z" fill="#e9eeee" stroke="#8fa0a0" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 28V40A24 10 0 0 0 56 40V28Z" fill="#e9eeee" stroke="#8fa0a0" stroke-width="1.5"/><ellipse cx="32" cy="28" rx="24" ry="10" fill="#ffffff" stroke="#8fa0a0" stroke-width="1.5"/><ellipse cx="32" cy="28" rx="18" ry="7.5" fill="none" stroke="#8fa0a0" stroke-width=".7" opacity=".5"/><ellipse cx="32" cy="28" rx="12" ry="5" fill="#d9c7a7" stroke="#b49a6e" stroke-width="1.2"/><ellipse cx="32" cy="28.6" rx="9.5" ry="3.8" fill="#ece6f7"/></svg>', n: "White electrical tape", t: "For quick fixes that blend in with white poodle socks.", c: "#ece6f7" },
+    { e: "🥤", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><rect x="26" y="3" width="12" height="8" rx="2" fill="#1f2d3d"/><rect x="29" y="0.5" width="6" height="4" rx="1.5" fill="#f3836e"/><path d="M24 11H40L43 17V58Q43 62 39 62H25Q21 62 21 58V17Z" fill="#3aa0f0" stroke="#1f6fb0" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 26H43V44H21Z" fill="#fff"/><path d="M24 35L30 30L33 36L40 31" stroke="#f3836e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 47V57" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".6"/></svg>', n: "Sports drinks", t: "Dancing is thirsty work! A drink between rounds helps.", c: "#d8ecf8" },
+    { e: "🖌️", svg: '<svg viewBox="0 0 64 64" width="1em" height="1em"><g transform="rotate(35 32 32)"><path d="M25 6Q32 -4 39 6Q43 13 39 20H25Q21 13 25 6Z" fill="#e8b4a6" stroke="#b98276" stroke-width="1.2"/><path d="M28 6Q32 2 36 6" stroke="#fff" stroke-width="1.6" fill="none" opacity=".7"/><rect x="26" y="19" width="12" height="8" rx="1.5" fill="#c9ccd1" stroke="#8b9096" stroke-width="1.2"/><path d="M27.5 27H36.5L35 60Q32 63 29 60Z" fill="#1a1a1a"/></g></svg>', n: "Makeup brushes", t: "For stage makeup touch-ups before going on.", c: "#f5e1ea" },
+    { e: "💄", n: "Lipstick", t: "A little color so faces don't wash out under the stage lights.", c: "#fbe0e6" }
   ];
   const KEY = "pid.sort";
 
@@ -43,7 +48,7 @@
   }
 
   // Levels get harder by adding more kinds of gear. There are always two empty bags to start.
-  function kindsFor(level) { return Math.min(ITEMS.length, 3 + Math.floor((level - 1) / 2)); }
+  function kindsFor(level) { return Math.min(10, ITEMS.length, 3 + Math.floor((level - 1) / 2)); } // at most 10 kinds so the bags fit on a phone
 
   // Depth-first search for a way to finish. Returns the moves, or null if none found within the limit.
   function solve(start, limit) {
@@ -128,7 +133,7 @@
     }
     function persist() { N.cur = { level: G.level, bags: G.bags, moves: G.moves, spare: G.spare }; ls.save(N); }
 
-    // Ghillies, poodle socks, sock glue and shamrocks are drawn for the app. Hard shoes are the shoe emoji turned black; the rest are emoji.
+    // Ghillies, poodle socks, sock glue, shamrocks, tape, sports drinks and makeup brushes are drawn for the app. Hard shoes are the shoe emoji turned black; the rest are emoji.
     const art = (it) => it.svg || (it.black ? `<span class="bs-black">${it.e}</span>` : it.e);
     function itemHtml(k, extra) {
       const it = ITEMS[k];
@@ -259,7 +264,7 @@
 
     return {
       screen,
-      status() { N = ls.load(); return N.level > 1 ? `Level ${N.level} · ${N.level - 1} packed` : "10 kinds of feis gear to pack"; }
+      status() { N = ls.load(); return N.level > 1 ? `Level ${N.level} · ${N.level - 1} packed` : `${ITEMS.length} kinds of feis gear to pack`; }
     };
   };
   window.PID_SORT.GHILLIE = ITEMS[0].svg; // games.js uses it on the bingo card
