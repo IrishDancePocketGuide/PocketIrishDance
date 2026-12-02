@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "80"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "81"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -585,6 +585,30 @@
         ${o.pick ? (S.profile.org === o.id ? `<p style="margin:10px 0 0"><span class="chip">✓ Your organization</span></p>` :
           `<div class="row wrap" style="margin-top:10px;gap:8px">${S.profile.org ? `<button class="btn ghost sm" data-view-org="${o.id}">Look around ${esc(o.name)}</button>` : ""}<button class="btn ${S.profile.org ? "plain" : "ghost"} sm" data-set-org="${o.id}">${S.profile.org ? "Switch to " + esc(o.name) : "This is us: " + esc(o.name)}</button></div>`) : ""}
       </article>`).join("")}`
+    };
+  };
+
+  screens.resources = function () {
+    const list = D.resources || [];
+    const kinds = [...new Set(list.map((r) => r.kind || "More"))];
+    const card = (r) => `<article class="card res">
+        <a class="res-logo" href="${esc(r.url)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} (opens their website)">
+          ${r.logo ? `<img src="${esc(r.logo)}" alt="${esc(r.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : ""}
+          <span class="res-name"${r.logo ? " hidden" : ""}>${esc(r.name)}</span>
+        </a>
+        <h3 style="margin-top:12px">${esc(r.name)}</h3>
+        <p class="small muted" style="margin:0">${esc(r.blurb)}</p>
+        <div class="row wrap" style="gap:8px;margin-top:12px">
+          <a class="btn sm" href="${esc(r.url)}" target="_blank" rel="noopener">Visit website ↗</a>
+          ${(r.links || []).map((l) => `<a class="btn ghost sm" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}
+        </div>
+      </article>`;
+    return {
+      title: "Trusted resources", tab: "resources",
+      html: `<h2>Trusted resources</h2>
+      <p class="muted" style="margin-top:0">Places we think dance families will find useful. Nobody pays to be listed here, and we don't run ads.</p>
+      ${kinds.map((k) => `<div class="az">${esc(k.toUpperCase())}</div>` + list.filter((r) => (r.kind || "More") === k).map(card).join("")).join("")}
+      <p class="small muted" style="text-align:center;margin-top:18px">Know a resource other families would love? <a href="${feedbackLink(FEEDBACK[1])}">Tell us</a>. Links open the other site, which has its own privacy policy.</p>`
     };
   };
 
@@ -1400,6 +1424,7 @@
       case "settings": v = screens.settings(); break;
       case "schools": v = screens.schools(); break;
       case "feis": v = screens.feis(); break;
+      case "resources": v = screens.resources(); break;
       case "privacy": v = { title: "Privacy policy", tab: "", back: true, html: window.PID_LEGAL.privacy() }; break;
       case "terms": v = { title: "Terms of use", tab: "", back: true, html: window.PID_LEGAL.terms() }; break;
       default: v = ext[parts[0]] ? ext[parts[0]](parts, q) : screens.home();
