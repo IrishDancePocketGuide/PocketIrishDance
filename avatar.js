@@ -26,7 +26,7 @@
   const EYES = [{ id: "brown", c: "#4a2c17" }, { id: "hazel", c: "#7a5a2a" }, { id: "green", c: "#3d7a4a" }, { id: "blue", c: "#3a6ea8" }, { id: "grey", c: "#6d7b85" }];
   // Colours a dress can be. Names are what families write, so a listing's "Colours" text can be read.
   const COLOURS = [
-    { id: "black", name: "Black", c: "#1b1b1f" }, { id: "white", name: "White", c: "#f7f7f4" }, { id: "silver", name: "Silver", c: "#c9ced6" },
+    { id: "pocket", name: "Pocket green", c: "#024445" }, { id: "black", name: "Black", c: "#1b1b1f" }, { id: "white", name: "White", c: "#f7f7f4" }, { id: "silver", name: "Silver", c: "#c9ced6" },
     { id: "gold", name: "Gold", c: "#d4a93a" }, { id: "teal", name: "Teal", c: "#0f7c7d" }, { id: "turquoise", name: "Turquoise", c: "#2cc3c0" },
     { id: "royal", name: "Royal blue", c: "#2850b8" }, { id: "navy", name: "Navy", c: "#1d2b57" }, { id: "skyblue", name: "Sky blue", c: "#8cc8ee" },
     { id: "purple", name: "Purple", c: "#6a3aa8" }, { id: "lilac", name: "Lilac", c: "#c3a6e6" }, { id: "pink", name: "Pink", c: "#f4a7c6" },
@@ -64,7 +64,7 @@
   const light = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) > 150; };
 
   const DEFAULT = { skin: "s2", hair: "bunwig", hairColor: "auburn", head: "tiara", headColor: "silver", eyes: "blue", freckles: false, glasses: false,
-    outfit: "dress", socks: "poodle", dress: { style: "school", main: "emerald", accent: "green", trim: "gold", pattern: "celtic", sleeves: "solid", collar: "lace", bling: "none" } };
+    outfit: "dress", socks: "poodle", dress: { style: "school", main: "pocket", accent: "coral", trim: "coral", pattern: "celtic", sleeves: "solid", collar: "lace", bling: "none" } };
   function norm(av) {
     av = Object.assign({}, DEFAULT, av || {});
     av.dress = Object.assign({}, DEFAULT.dress, (av || {}).dress || {});
@@ -157,7 +157,8 @@
     // Neck and body.
     P.push(`<path d="M${100 - hr * 0.26} ${neckY - 6}L${100 - hr * 0.26} ${shY}L${100 + hr * 0.26} ${shY}L${100 + hr * 0.26} ${neckY - 6}Z" fill="${skinD}"/>`);
     const torso = `M${100 - sw} ${shY + 4}Q${100 - sw} ${shY - 3} ${100 - sw + 8} ${shY - 3}L${100 + sw - 8} ${shY - 3}Q${100 + sw} ${shY - 3} ${100 + sw} ${shY + 4}L${100 + cw} ${shY + (waistY - shY) * 0.45}L${100 + ww} ${waistY}L${100 + hw} ${hipY + 4}L${100 - hw} ${hipY + 4}L${100 - ww} ${waistY}L${100 - cw} ${shY + (waistY - shY) * 0.45}Z`;
-    if (look) P.push(dressArt(look, Object.assign(dg, { torso })));
+    const da = look ? dressArt(look, Object.assign(dg, { torso })) : null;
+    if (da) P.push(typeof da === "string" ? da : da.front);
     else if (av.outfit === "class") {
       P.push(`<path d="${torso}" fill="#1b1b1f"/>`);
       P.push(`<path d="M${100 - ww - 2} ${waistY}L${100 - hw - 12} ${hipY + 30}Q100 ${hipY + 36} ${100 + hw + 12} ${hipY + 30}L${100 + ww + 2} ${waistY}Z" fill="#26262b"/>`);
@@ -181,8 +182,9 @@
     });
 
 
+    if (da && typeof da !== "string") P.push(da.skirt);
     // The shawl's brooch sits on top of the left shoulder (school and classic dresses).
-    if (look && (look.style === "school" || look.style === "classic")) P.push(`<g transform="translate(${100 - hr * 0.32 - 9} ${shY + 7})"><path d="M-10 5L10 -5" stroke="#8a6a12" stroke-width="1.3" stroke-linecap="round"/><circle r="5.6" fill="#d4a93a" stroke="#8a6a12" stroke-width="1"/><circle r="2.8" fill="none" stroke="#8a6a12" stroke-width=".9"/><circle r="1.6" fill="#2f9e44"/></g>`);
+    if (look && (look.style === "school" || look.style === "classic")) P.push(`<g transform="translate(${100 - hr * 0.32 - 9} ${shY + 7})"><path d="M-10 5L10 -5" stroke="#c9ced6" stroke-width="1.3" stroke-linecap="round"/><circle r="5.6" fill="${col(COLOURS, look.trim)}" stroke="${shade(col(COLOURS, look.trim), -0.35)}" stroke-width="1"/><circle r="2.8" fill="none" stroke="#fff" stroke-width=".9"/><circle r="1.6" fill="#fff"/></g>`);
 
     // Head.
     P.push(`<ellipse cx="${100 - hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/><ellipse cx="${100 + hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/>`);
@@ -369,7 +371,7 @@
     const m = col(COLOURS, look.main), a = col(COLOURS, look.accent), t = col(COLOURS, look.trim);
     const md = shade(m, -0.22), td = shade(t, -0.35), ad = shade(a, -0.2);
     // Knots must show on their panel: if trim and accent match, use white or black.
-    const k = look.trim === look.accent ? (light(a) ? "#1b1b1f" : "#ffffff") : t, kd = shade(k, -0.35);
+    const k = look.trim === look.accent ? (["white", "silver", "yellow", "skyblue", "lilac", "pink"].includes(look.accent) ? "#1b1b1f" : "#ffffff") : t, kd = shade(k, -0.35);
     const { sw, hw, shY, waistY, hipY, hr, u } = g;
     const out = [];
     if (look.style === "boys") {
@@ -382,6 +384,7 @@
       return out.join("");
     }
     const G = dressGeo(look, g);
+    const sk = []; // the skirt goes on top of the arms, so the hands tuck behind it
     const { wSeam, hem, hemW, bw, bsw, bww, vDrop } = G;
     const seamC = wSeam + vDrop;                       // centre front of the waist seam
     const chestY = shY + (waistY - shY) * 0.45;
@@ -391,43 +394,43 @@
     // Skirt: stiff panels flaring out, slightly bell-shaped, with a curved hem.
     const skirt = `M${100 - bww} ${wSeam}Q${100 - bww - (hemW - bww) * 0.35} ${wSeam + (hem - wSeam) * 0.55} ${100 - hemW} ${hem - 4}Q100 ${hem + 10} ${100 + hemW} ${hem - 4}Q${100 + bww + (hemW - bww) * 0.35} ${wSeam + (hem - wSeam) * 0.55} ${100 + bww} ${wSeam}L100 ${seamC}Z`;
     // A contrast lining peeks out under the stiff skirt's hem.
-    out.push(`<path d="M${100 - hemW + 2} ${hem - 4}Q100 ${hem + 14} ${100 + hemW - 2} ${hem - 4}" stroke="${a}" stroke-width="3.2" fill="none"/>`);
-    out.push(`<clipPath id="${u}sk"><path d="${skirt}"/></clipPath><path d="${skirt}" fill="${m}"/><g clip-path="url(#${u}sk)">`);
+    sk.push(`<path d="M${100 - hemW + 2} ${hem - 4}Q100 ${hem + 14} ${100 + hemW - 2} ${hem - 4}" stroke="${a}" stroke-width="3.2" fill="none"/>`);
+    sk.push(`<clipPath id="${u}sk"><path d="${skirt}"/></clipPath><path d="${skirt}" fill="${m}"/><g clip-path="url(#${u}sk)">`);
     // Panel seams: solo skirts are made of stiff panels.
-    for (let i = -2; i <= 2; i++) { if (!i) continue; const x0 = 100 + (i / 3) * bww, x1 = 100 + (i / 3) * hemW * 1.05; out.push(`<path d="M${x0} ${wSeam + (1 - Math.abs(i) / 3) * vDrop}L${x1} ${hem + 6}" stroke="${md}" stroke-width=".9" opacity=".55"/>`); }
-    if (look.style === "school") for (let i = -3; i <= 3; i++) { if (!i) continue; const x0 = 100 + (i / 4) * bww, x1 = 100 + (i / 4) * hemW; out.push(`<path d="M${x0} ${wSeam + 2}L${x1} ${hem + 2 - Math.abs(i) * 1.2}" stroke="${md}" stroke-width="1.1" opacity=".7"/>`); }
+    for (let i = -2; i <= 2; i++) { if (!i) continue; const x0 = 100 + (i / 3) * bww, x1 = 100 + (i / 3) * hemW * 1.05; sk.push(`<path d="M${x0} ${wSeam + (1 - Math.abs(i) / 3) * vDrop}L${x1} ${hem + 6}" stroke="${md}" stroke-width=".9" opacity=".55"/>`); }
+    if (look.style === "school") for (let i = -3; i <= 3; i++) { if (!i) continue; const x0 = 100 + (i / 4) * bww, x1 = 100 + (i / 4) * hemW; sk.push(`<path d="M${x0} ${wSeam + 2}L${x1} ${hem + 2 - Math.abs(i) * 1.2}" stroke="${md}" stroke-width="1.1" opacity=".7"/>`); }
     // Centre front panel, and side panels for the panels pattern.
     const panel = (c0, c1, col1) => `<path d="M${100 + c0 * bww} ${wSeam + Math.abs(c0) * -vDrop + vDrop}L${100 + c0 * hemW * 0.92} ${hem + 3}Q${100 + (c0 + c1) / 2 * hemW} ${hem + 7} ${100 + c1 * hemW * 0.92} ${hem + 3}L${100 + c1 * bww} ${wSeam + Math.abs(c1) * -vDrop + vDrop}Z" fill="${col1}"/>`;
-    if (look.pattern === "panels") [[-0.95, -0.62], [-0.2, 0.2], [0.62, 0.95]].forEach(([c0, c1]) => out.push(panel(c0, c1, a)));
-    else out.push(panel(-0.34, 0.34, a));
+    if (look.pattern === "panels") [[-0.95, -0.62], [-0.2, 0.2], [0.62, 0.95]].forEach(([c0, c1]) => sk.push(panel(c0, c1, a)));
+    else sk.push(panel(-0.34, 0.34, a));
     // What's on the skirt.
     const midY = wSeam + (hem - wSeam) * 0.5;
     if (look.pattern === "celtic") {
-      out.push(triquetra(100, midY + 2, Math.min(13, (hem - wSeam) * 0.24), k, kd, 1.6));
+      sk.push(triquetra(100, midY + 2, Math.min(13, (hem - wSeam) * 0.24), k, kd, 1.6));
       const lowY = wSeam + (hem - wSeam) * 0.62;
-      [-1, 1].forEach((s) => out.push(triquetra(100 + s * at(lowY) * 0.62, lowY, Math.min(7, (hem - wSeam) * 0.13), t, td, 1.1)));
+      [-1, 1].forEach((s) => sk.push(triquetra(100 + s * at(lowY) * 0.62, lowY, Math.min(7, (hem - wSeam) * 0.13), t, td, 1.1)));
     } else if (look.pattern === "crystals" || look.pattern === "panels") {
       // Appliqué swooshes curling out from the waist.
       [-1, 1].forEach((sd) => {
-        out.push(`<path d="M${100 + sd * bww * 0.35} ${wSeam + vDrop * 0.6}Q${100 + sd * at(midY) * 0.9} ${midY - 4} ${100 + sd * at(hem) * 0.62} ${hem - 6}" stroke="${t}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
-        out.push(spiral(100 + sd * at(midY) * 0.55, midY + 6, 4.2, t, 1.4));
+        sk.push(`<path d="M${100 + sd * bww * 0.35} ${wSeam + vDrop * 0.6}Q${100 + sd * at(midY) * 0.9} ${midY - 4} ${100 + sd * at(hem) * 0.62} ${hem - 6}" stroke="${t}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`);
+        sk.push(spiral(100 + sd * at(midY) * 0.55, midY + 6, 4.2, t, 1.4));
       });
     }
     if (look.pattern === "swirls") {
       const r = Math.min(9, (hem - wSeam) * 0.16);
-      [-1, 0, 1].forEach((s) => out.push(spiral(100 + s * at(midY) * 0.62, midY + Math.abs(s) * 3, r, s ? t : k, 2)));
+      [-1, 0, 1].forEach((s) => sk.push(spiral(100 + s * at(midY) * 0.62, midY + Math.abs(s) * 3, r, s ? t : k, 2)));
     }
     // Hem band with knotwork or crystals.
-    out.push(`<path d="M${100 - hemW} ${hem - 4}Q100 ${hem + 10} ${100 + hemW} ${hem - 4}" stroke="${t}" stroke-width="5" fill="none"/>`);
-    out.push(`<path d="M${100 - hemW} ${hem - 13}Q100 ${hem + 1} ${100 + hemW} ${hem - 13}" stroke="${t}" stroke-width="1.2" fill="none" opacity=".9"/>`);
+    sk.push(`<path d="M${100 - hemW} ${hem - 4}Q100 ${hem + 10} ${100 + hemW} ${hem - 4}" stroke="${t}" stroke-width="5" fill="none"/>`);
+    sk.push(`<path d="M${100 - hemW} ${hem - 13}Q100 ${hem + 1} ${100 + hemW} ${hem - 13}" stroke="${t}" stroke-width="1.2" fill="none" opacity=".9"/>`);
     // A row of beads along the hem.
-    { const hb = (x) => hem - 4 + 7 * (1 - Math.pow((x - 100) / hemW, 2)); for (let i = 1; i < 16; i++) { const x = 100 - hemW + (i * hemW * 2) / 16; out.push(`<circle cx="${x.toFixed(1)}" cy="${(hb(x) - 0.5).toFixed(1)}" r="1.25" fill="${light(t) ? "#ffffff" : shade(t, 0.5)}"/>`); } }
+    { const hb = (x) => hem - 4 + 7 * (1 - Math.pow((x - 100) / hemW, 2)); for (let i = 1; i < 16; i++) { const x = 100 - hemW + (i * hemW * 2) / 16; sk.push(`<circle cx="${x.toFixed(1)}" cy="${(hb(x) - 0.5).toFixed(1)}" r="1.25" fill="${light(t) ? "#ffffff" : shade(t, 0.5)}"/>`); } }
     if (look.pattern === "celtic" || look.style === "school") {
       const hy = (x) => hem - 4 + 7 * (1 - Math.pow((x - 100) / hemW, 2));  // the hem curve
-      for (let i = 0; i < 8; i++) { const x0 = 100 - hemW + (i * hemW * 2) / 8, x1 = x0 + (hemW * 2) / 8; out.push(knotBand(x0, x1, hy((x0 + x1) / 2) - 7, 2.1, t, td, 1.1)); }
+      for (let i = 0; i < 8; i++) { const x0 = 100 - hemW + (i * hemW * 2) / 8, x1 = x0 + (hemW * 2) / 8; sk.push(knotBand(x0, x1, hy((x0 + x1) / 2) - 7, 2.1, t, td, 1.1)); }
     }
-    out.push(`</g><path d="${skirt}" fill="none" stroke="${md}" stroke-width="1.2"/>`);
-    out.push(`<path d="${skirt}" fill="url(#${u}fab)"/>`);
+    sk.push(`</g><path d="${skirt}" fill="none" stroke="${md}" stroke-width="1.2"/>`);
+    sk.push(`<path d="${skirt}" fill="url(#${u}fab)"/>`);
 
     // Bodice, with a V or straight waist and a round or V neckline.
     const neck = look.collar === "ruffle" ? `L${100 - nW} ${shY - 3}L100 ${shY + nD}L${100 + nW} ${shY - 3}` : `L${100 - nW} ${shY - 3}Q100 ${shY + nD} ${100 + nW} ${shY - 3}`;
@@ -442,11 +445,7 @@
     // Bodice side knotwork (school and classic): a knot at each side of the chest.
     if (look.pattern === "celtic") [-1, 1].forEach((s) => out.push(triquetra(100 + s * bw * 0.6, chestY + 3, 4.2, t, td, 1)));
     else [-1, 1].forEach((sd) => out.push(`<path d="M${100 + sd * (pw + 2)} ${pTop + 4}q${sd * 9} 4 ${sd * 3} 12q${sd * -6} 8 ${sd * 4} 14" stroke="${t}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`, spiral(100 + sd * (pw + 6), pTop + 3, 2.6, t, 1.2)));
-    // Waist seam trim.
-    out.push(`<path d="M${100 - bww} ${wSeam}L100 ${seamC}L${100 + bww} ${wSeam}" stroke="${t}" stroke-width="3" fill="none" stroke-linejoin="round"/>`);
     out.push(`<path d="${bodice}" fill="url(#${u}fab)"/>`);
-    // A jewel where the waist meets in the middle.
-    out.push(look.pattern === "celtic" ? triquetra(100, seamC - 1, 4, t, td, 1.1) : `<g transform="translate(100 ${seamC - 1})"><path d="M0 -5L4 0L0 5L-4 0Z" fill="${t}" stroke="${td}" stroke-width=".8"/><circle cx="-1" cy="-1.4" r="1.1" fill="#fff"/></g>`);
     // Collar.
     if (look.collar === "lace") {
       const pts = []; for (let i = 0; i <= 8; i++) { const tt = i / 8, x = 100 - nW - 6 + tt * (nW * 2 + 12), y = shY - 3 + Math.sin(tt * Math.PI) * (nD + 2); pts.push([x, y]); }
@@ -458,20 +457,24 @@
     } else out.push(`<path d="M${100 - nW} ${shY - 3}Q100 ${shY + nD} ${100 + nW} ${shY - 3}" stroke="${t}" stroke-width="3" fill="none"/>`);
     // Crystals: none, a sprinkle, or a lot (with rainbow AB stones).
     if (look.bling !== "none") {
-      const R = rng(7), full = look.bling === "full", pts = [];
+      const R = rng(7), full = look.bling === "full", pts = [], skPts = [];
       const n = full ? 46 : 16;
       for (let i = 0; i < n; i++) {
-        const onSkirt = R() < 0.55;
+        const onSkirt = R() < 0.55, dest = onSkirt ? skPts : pts;
         const y = onSkirt ? wSeam + 6 + R() * (hem - wSeam - 12) : shY + 8 + R() * (wSeam - shY - 12);
         const half = onSkirt ? at(y) - 4 : bw - 5;
-        pts.push([100 + (R() * 2 - 1) * half, y, 0.9 + R() * (full ? 1.3 : 0.9)]);
+        dest.push([100 + (R() * 2 - 1) * half, y, 0.9 + R() * (full ? 1.3 : 0.9)]);
       }
       // Clusters along the neckline and waist.
       for (let i = 0; i <= 6; i++) pts.push([100 - bww + (i / 6) * bww, wSeam + (i / 6) * vDrop - 1, 1.4]), pts.push([100 + bww - (i / 6) * bww, wSeam + (i / 6) * vDrop - 1, 1.4]);
-      out.push(crystals(pts, full));
+      out.push(crystals(pts, full)); sk.push(crystals(skPts, full));
     }
     if (G.tight > 0.01) for (let i = 0; i < 3; i++) { const y = shY + 14 + i * 9; out.push(`<path d="M${100 - bw + 4} ${y}q${bw * 0.5} 5 ${bw - 4} 0q${bw * 0.5} -5 ${bw - 4} 0" stroke="${md}" stroke-width="1.4" fill="none" opacity=".9"/>`); }
-    return out.join("");
+    // Waist seam trim.
+    sk.push(`<path d="M${100 - bww} ${wSeam}L100 ${seamC}L${100 + bww} ${wSeam}" stroke="${t}" stroke-width="3" fill="none" stroke-linejoin="round"/>`);
+        // A jewel where the waist meets in the middle.
+    sk.push(look.pattern === "celtic" ? triquetra(100, seamC - 1, 4, t, td, 1.1) : `<g transform="translate(100 ${seamC - 1})"><path d="M0 -5L4 0L0 5L-4 0Z" fill="${t}" stroke="${td}" stroke-width=".8"/><circle cx="-1" cy="-1.4" r="1.1" fill="#fff"/></g>`);
+    return { front: out.join(""), skirt: sk.join("") };
   }
 
   // Sleeves: solid or sheer, with a cuff (crystals on it if the dress sparkles).
