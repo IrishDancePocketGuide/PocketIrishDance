@@ -1177,6 +1177,24 @@ window.PID_DATA = {
         "Dance for family as an 'audience' at home to get used to being watched.",
         "Pick one thing to focus on before each dance, rather than everything at once."
       ] }
+  ],
+
+  // Trusted resources tab. Listings we choose ourselves.
+  // To add one, copy an entry. logo is optional (falls back to the name in brand colours).
+  // kind groups the cards: "Magazines & news", "Learning", "Shops", ...
+  resources: [
+    {
+      id: "idm",
+      name: "Irish Dancing Magazine",
+      kind: "Magazines & news",
+      url: "https://irishdancing.com/",
+      logo: "https://irishdancing.com/images/idm_forrest_green_logo_colored_letters.png",
+      blurb: "The long-running magazine for Irish dancers, teachers and dance families. For more than 25 years it has covered championships, results, dancer stories and advice, in print and online.",
+      links: [
+        { t: "Read the magazine", u: "https://irishdancing.com/shop/magazine-shop/irish-dancing-magazine" },
+        { t: "Find a dance school", u: "https://irishdancing.com/resources/dance-schools" }
+      ]
+    }
   ]
 
 };
