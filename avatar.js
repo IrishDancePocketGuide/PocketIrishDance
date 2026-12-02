@@ -45,9 +45,14 @@
   const SLEEVES = [{ id: "solid", name: "Solid" }, { id: "sheer", name: "Sheer with sparkle" }];
   const COLLARS = [{ id: "lace", name: "Lace collar" }, { id: "round", name: "Round neck" }, { id: "ruffle", name: "V neck with ruffle" }];
   const BLING = [{ id: "none", name: "No crystals" }, { id: "light", name: "A sprinkle" }, { id: "full", name: "Full sparkle" }];
-  const OUTFITS = [{ id: "practice", name: "Practice clothes" }, { id: "class", name: "Class (all black)" }, { id: "dress", name: "Solo dress" }, { id: "boys", name: "Boys' costume" }];
+  const OUTFITS = [{ id: "dress", name: "School dress" }, { id: "practice", name: "Practice clothes" }, { id: "class", name: "Class (all black)" }, { id: "boys", name: "Boys' costume" }];
   const SOCKS = [{ id: "poodle", name: "Poodle socks" }, { id: "tights", name: "Black tights" }, { id: "black", name: "Black socks" }];
 
+  // Everyone's avatar gets the little green school dress for free. Designing your own dress
+  // (styles, colours, patterns, sleeves, crystals) will be a paid Pocket Plus extra (Shannon, Dec 2).
+  // The designer is built but switched off until payments exist.
+  const DESIGNER = false;
+  const BOYS_FREE = { main: "black", accent: "green", trim: "gold" };
   const col = (list, id, fb) => (list.find((x) => x.id === id) || list.find((x) => x.id === fb) || list[0]).c;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -59,7 +64,7 @@
   const light = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) > 150; };
 
   const DEFAULT = { skin: "s2", hair: "bunwig", hairColor: "auburn", head: "tiara", headColor: "silver", eyes: "blue", freckles: false, glasses: false,
-    outfit: "practice", socks: "poodle", dress: { style: "school", main: "emerald", accent: "green", trim: "gold", pattern: "celtic", sleeves: "solid", collar: "lace", bling: "none" } };
+    outfit: "dress", socks: "poodle", dress: { style: "school", main: "emerald", accent: "green", trim: "gold", pattern: "celtic", sleeves: "solid", collar: "lace", bling: "none" } };
   function norm(av) {
     av = Object.assign({}, DEFAULT, av || {});
     av.dress = Object.assign({}, DEFAULT.dress, (av || {}).dress || {});
@@ -117,7 +122,8 @@
 
     const P = [];
     const isBoy = av.outfit === "boys" || (o.dress && o.dress.style === "boys");
-    const look = o.dress || (av.outfit === "dress" ? av.dress : av.outfit === "boys" ? Object.assign({}, av.dress, { style: "boys" }) : null);
+    const own = DESIGNER ? av.dress : DEFAULT.dress;
+    const look = o.dress || (av.outfit === "dress" ? own : av.outfit === "boys" ? Object.assign({}, DESIGNER ? av.dress : BOYS_FREE, { style: "boys" }) : null);
 
     P.push(`<defs><radialGradient id="${u}ck"><stop offset="0" stop-color="#ff8f8f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
       <linearGradient id="${u}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
@@ -531,7 +537,9 @@
         ${av.head !== "none" ? sw(COLOURS, "headColor", av.headColor, "Headpiece colour") : ""}`;
       else if (tab === "outfit") panel = `
         <h3>Wearing</h3>${chips(OUTFITS, "outfit", av.outfit)}
-        ${av.outfit === "dress" || av.outfit === "boys" ? `
+        ${!DESIGNER ? `<div class="av-pro"><strong>👗 Design your own dress</strong><span class="chip av-plus">Pocket Plus · coming soon</span>
+          <p class="small muted" style="margin:6px 0 0">Every avatar gets the green and gold school dress. Soon you'll be able to design a solo dress: the shape, colours, Celtic knots or crystals, sleeves and sparkle.</p></div>` : ""}
+        ${DESIGNER && (av.outfit === "dress" || av.outfit === "boys") ? `
           ${av.outfit === "dress" ? `<h3>Style</h3>${chips(STYLES.filter((s) => s.id !== "boys"), "d.style", av.dress.style)}` : ""}
           <h3>Main colour</h3>${sw(COLOURS, "d.main", av.dress.main, "Main colour")}
           <h3>Second colour</h3>${sw(COLOURS, "d.accent", av.dress.accent, "Second colour")}
@@ -563,7 +571,7 @@
       const av = norm(dn.avatar);
       if (key === "random") {
         Object.assign(av, { skin: pick(SKIN).id, hair: pick(HAIR).id, hairColor: pick(HAIR_COLOURS.slice(0, 7)).id, head: pick(HEAD).id, headColor: pick(["silver", "gold", "white", "coral", "teal"]), eyes: pick(EYES).id,
-          freckles: Math.random() < 0.3, outfit: "dress", dress: Object.assign({}, (() => { const st = pick(["school", "modern", "modern", "classic", "capsleeve"]); return Object.assign({ style: st }, STYLE_DEFAULTS[st]); })(), { main: pick(COLOURS).id, accent: pick(COLOURS).id, trim: pick(["silver", "gold", "white", "black"]) }) });
+          freckles: Math.random() < 0.3, outfit: "dress", dress: !DESIGNER ? DEFAULT.dress : Object.assign({}, (() => { const st = pick(["school", "modern", "modern", "classic", "capsleeve"]); return Object.assign({ style: st }, STYLE_DEFAULTS[st]); })(), { main: pick(COLOURS).id, accent: pick(COLOURS).id, trim: pick(["silver", "gold", "white", "black"]) }) });
       } else if (key === "freckles" || key === "glasses") av[key] = !av[key];
       else if (key === "d.style") av.dress = Object.assign({}, av.dress, STYLE_DEFAULTS[v] || {}, { style: v });
       else if (key.startsWith("d.")) av.dress[key.slice(2)] = v;
