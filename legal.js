@@ -9,7 +9,7 @@ window.PID_LEGAL = (function () {
     operator: "Pocket Irish Dance LLC",
     lawState: "Wyoming",
     email: "pocketirishdance@gmail.com",
-    updated: "2026-12-01"
+    updated: "2026-12-02"
   };
 
   const mail = `<a href="mailto:${L.email}">${L.email}</a>`;
@@ -33,7 +33,7 @@ window.PID_LEGAL = (function () {
         <li>checklist ticks</li>
       </ul>
       <p><strong>Reading results photos.</strong> When you add a photo or screenshot, the app reads the text on your phone. The photo is not uploaded anywhere.</p>
-      <p style="margin-bottom:0"><strong>Backups.</strong> A backup file you save is yours. It goes wherever you choose to keep it. Because we never hold this information, we can't recover it if your phone is lost or the app's storage is cleared, so please save a backup now and then. You can remove it at any time by deleting a dancer or result, or by clearing the app's data on your phone.</p>`)}
+      <p style="margin-bottom:0"><strong>Backups.</strong> A backup file you save is yours. It goes wherever you choose to keep it. Because we never hold this information, we can't recover it if your phone is lost or the app's storage is cleared, so please save a backup now and then. You can remove it at any time by deleting a dancer or result, or all at once with Settings › Erase everything on this phone.</p>`)}
 
     ${sec("Friends (only if you sign up)", `
       <p style="margin-top:0">Friends is optional. If you create an account, we keep:</p>
@@ -45,7 +45,7 @@ window.PID_LEGAL = (function () {
         <li>the cheers you send and receive</li>
       </ul>
       <p><strong>Who can see it.</strong> Only people in the same private group. Groups can only be joined with an invite code. Nothing you share is public.</p>
-      <p style="margin-bottom:0"><strong>Your choices.</strong> You can un-share a win, leave a group, download your data or delete your account at any time in Friends › Your account. Deleting your account removes everything you put online straight away.</p>`)}
+      <p style="margin-bottom:0"><strong>Your choices.</strong> You can un-share a win, leave a group, download your data or delete your account at any time in Settings › Your account and data (also in Friends › Your account). Deleting your account removes everything you put online straight away.</p>`)}
 
     ${sec("Sharing results with your dancer's teacher (only if you agree)", `
       <p style="margin-top:0">You can pick each dancer's school in the app. Picking a school shares nothing. Schools come from the organizations' public school lists, or are added by parents.</p>
@@ -107,11 +107,16 @@ window.PID_LEGAL = (function () {
       <p>Parents may record their own children's competition details on their own phone, where we can't see them. If a parent shares a win through Friends, only the first name or nickname they type and the result are shared, and only with their private groups. If a parent agrees to share a dancer's results with their teacher, only that checked teacher can see them, and the parent can stop at any time.</p>
       <p style="margin-bottom:0">We don't knowingly collect personal information directly from children. If you think a child has created an account, email us and we will delete it.</p>`)}
 
+    ${sec("Deleting your account", `
+      <p style="margin-top:0">You can delete your account yourself, inside the app, at any time: go to Settings › Your account and data › Delete my account, and type DELETE to confirm. You don't need to email us.</p>
+      <p>This deletes, straight away, your sign-in and email address, your display name, your place in Friends groups, the wins you shared and your cheers, scores shared with a teacher, any request to be a school's teacher, and your dress marketplace listings, photos, messages and reviews. A group you were alone in is deleted too. If you reported something, the report is kept without your name so our team can finish checking it, and school names you added stay in the school list.</p>
+      <p style="margin-bottom:0">Results saved on your phone stay there unless you also tick "Also erase everything saved on this phone", or use Settings › Erase everything on this phone. Our providers may keep copies in their backups and logs for a limited time before they are deleted.</p>`)}
+
     ${sec("How long we keep it", `
       <p style="margin:0">We keep Friends information until you delete it or delete your account. Our providers may keep copies in their backups and logs for a limited time before they are deleted. If an account is not used for two years, we may delete it.</p>`)}
 
     ${sec("Your rights", `
-      <p style="margin-top:0">Wherever you live, you can ask to see, correct, download or delete the information we hold about you. Most of this you can do yourself in Friends › Your account. For anything else, email ${mail}. We'll answer within 30 days.</p>
+      <p style="margin-top:0">Wherever you live, you can ask to see, correct, download or delete the information we hold about you. Most of this you can do yourself in Settings › Your account and data. For anything else, email ${mail}. We'll answer within 30 days.</p>
       <p><strong>UK, Ireland and Europe.</strong> We use your information to provide Friends when you ask us to (to perform our agreement with you), and with your consent when you share a win or share a dancer's results with their teacher. You can withdraw consent by un-sharing, stopping sharing with the teacher, or deleting your account. Your information is stored in the United States, protected by our providers' data protection agreements, including the standard contractual clauses. You can complain to your data protection authority, such as the ICO in the UK or the Data Protection Commission in Ireland.</p>
       <p><strong>United States.</strong> We don't sell or share personal information, so there is nothing to opt out of. California residents have the right to know, delete and correct, and we won't treat you differently for using them.</p>
       <p style="margin-bottom:0"><strong>Canada and Australia.</strong> You can access and correct your information, and complain to the Office of the Privacy Commissioner of Canada or the Office of the Australian Information Commissioner.</p>`)}
