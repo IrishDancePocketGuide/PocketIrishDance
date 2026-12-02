@@ -667,3 +667,38 @@ label.field > span { display: block; font-size: 13.5px; font-weight: 700; margin
 @keyframes sh-float { 0%, 100% { transform: translateY(0); opacity: .9; } 50% { transform: translateY(-5px); opacity: .5; } }
 @keyframes sh-drop { 0% { opacity: 0; transform: translateY(-20px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(90px); } }
 @keyframes sh-bounce { 0% { transform: scale(1); } 40% { transform: scale(1.12, .92); } 70% { transform: scale(.96, 1.06); } 100% { transform: scale(1); } }
+
+/* ---------- Dancer avatar (avatar.js) ---------- */
+.av-svg { display: block; width: 100%; height: auto; }
+.av-stage { position: relative; background: linear-gradient(180deg, var(--green-soft), var(--card) 75%); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 0 0; margin-bottom: 12px; }
+.av-stage .av-svg { max-width: 230px; margin: 0 auto; }
+.av-dice { position: absolute; top: 10px; right: 10px; }
+.av-tabs { margin-bottom: 8px; }
+.av-panel h3 { font-size: 14px; margin: 14px 0 8px; color: var(--ink-2); }
+.av-panel h3:first-child { margin-top: 0; }
+.av-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.av-sw { width: 34px; height: 34px; border-radius: 50%; background: var(--c); border: 2px solid var(--line); padding: 0; cursor: pointer; box-shadow: inset 0 0 0 2px var(--card); }
+.av-sw.on { border-color: var(--gold); box-shadow: inset 0 0 0 2px var(--card), 0 0 0 2px var(--gold); }
+.av-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.av-chips button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.av-chips button.on { background: var(--green); border-color: var(--green); color: #fff; }
+.av-card { display: flex; gap: 12px; align-items: center; text-decoration: none; color: inherit; padding: 8px 14px 0 8px; overflow: hidden; }
+.av-card > span { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; }
+.av-card .av-mini { width: 74px; flex: none; align-self: flex-end; }
+.av-card.new .av-mini { opacity: .55; filter: grayscale(.4); }
+.av-try-row { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.av-try-art { width: 48%; max-width: 210px; flex: none; background: linear-gradient(180deg, var(--green-soft), transparent); border-radius: 12px; }
+.av-try-side { flex: 1; min-width: 0; }
+.av-legend { list-style: none; padding: 0; margin: 10px 0 0; font-size: 13px; line-height: 1.5; }
+.av-legend li { margin: 4px 0; }
+.av-legend span { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: #2f9e44; }
+.av-legend .v-alter span, .av-legend .v-close span { background: #e08a00; }
+.av-legend .v-small span, .av-legend .v-big span { background: #d43c2f; }
+.av-plus { background: var(--gold-soft); color: var(--warn); }
+.av-look { display: flex; gap: 12px; align-items: flex-start; }
+.av-look-art { width: 40%; max-width: 170px; flex: none; background: var(--green-soft); border-radius: 12px; }
+.av-look-fields { flex: 1; min-width: 0; }
+.av-look-fields .field { margin-top: 6px; }
+.sh-duo { display: flex; align-items: flex-end; justify-content: center; gap: 0; }
+.sh-duo .sh-av { width: 38%; max-width: 150px; flex: none; margin-right: -10px; }
+.sh-duo > svg:last-child { width: 62%; }
