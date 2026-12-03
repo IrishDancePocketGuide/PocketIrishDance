@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "93"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "94"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -267,18 +267,18 @@
       ${ext.shamrockTile ? ext.shamrockTile() : ""}
 
       <nav class="apps" aria-label="Everything in the app">
-        <a href="#/scores"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 41h14M19 41l1.5-7h7L29 41"/></svg></span>Scores</a>
-        <a href="#/games"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="22" rx="11"/><path d="M15 21v8M11 25h8"/><circle cx="31" cy="23" r="1.6" fill="currentColor"/><circle cx="35.5" cy="27.5" r="1.6" fill="currentColor"/></svg></span>Games</a>
-        <a href="#/feis"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></span>Feis</a>
-        <a href="#/market"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6c1 3 3 4 5 4s4-1 5-4"/><path d="M19 6l-3 3 4 6-9 24h26l-9-24 4-6-3-3"/><path d="M14 33c3 2 6 2 10 0s7-2 10 0"/></svg></span>Dresses</a>
-        <a href="#/words"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 12h30a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H22l-8 7v-7H9a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"/><path d="M15 21h18M15 26h11"/></svg></span>Words</a>
-        <a href="#/rules"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V9c-6-1-12 0-16 3z"/><path d="M24 12v27"/></svg></span>Rules</a>
-        <a href="#/levels"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 40h9v-8h9v-8h9v-8h8"/><path d="M38 6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L38 14.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/></svg></span>Levels</a>
-        <a href="#/guide"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14l3 3 6-6M10 26l3 3 6-6M10 38l3 3 6-6"/><path d="M25 14h14M25 26h14M25 38h14"/></svg></span>Checklists</a>
-        <a href="#/schools"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg></span>Schools</a>
-        <a href="#/orgs"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg></span>Orgs</a>
-        <a href="#/friends"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="17" r="6"/><path d="M7 39c0-7 5-12 11-12s11 5 11 12"/><circle cx="33" cy="18" r="5"/><path d="M32 28c6 0 9 5 9 10"/></svg></span>Friends</a>
-        <a href="#/resources"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z"/><path d="M17.5 24.5l4.5 4.5 8.5-9"/></svg></span>Trusted</a>
+        <a href="#/scores"><img class="app-img" src="icons/home/scores.png" alt="" width="192" height="192">Scores</a>
+        <a href="#/games"><img class="app-img" src="icons/home/games.png" alt="" width="192" height="192">Games</a>
+        <a href="#/feis"><img class="app-img" src="icons/home/feis.png" alt="" width="192" height="192">Feis</a>
+        <a href="#/market"><img class="app-img" src="icons/home/dresses.png" alt="" width="192" height="192">Dresses</a>
+        <a href="#/words"><img class="app-img" src="icons/home/words.png" alt="" width="192" height="192">Words</a>
+        <a href="#/rules"><img class="app-img" src="icons/home/rules.png" alt="" width="192" height="192">Rules</a>
+        <a href="#/levels"><img class="app-img" src="icons/home/levels.png" alt="" width="192" height="192">Levels</a>
+        <a href="#/guide"><img class="app-img" src="icons/home/checklists.png" alt="" width="192" height="192">Checklists</a>
+        <a href="#/schools"><img class="app-img" src="icons/home/schools.png" alt="" width="192" height="192">Schools</a>
+        <a href="#/orgs"><img class="app-img" src="icons/home/orgs.png" alt="" width="192" height="192">Orgs</a>
+        <a href="#/friends"><img class="app-img" src="icons/home/friends.png" alt="" width="192" height="192">Friends</a>
+        <a href="#/resources"><img class="app-img" src="icons/home/trusted.png" alt="" width="192" height="192">Trusted</a>
       </nav>
 
       ${standalone ? "" : `<div class="home-install">
