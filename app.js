@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "91"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "93"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -617,6 +617,7 @@
       title: "Rules", tab: "rules",
       html: `<h2>Rules library</h2>
       <p class="muted" style="margin-top:0">The rules that matter to parents, in plain language, with a link to the official rulebook.</p>
+      ${ext.libraryLink ? ext.libraryLink() : ""}
       ${(D.organizations.find((x) => x.id === curOrg()) || {}).rulesLink ? "" : (D.organizations.find((x) => x.id === curOrg()) || {}).rulesHow ? `<div class="note">${esc(D.organizations.find((x) => x.id === curOrg()).rulesHow)}</div>` : `<div class="note"><strong>Coming soon:</strong> ${curOrg() && curOrg() !== "clrg" ? esc(orgName(curOrg())) + " rules will be added from its current rulebook." : "these are draft examples showing how the library will work. The full CLRG and North American (IDTANA) feis rules will be added from the current rulebooks."}</div>`}
       ${curOrg() && curOrg() !== "clrg" ? (orgLevels().length ? `<label class="field"><span>Level</span><select data-rf="level"><option value="">All levels</option>${orgLevels().map((l) => `<option value="${l.id}" ${f.level === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : "") : `<div class="two">
         <label class="field"><span>Level</span><select data-rf="level"><option value="">All levels</option>${orgLevels().map((l) => `<option value="${l.id}" ${f.level === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>
@@ -1576,6 +1577,7 @@
   if (window.PID_GAMES) window.PID_GAMES(friendsApi); // games.js adds the Games screens
   if (window.PID_SHAMROCK) window.PID_SHAMROCK(friendsApi); // shamrock.js: Feed your shamrock practice log
   if (window.PID_AVATAR) window.PID_AVATAR(friendsApi); // avatar.js: cartoon dancer avatars and dress try-on
+  if (window.PID_LIBRARY) window.PID_LIBRARY(friendsApi); // library.js: the official publication library
 
   route();
 })();

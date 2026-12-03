@@ -782,3 +782,47 @@ a.av-pro { text-decoration: none; color: inherit; }
 .home-install svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; flex: none; }
 .home-install .btn { margin-left: 4px; }
 @media (min-width: 640px) { .apps { grid-template-columns: repeat(6, 1fr); } }
+
+/* ---------- Library (library.js) ---------- */
+.lib-hero { display: flex; align-items: center; gap: 10px; margin: 4px 2px 10px; }
+.lib-hero span { font-size: 30px; line-height: 1; }
+.lib-hero h2 { margin: 0; }
+.lib-sub { margin: -4px 2px 10px; }
+.lib-search { margin-bottom: 10px; }
+.lib-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; scrollbar-width: none; }
+.lib-chips::-webkit-scrollbar { display: none; }
+.lib-chips button { flex: none; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.lib-chips button.on { background: var(--green); border-color: var(--green); color: var(--bg); }
+.lib-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+.lib-cat { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 14px 6px 12px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.lib-cat .lib-ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 27px; background: var(--green-soft); }
+.lib-cat:nth-child(even) .lib-ico { background: var(--gold-soft); }
+.lib-cat strong { font-size: 13.5px; line-height: 1.2; }
+.lib-n { position: absolute; top: 8px; right: 9px; min-width: 20px; padding: 1px 6px; border-radius: 999px; background: var(--gold); color: #fff; font-size: 11.5px; font-weight: 800; }
+.lib-locked { opacity: .55; filter: saturate(.7); pointer-events: none; }
+.lib-soon { text-align: center; margin-top: 14px; }
+.lib-soon p { margin: 0 0 10px; }
+.lib-count, .lib-foot { margin: 6px 4px; }
+.lib-foot { text-align: center; margin-top: 14px; }
+.lib-doc { display: grid; gap: 3px; padding: 12px 14px; margin: 8px 0; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--green); color: var(--ink); text-decoration: none; }
+.lib-doc strong { font-size: 15px; line-height: 1.3; }
+.lib-meta { font-size: 13px; color: var(--ink-2); }
+.lib-org { font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--green-2); }
+.lib-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.lib-b { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--line); color: var(--ink-2); }
+.lib-b.paid, .lib-b.upcoming { background: var(--gold-soft); color: var(--warn); }
+.lib-b.members, .lib-b.notonline, .lib-b.unpublished, .lib-b.past { background: var(--line); color: var(--ink-2); }
+.lib-title { margin: 2px 0 8px; line-height: 1.25; }
+.lib-cattags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lib-cattags a { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); text-decoration: none; }
+.lib-sum p { margin: 0; line-height: 1.5; }
+.lib-sum ul { margin: 10px 0 0; padding-left: 20px; line-height: 1.5; }
+.lib-sum li + li { margin-top: 4px; }
+.lib-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; }
+.lib-facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.lib-facts dt { font-size: 11.5px; font-weight: 800; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; }
+.lib-facts dd { margin: 2px 0 0; font-size: 14px; }
+.lib-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); border-color: var(--gold); }
+.lib-link > span:first-child { font-size: 28px; }
+.lib-link > span:nth-child(2) { flex: 1; display: grid; }
+.lib-link > span:last-child { font-size: 22px; color: var(--gold); }
