@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "92"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "93"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -254,11 +254,7 @@
       html: `
       <div class="brand"><img src="icons/wordmark.png" alt="Pocket Irish Dance" width="720" height="194"></div>
       ${/github\.io$/.test(location.hostname) && S.results.length ? `<a class="banner" href="#/settings" style="text-decoration:none">📦 Pocket Irish Dance is moving to pocketirishdance.com. Save a backup of your results now, so you can restore them at the new address. <span class="btn sm">Back up</span></a>` : ""}
-      <section class="hero">
-        <h2>Irish dance, explained</h2>
-        <p>The words, the levels, the rules and what to do next, in plain language.</p>
-        ${searchBox("", "Type any word you heard, like feis")}
-      </section>
+      <div class="home-search">${searchBox("", "Search any word, like feis")}</div>
 
       ${!p.org ? `<section class="card" style="border-color:var(--green)">
         <h3>Which organization is your dancer's school in?</h3>
@@ -266,34 +262,32 @@
         <div class="stack">${ORGS.map((o) => `<button class="btn ghost block" data-set-org="${o.id}">${esc(o.name)}</button>`).join("")}</div>
         <p class="small" style="margin:10px 0 0;text-align:center"><a href="#/orgs">Not sure? See how to tell</a></p>
       </section>` : !p.region ? `<a class="banner" href="#/settings" style="text-decoration:none">Showing ${esc(orgName(p.org))}. Add your region and level so the app fits your dancer. <span class="btn sm">Set up</span></a>` :
-        `<p class="small muted" style="margin:0 4px 6px">Showing ${esc(orgName(p.org))} · ${esc(p.region)}${lv ? " · " + esc(lv.name) : ""} · <a href="#/settings">change</a></p>`}
+        `<a class="home-who" href="#/settings">${esc(orgName(p.org))} · ${esc(p.region)}${lv ? " · " + esc(lv.name) : ""} ›</a>`}
 
-      <div class="grid">
-        <a class="tile wide games-tile" href="#/games">
-          <span class="games-art" aria-hidden="true">🧩🎵☘️🎲</span>
-          <strong>Games</strong>
-          <span>Boredom busters for feis day: daily trivia, word search, bingo, rhythm tap and Name that dance</span>
-          <span class="games-play">Play now ›</span>
-        </a>
-        ${ext.shamrockTile ? ext.shamrockTile() : ""}
-        <a class="tile mk-tile" href="#/market"><span class="ico">👗</span><strong>Dress marketplace</strong><span>Buy and sell solo dresses, search by measurements</span></a>
-        <a class="tile" href="#/feis"><span class="ico">📅</span><strong>Feis calendar</strong><span>Upcoming feiseanna by organization</span></a>
-        <a class="tile wide workon-tile" href="#/scores"><span class="ico">🏆</span><strong>Score tracker &amp; what to work on</strong><span>Every result in one place, plus judges' most common comments, tips to practise and a journal</span></a>
-        <a class="tile" href="#/rules"><span class="ico">📘</span><strong>Rules</strong><span>What's allowed at your level, in plain words</span></a>
-        <a class="tile" href="#/words"><span class="ico">🗣️</span><strong>Words</strong><span>${D.glossary.filter(inOrg).length} terms with how to say them</span></a>
-        <a class="tile" href="#/levels"><span class="ico">🪜</span><strong>Levels</strong><span>Beginner to Open Championship</span></a>
-        <a class="tile" href="#/orgs"><span class="ico">🌍</span><strong>Organizations</strong><span>CLRG, An Comhdháil, WIDA and more</span></a>
-        <a class="tile" href="#/guide"><span class="ico">✅</span><strong>Parent checklists</strong><span>Feis bag, feis day, championships</span></a>
-        <a class="tile" href="#/schools"><span class="ico">📍</span><strong>Find a dance school</strong><span>Irish dance school lists</span></a>
-      </div>
+      ${ext.shamrockTile ? ext.shamrockTile() : ""}
 
-      ${standalone ? "" : `<div class="card install show" style="flex-direction:column;gap:6px">
-        <strong>Put it on your home screen</strong>
-        <span class="small muted" id="installHow">${/iphone|ipad|ipod/i.test(navigator.userAgent) ? "In Safari, tap the Share button, then “Add to Home Screen”." : "Open your browser menu and choose “Install app” or “Add to Home screen”."}</span>
-        <button class="btn sm" id="installBtn" hidden>Install the app</button>
+      <nav class="apps" aria-label="Everything in the app">
+        <a href="#/scores"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 41h14M19 41l1.5-7h7L29 41"/></svg></span>Scores</a>
+        <a href="#/games"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="14" width="38" height="22" rx="11"/><path d="M15 21v8M11 25h8"/><circle cx="31" cy="23" r="1.6" fill="currentColor"/><circle cx="35.5" cy="27.5" r="1.6" fill="currentColor"/></svg></span>Games</a>
+        <a href="#/feis"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></span>Feis</a>
+        <a href="#/market"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6c1 3 3 4 5 4s4-1 5-4"/><path d="M19 6l-3 3 4 6-9 24h26l-9-24 4-6-3-3"/><path d="M14 33c3 2 6 2 10 0s7-2 10 0"/></svg></span>Dresses</a>
+        <a href="#/words"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 12h30a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H22l-8 7v-7H9a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"/><path d="M15 21h18M15 26h11"/></svg></span>Words</a>
+        <a href="#/rules"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V9c-6-1-12 0-16 3z"/><path d="M24 12v27"/></svg></span>Rules</a>
+        <a href="#/levels"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 40h9v-8h9v-8h9v-8h8"/><path d="M38 6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L38 14.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/></svg></span>Levels</a>
+        <a href="#/guide"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14l3 3 6-6M10 26l3 3 6-6M10 38l3 3 6-6"/><path d="M25 14h14M25 26h14M25 38h14"/></svg></span>Checklists</a>
+        <a href="#/schools"><span class="app-ic p"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z"/><circle cx="24" cy="20" r="5"/></svg></span>Schools</a>
+        <a href="#/orgs"><span class="app-ic c"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17c-5-5-7-11-7-17s2-12 7-17z"/></svg></span>Orgs</a>
+        <a href="#/friends"><span class="app-ic m"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="18" cy="17" r="6"/><path d="M7 39c0-7 5-12 11-12s11 5 11 12"/><circle cx="33" cy="18" r="5"/><path d="M32 28c6 0 9 5 9 10"/></svg></span>Friends</a>
+        <a href="#/resources"><span class="app-ic t"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z"/><path d="M17.5 24.5l4.5 4.5 8.5-9"/></svg></span>Trusted</a>
+      </nav>
+
+      ${standalone ? "" : `<div class="home-install">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+        <span id="installHow">${/iphone|ipad|ipod/i.test(navigator.userAgent) ? "Share › Add to Home Screen" : "Menu › Install app"}</span>
+        <button class="btn sm" id="installBtn" hidden>Install</button>
       </div>`}
 
-      <p class="small muted" style="text-align:center;margin-top:18px">First test version (${esc(D.version)}, update ${APP_VERSION}). Content is being checked and may change. <a href="${feedbackLink(FEEDBACK[0])}">Report a problem</a></p>`
+      <p class="small muted" style="text-align:center;margin-top:22px">Test version · update ${APP_VERSION} · <a href="${feedbackLink(FEEDBACK[0])}">Report a problem</a></p>`
     };
   };
 
@@ -1544,7 +1538,7 @@
   function wireInstall() {
     const b = document.getElementById("installBtn"); if (!b) return;
     if (deferredPrompt) {
-      b.hidden = false; const how = document.getElementById("installHow"); if (how) how.textContent = "Install it like an app. It works offline too.";
+      b.hidden = false; const how = document.getElementById("installHow"); if (how) how.textContent = "Install the app";
       b.onclick = async () => { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; b.hidden = true; };
     }
   }
