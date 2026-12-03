@@ -52,128 +52,113 @@
     @font-face { font-family: "Nunito"; src: url("site/fonts/nunito.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 
     :root {
-      --teal: #024445; --teal-2: #0a6466; --teal-soft: #e3f0f0;
-      --coral: #f3836e; --coral-2: #ee6a52; --coral-soft: #fde6e1; --coral-ink: #a8402b;
-      --ink: #152625; --ink-2: #5b6e6d; --line: #e4ecec; --bg: #ffffff; --bg-2: #f5f8f8; --card: #ffffff;
-      --link: #0a6466; --nav: rgba(255,255,255,.78);
+      --teal: #024445; --teal-2: #0e7b7d; --mint: #bfe6e2;
+      --coral: #f3836e; --coral-2: #ee6a52; --coral-soft: #fde6e1;
+      --ink: #152625; --ink-2: #6a7c7b; --line: #e6eded; --bg: #ffffff; --bg-2: #f5f8f8; --card: #ffffff;
+      --nav: rgba(255,255,255,.8);
       --display: "Fraunces", Georgia, "Times New Roman", serif;
       --body: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --teal-soft: #12302f; --coral-soft: #3a1f19; --coral-ink: #ffb3a3;
-        --ink: #eef5f5; --ink-2: #a3b8b7; --line: #243434; --bg: #0d1717; --bg-2: #121f1f; --card: #172424;
-        --link: #8fdcd8; --nav: rgba(13,23,23,.78);
-        color-scheme: dark;
-      }
+      :root { --ink: #eef5f5; --ink-2: #9fb3b2; --line: #243434; --bg: #0d1717; --bg-2: #132020; --card: #172424; --nav: rgba(13,23,23,.8); --coral-soft: #3a1f19; color-scheme: dark; }
       .logo-light { display: none; }
       .logo-dark { display: block !important; }
+      .nav .btn.teal, .tabs button[aria-selected="true"] { background: var(--mint) !important; color: #062222 !important; }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.5; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
-    a { color: var(--link); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-text-size-adjust: 100%; overflow-x: hidden; text-align: center; }
+    a { color: inherit; }
     img { max-width: 100%; display: block; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-    h1, h2 { font-family: var(--display); font-weight: 650; font-variation-settings: "SOFT" 100; letter-spacing: -.02em; line-height: 1.04; margin: 0 0 .3em; }
-    h1 { font-size: clamp(44px, 9vw, 84px); }
-    h2 { font-size: clamp(38px, 7vw, 64px); }
-    h3 { font-size: 22px; font-weight: 800; margin: 0 0 4px; }
-    p { margin: 0 0 1em; }
-    .sub { font-size: clamp(20px, 2.6vw, 25px); color: var(--ink-2); max-width: 26em; margin: 0 auto 1.1em; }
-
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border-radius: 999px; font: 800 17px var(--body); text-decoration: none; border: 0; cursor: pointer; transition: background .15s ease, transform .15s ease; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+    h1, h2 { font-family: var(--display); font-weight: 650; font-variation-settings: "SOFT" 100; letter-spacing: -.02em; line-height: 1.04; margin: 0 0 .35em; }
+    h1 { font-size: clamp(44px, 9vw, 80px); }
+    h2 { font-size: clamp(36px, 6.5vw, 56px); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 30px; border-radius: 999px; font: 800 17px var(--body); text-decoration: none; border: 0; cursor: pointer; transition: background .15s, transform .15s; }
     .btn:hover { transform: translateY(-1px); }
     .btn.coral { background: var(--coral); color: #2a0f08; }
     .btn.coral:hover { background: var(--coral-2); }
     .btn.teal { background: var(--teal); color: #fff; }
     .btn.sm { min-height: 36px; padding: 0 16px; font-size: 15px; }
-    .more { font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .more { font-weight: 800; text-decoration: none; color: var(--teal-2); }
     .more::after { content: " ›"; }
-    .more:hover { text-decoration: underline; }
+    @media (prefers-color-scheme: dark) { .more { color: var(--mint); } }
     .btn:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
 
-    /* ---------- nav ---------- */
+    /* nav */
     .nav { position: sticky; top: 0; z-index: 10; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .nav img { height: 30px; width: auto; }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
+    .nav img { height: 28px; width: auto; }
     .logo-dark { display: none; }
-    @media (prefers-color-scheme: dark) { .nav .btn.teal { background: #8fdcd8; color: #062222; } }
 
-    /* ---------- hero ---------- */
-    .hero { text-align: center; padding: 72px 0 0; overflow: hidden; }
-    .cta { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: center; margin: 8px 0 56px; }
-    .phones { display: flex; justify-content: center; align-items: flex-start; gap: 28px; height: 520px; overflow: hidden; }
-    .phone { flex: none; width: 290px; border-radius: 44px; padding: 10px; background: #0b1a1a; box-shadow: 0 40px 80px -40px rgba(2,68,69,.55); aspect-ratio: 390 / 800; }
-    .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 35px; background: #fff; }
-    .phones .side { width: 250px; margin-top: 70px; opacity: .95; }
+    /* hero */
+    .hero { padding: 64px 0 0; overflow: hidden; }
+    .appicon { width: 112px; height: 112px; border-radius: 26px; margin: 0 auto 28px; box-shadow: 0 18px 40px -16px rgba(2,68,69,.55); }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px 26px; justify-content: center; align-items: center; margin: 26px 0 52px; }
+    .phone { width: 280px; margin: 0 auto; border-radius: 44px 44px 0 0; padding: 10px 10px 0; background: #0b1a1a; height: 400px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(2,68,69,.55); }
+    .phone img { width: 100%; height: auto; border-radius: 34px 34px 0 0; background: #fff; }
 
-    /* ---------- the three groups ---------- */
-    .group { text-align: center; padding: 110px 0 0; overflow: hidden; }
-    .group.tint { background: var(--bg-2); }
-    .group .phones { height: 470px; }
-    .group .phone { width: 280px; }
-    .hear { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 10px 8px 18px; font: 800 17px var(--body); cursor: pointer; margin: 0 0 18px; }
-    .hear i { font-style: normal; font-weight: 700; color: var(--coral-ink); }
-    .hear span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); color: #2a0f08; }
-    .hear svg { width: 17px; height: 17px; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; margin-bottom: 52px; }
+    /* icon grid */
+    .apps { background: var(--bg-2); padding: 96px 0; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 20px; max-width: 640px; margin: 48px auto 0; list-style: none; padding: 0; }
+    .grid a { text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 12px; font-weight: 800; font-size: 15px; transition: transform .2s; }
+    .grid a:hover { transform: translateY(-3px) scale(1.03); }
+    .ic { width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center; box-shadow: 0 12px 24px -14px rgba(2,68,69,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+    .ic svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ic.t { background: linear-gradient(160deg, #0e7b7d, #024445); color: #fff; }
+    .ic.c { background: linear-gradient(160deg, #f8a08f, #ee6a52); color: #fff; }
+    .ic.m { background: linear-gradient(160deg, #d6f1ee, #a9dcd7); color: #024445; }
+    .ic.p { background: linear-gradient(160deg, #fff1ec, #fbd3c9); color: #c4513a; }
 
-    /* ---------- free / private / offline ---------- */
-    .facts { padding: 110px 0; text-align: center; }
-    .facts .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
-    .facts .em { font-size: 34px; margin-bottom: 10px; }
-    .facts p { color: var(--ink-2); margin: 0; }
-    .facts .orgs { margin: 56px auto 0; color: var(--ink-2); font-size: 16px; max-width: 34em; }
-    .orgs a { color: var(--ink); font-weight: 800; text-decoration: none; }
-    .orgs a:hover { text-decoration: underline; }
+    /* promises */
+    .promise { padding: 80px 0; }
+    .three { display: flex; justify-content: center; gap: 56px; flex-wrap: wrap; margin-top: 40px; }
+    .three div { display: flex; flex-direction: column; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+    .three svg { width: 52px; height: 52px; fill: none; stroke: var(--coral); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .orgs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 56px; }
+    .orgs a { text-decoration: none; font-size: 14px; font-weight: 800; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
+    .orgs a:hover { color: var(--ink); }
 
-    /* ---------- get it ---------- */
-    .get { background: var(--teal); color: #fff; padding: 110px 0; text-align: center; }
-    .get .sub { color: rgba(255,255,255,.8); }
-    .appicon { width: 88px; height: 88px; border-radius: 21px; margin: 0 auto 26px; box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); }
-    .install { background: var(--card); color: var(--ink); text-align: left; border-radius: 28px; padding: 26px; max-width: 620px; margin: 40px auto 0; }
-    .tabs { display: flex; gap: 4px; background: var(--bg-2); padding: 4px; border-radius: 999px; margin: 0 auto 22px; width: max-content; max-width: 100%; }
+    /* get it */
+    .get { background: var(--teal); color: #fff; padding: 96px 0; }
+    .install { background: var(--card); color: var(--ink); border-radius: 28px; padding: 24px; max-width: 560px; margin: 32px auto 0; }
+    .tabs { display: flex; gap: 4px; background: var(--bg-2); padding: 4px; border-radius: 999px; margin: 0 auto 26px; width: max-content; max-width: 100%; }
     .tabs button { border: 0; background: transparent; color: var(--ink); font: 800 15px var(--body); padding: 8px 16px; border-radius: 999px; cursor: pointer; }
     .tabs button[aria-selected="true"] { background: var(--teal); color: #fff; }
-    @media (prefers-color-scheme: dark) { .tabs button[aria-selected="true"] { background: #8fdcd8; color: #062222; } }
-    .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
-    .steps li { counter-increment: s; position: relative; padding: 4px 0 14px 46px; min-height: 40px; }
-    .steps li:last-child { padding-bottom: 0; }
-    .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--coral); color: #2a0f08; font-weight: 900; display: grid; place-items: center; }
-    .ico { display: inline-block; vertical-align: -4px; width: 20px; height: 20px; }
-    .note { background: var(--coral-soft); border-radius: 14px; padding: 12px 14px; font-size: 15px; margin: 14px 0 0; }
+    .flow { display: flex; align-items: flex-start; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 0; }
+    .flow li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 120px; font-size: 14px; font-weight: 800; }
+    .flow .step { width: 60px; height: 60px; border-radius: 18px; background: var(--coral-soft); color: #c4513a; display: grid; place-items: center; }
+    .flow .step svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .flow .arrow { width: 18px; margin-top: 21px; color: var(--ink-2); font-weight: 900; }
+    .note { background: var(--coral-soft); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin: 18px 0 0; }
     .try { margin: 26px 0 0; }
-    .try a { color: #fff; }
+    .try .more { color: #fff; }
 
-    footer { padding: 40px 0 calc(36px + env(safe-area-inset-bottom, 0px)); font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); }
-    footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 18px; }
-    footer a { color: var(--ink); text-decoration: none; font-weight: 700; }
+    footer { padding: 36px 0 calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: var(--ink-2); }
+    footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 14px; }
+    footer a { text-decoration: none; font-weight: 700; color: var(--ink); }
     footer a:hover { text-decoration: underline; }
-    footer p { max-width: 52em; }
+    footer p { max-width: 44em; margin: 0 auto 6px; }
 
     .reveal { opacity: 1; }
     @media (prefers-reduced-motion: no-preference) {
-      .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+      .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
       .js .reveal.in { opacity: 1; transform: none; }
     }
-
-    @media (max-width: 760px) {
-      .phones .side { display: none; }
-      .facts .row { grid-template-columns: 1fr; gap: 36px; }
-    }
     @media (max-width: 560px) {
-      body { font-size: 17px; }
-      .hero { padding-top: 52px; }
-      .group, .facts, .get { padding-top: 84px; }
-      .facts, .get { padding-bottom: 84px; }
-      .phones, .group .phones { height: 400px; }
-      .phone, .group .phone { width: 250px; border-radius: 38px; padding: 9px; }
-      .phone img { border-radius: 30px; }
-      .install { padding: 20px 14px; border-radius: 22px; }
-      .tabs button { padding: 8px 12px; font-size: 14px; }
+      .hero { padding-top: 48px; }
+      .appicon { width: 96px; height: 96px; border-radius: 22px; }
+      .apps, .promise, .get { padding: 76px 0; }
+      .grid { gap: 28px 4px; }
+      .grid a { font-size: 13px; gap: 8px; }
+      .ic { width: 64px; height: 64px; border-radius: 18px; }
+      .ic svg { width: 36px; height: 36px; }
+      .three { gap: 34px; }
+      .phone { width: 250px; height: 340px; }
+      .install { padding: 20px 12px; }
+      .flow li { width: 92px; font-size: 13px; }
     }
   </style>
 </head>
@@ -183,79 +168,53 @@
   <header class="nav">
     <div class="wrap">
       <a href="./" aria-label="Pocket Irish Dance home"><img class="logo-light" src="icons/wordmark.png" alt="Pocket Irish Dance" width="720" height="194"><img class="logo-dark" src="icons/wordmark-white.png" alt="" width="720" height="194"></a>
-      <a class="btn teal sm" id="openTop" href="app.html">Open the app</a>
+      <a class="btn teal sm" id="openTop" href="app.html">Open</a>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div class="wrap">
+        <img class="appicon" src="icons/apple-touch-icon.png" alt="" width="180" height="180">
         <h1>Irish dance,<br>finally explained.</h1>
-        <p class="sub">The free pocket guide for dance parents.</p>
         <div class="cta">
           <a class="btn coral" href="#get">Get the free app</a>
-          <a class="more" href="app.html">Try it now</a>
+          <a class="more" href="app.html">Try it</a>
         </div>
       </div>
-      <div class="phones" aria-hidden="true">
-        <div class="phone side"><img src="site/workon.webp" alt="" width="780" height="1560"></div>
-        <div class="phone"><img src="site/home.webp" alt="" width="780" height="1560"></div>
-        <div class="phone side"><img src="site/by-dance.webp" alt="" width="780" height="1560"></div>
-      </div>
+      <div class="phone" aria-hidden="true"><img src="site/home.webp" alt="" width="780" height="1560"></div>
     </section>
 
-    <section class="group tint">
-      <div class="wrap reveal">
-        <h2>Understand it.</h2>
-        <p class="sub">Every word, level and rule for your organization, in plain language.</p>
-        <button class="hear" data-say="fesh" aria-label="Hear how to say feis">Feis <i>“fesh”</i><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
-        <div class="links">
-          <a class="more" href="guide/irish-dance-words/">Irish dance words</a>
-          <a class="more" href="guide/clrg-levels/">The levels</a>
-          <a class="more" href="guide/">Parent guide</a>
-        </div>
-      </div>
-      <div class="phones"><div class="phone"><img src="site/words.webp" alt="Irish dance words explained in plain language, with tap to hear" loading="lazy" width="780" height="1560"></div></div>
-    </section>
-
-    <section class="group">
-      <div class="wrap reveal">
-        <h2>Track it.</h2>
-        <p class="sub">Snap the results. See every placing, judge by judge, and what to work on next.</p>
-        <div class="links"><a class="more" href="guide/how-championships-are-judged/">How judging works</a></div>
-      </div>
-      <div class="phones"><div class="phone"><img src="site/by-judge.webp" alt="A dancer's results grouped by judge, with each judge's placings" loading="lazy" width="780" height="1560"></div></div>
-    </section>
-
-    <section class="group tint">
-      <div class="wrap reveal">
-        <h2>Feis day, sorted.</h2>
-        <p class="sub">Find the next feis, pack the bag, and pass the time between dances.</p>
-        <div class="links">
-          <a class="more" href="feis/">Feis calendar</a>
-          <a class="more" href="guide/feis-checklists/">Feis checklists</a>
-        </div>
-      </div>
-      <div class="phones"><div class="phone"><img src="site/feis.webp" alt="The feis calendar listing upcoming feiseanna" loading="lazy" width="780" height="1560"></div></div>
-    </section>
-
-    <section class="facts">
+    <section class="apps">
       <div class="wrap">
-        <h2 class="reveal">Made for parents.</h2>
-        <div class="row">
-          <div class="reveal"><div class="em">🍀</div><h3>Free</h3><p>No sign-up. No ads.</p></div>
-          <div class="reveal"><div class="em">🔒</div><h3>Private</h3><p>Results stay on your phone.</p></div>
-          <div class="reveal"><div class="em">📶</div><h3>Offline</h3><p>Works at the back of any hall.</p></div>
+        <h2 class="reveal">All in your pocket.</h2>
+        <ul class="grid reveal">
+          <li><a href="guide/irish-dance-words/"><span class="ic t"><svg viewBox="0 0 48 48"><path d="M9 12h30a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H22l-8 7v-7H9a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3z"/><path d="M15 21h18M15 26h11"/></svg></span>Words</a></li>
+          <li><a href="guide/clrg-levels/"><span class="ic c"><svg viewBox="0 0 48 48"><path d="M7 40h9v-8h9v-8h9v-8h8"/><path d="M38 6l1.6 3.4 3.7.5-2.7 2.6.7 3.7L38 14.4l-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z"/></svg></span>Levels</a></li>
+          <li><a href="guide/clrg-rules/"><span class="ic m"><svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-4-16-3v27c6-1 12 0 16 3 4-3 10-4 16-3V9c-6-1-12 0-16 3z"/><path d="M24 12v27"/></svg></span>Rules</a></li>
+          <li><a href="app.html"><span class="ic p"><svg viewBox="0 0 48 48"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 41h14M19 41l1.5-7h7L29 41"/></svg></span>Scores</a></li>
+          <li><a href="guide/how-championships-are-judged/"><span class="ic m"><svg viewBox="0 0 48 48"><path d="M24 7v34M14 41h20M10 13h28"/><path d="M10 13l-6 13h12zM38 13l-6 13h12z"/><path d="M4 26a6 4 0 0 0 12 0M32 26a6 4 0 0 0 12 0"/></svg></span>Judges</a></li>
+          <li><a href="feis/"><span class="ic t"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="5"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M24 25.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z"/></svg></span>Feis</a></li>
+          <li><a href="guide/feis-checklists/"><span class="ic c"><svg viewBox="0 0 48 48"><path d="M10 14l3 3 6-6M10 26l3 3 6-6M10 38l3 3 6-6"/><path d="M25 14h14M25 26h14M25 38h14"/></svg></span>Checklists</a></li>
+          <li><a href="app.html"><span class="ic p"><svg viewBox="0 0 48 48"><rect x="5" y="14" width="38" height="22" rx="11"/><path d="M15 21v8M11 25h8"/><circle cx="31" cy="23" r="1.6" fill="currentColor"/><circle cx="35.5" cy="27.5" r="1.6" fill="currentColor"/></svg></span>Games</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="wrap">
+        <div class="three reveal">
+          <div><svg viewBox="0 0 48 48"><path d="M24 23c-3-2-9-6-9-11a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5c0 5-6 9-9 11z"/><path d="M24 23c-3-2-9-6-9-11a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5c0 5-6 9-9 11z" transform="rotate(120 24 24)"/><path d="M24 23c-3-2-9-6-9-11a4.5 4.5 0 0 1 9-1.5 4.5 4.5 0 0 1 9 1.5c0 5-6 9-9 11z" transform="rotate(240 24 24)"/><path d="M25 25c2 6 5 11 10 15"/></svg>Free</div>
+          <div><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="21" rx="5"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/><circle cx="24" cy="31" r="2.5"/></svg>Private</div>
+          <div><svg viewBox="0 0 48 48"><path d="M24 4c1.7 0 3 1.3 3 3v11l15 9v4l-15-4.5V36l4 3v3l-7-2-7 2v-3l4-3v-9.5L6 31v-4l15-9V7c0-1.7 1.3-3 3-3z"/></svg>Offline</div>
         </div>
-        <p class="orgs reveal">For <a href="guide/organizations/#clrg">CLRG</a>, <a href="guide/organizations/#an-comhdhail">An Comhdháil</a>, <a href="guide/organizations/#wida">WIDA</a>, <a href="guide/organizations/#idtana">IDTANA</a>, <a href="guide/organizations/#crn">CRN</a> and <a href="guide/organizations/#crdm">CRDM</a> families, wherever you dance.</p>
+        <nav class="orgs reveal" aria-label="Organizations"><a href="guide/organizations/#clrg">CLRG</a><a href="guide/organizations/#an-comhdhail">An Comhdháil</a><a href="guide/organizations/#wida">WIDA</a><a href="guide/organizations/#idtana">IDTANA</a><a href="guide/organizations/#crn">CRN</a><a href="guide/organizations/#crdm">CRDM</a></nav>
       </div>
     </section>
 
     <section class="get" id="get">
       <div class="wrap">
-        <img class="appicon" src="icons/apple-touch-icon.png" alt="" width="180" height="180">
-        <h2>Get it in 20 seconds.</h2>
-        <p class="sub">No app store needed. Add it to your home screen.</p>
+        <h2>Get it.</h2>
         <div class="install">
           <div class="tabs" role="tablist" aria-label="Your device">
             <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="true">iPhone</button>
@@ -264,26 +223,29 @@
           </div>
 
           <div role="tabpanel" id="p-iphone" aria-labelledby="t-iphone">
-            <ol class="steps">
-              <li>Open this page in <strong>Safari</strong>.</li>
-              <li>Tap <strong>Share</strong>
-                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share icon"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>.</li>
-              <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+            <ol class="flow">
+              <li><span class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Safari</li>
+              <li class="arrow" aria-hidden="true">›</li>
+              <li><span class="step"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>Share</li>
+              <li class="arrow" aria-hidden="true">›</li>
+              <li><span class="step"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>Add to Home Screen</li>
             </ol>
-            <p class="note" id="iosChrome" hidden>In Chrome, tap <strong>Share</strong> next to the address bar, then <strong>Add to Home Screen</strong>.</p>
+            <p class="note" id="iosChrome" hidden>In Chrome: Share, then Add to Home Screen.</p>
           </div>
 
           <div role="tabpanel" id="p-android" aria-labelledby="t-android" hidden>
-            <p id="installReady" hidden><button class="btn teal" id="installBtn">Install Pocket Irish Dance</button></p>
-            <ol class="steps">
-              <li>Open this page in <strong>Chrome</strong>.</li>
-              <li>Tap the menu <strong>⋮</strong>.</li>
-              <li>Tap <strong>Install app</strong>, then <strong>Install</strong>.</li>
+            <p id="installReady" hidden><button class="btn teal" id="installBtn">Install</button></p>
+            <ol class="flow">
+              <li><span class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M9 13.7l-4.3 7.3M15 13.7l-4 7.3"/></svg></span>Chrome</li>
+              <li class="arrow" aria-hidden="true">›</li>
+              <li><span class="step"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="19" r="1.3" fill="currentColor"/></svg></span>Menu</li>
+              <li class="arrow" aria-hidden="true">›</li>
+              <li><span class="step"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>Install app</li>
             </ol>
           </div>
 
           <div role="tabpanel" id="p-computer" aria-labelledby="t-computer" hidden>
-            <p>Best on your phone, so it's with you at the feis. Open <strong>pocketirishdance.com</strong> there.</p>
+            <p>Best on your phone. Open <strong>pocketirishdance.com</strong> there.</p>
             <p style="margin:0"><a class="btn teal" href="app.html">Or use it here</a></p>
           </div>
         </div>
@@ -297,15 +259,13 @@
       <nav aria-label="About">
         <a href="guide/">Parent guide</a>
         <a href="guide/what-is-a-feis/">What is a feis?</a>
-        <a href="guide/irish-dance-words/">Words</a>
-        <a href="guide/clrg-levels/">CLRG levels</a>
         <a href="feis/">Feis calendar</a>
         <a href="app.html#/privacy">Privacy</a>
         <a href="app.html#/terms">Terms</a>
         <a href="mailto:pocketirishdance@gmail.com">Contact</a>
       </nav>
-      <p>An independent guide for parents, not endorsed by any Irish dance organization. Check important decisions with your teacher and the official rules.</p>
-      <p style="margin:0">© <span id="yr">2026</span> Pocket Irish Dance</p>
+      <p>Independent. Not endorsed by any Irish dance organization.</p>
+      <p>© <span id="yr">2026</span> Pocket Irish Dance</p>
     </div>
   </footer>
 
