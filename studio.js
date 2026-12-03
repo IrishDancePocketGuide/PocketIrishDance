@@ -85,6 +85,10 @@
 
   // Finished looks to start from. Ideas from the 2023-2026 solo dress trends, not copies of any dress.
   const LOOKS = [
+    { id: "rara", name: "Ruffle tiers", blurb: "Four gathered 80s-style ruffle tiers in coral satin, piped in gold",
+      d: { shoulder: "ruffle", neck: "sweetheart", collar: "pleats", waist: "v", skirt: "tiers", sleeves: "puff", sleeveFab: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "scroll", tech: "embroidery", panels: "none", sparkle: "accents", stone: "ab",
+        border: "none", emblem: "none", emblemAt: "chest", emblemCol: "dress",
+        c: { bodice: "#0f5f60", skirt: "#f3836e", panel: "#0f7c7d", panel2: "#f7d27a", motif: "#f7d27a", detail: "#ffffff", trim: "#f7d27a", sleeve: "#0f5f60", collar: "#f7d27a", lining: "#ffffff", crystal: "#ffffff" } } },
     { id: "provinces", name: "Four provinces", blurb: "Emerald velvet, colour V stripes, the four provinces on the skirt, a knotwork hem",
       d: { shoulder: "none", neck: "round", collar: "crystal", waist: "v", skirt: "aline", sleeves: "long", sleeveFab: "solid", fabric: "velvet", skirtFabric: "satin", motif: "none", tech: "both", panels: "chevron", sparkle: "accents", stone: "clear",
         border: "knots", emblem: "provinces", emblemAt: "skirt", emblemCol: "heraldic",
@@ -674,8 +678,34 @@
   }
 
   // ---------- the dress pieces ----------
+  // Tiered skirt: four gathered tiers, each flaring wider and overlapping the one below.
+  function tierGeo(G) {
+    const { wSeam, hem, hemW, bww } = G; const N = 4, h = (hem - wSeam) / N, out = [];
+    for (let i = 0; i < N; i++) {
+      const yt = i === 0 ? wSeam : wSeam + i * h - h * 0.42, yb = wSeam + (i + 1) * h;
+      const wb = bww + (hemW * 1.04 - bww) * Math.pow((i + 1) / N, 0.8) + 2.5;
+      const wt = i === 0 ? bww : out[i - 1].wb * 0.86;
+      out.push({ yt, yb, wt, wb });
+    }
+    return out;
+  }
+  // The ruffled hem of one tier, right to left (for closing a shape) and left to right (a line), plus fold marks.
+  function tierHem(t, off) {
+    const n = Math.max(8, Math.round(t.wb / 2.6)), y = (x) => t.yb - 4 + off + 8 * (1 - Math.pow((x - 100) / t.wb, 2)) * 0.75;
+    let back = "", line = `M${P2(100 - t.wb, y(100 - t.wb))}`, ticks = "";
+    for (let k = 0; k < n; k++) { const x0 = 100 - t.wb + (k * 2 * t.wb) / n, x1 = x0 + (2 * t.wb) / n, xm = (x0 + x1) / 2, dip = k % 2 ? 2.4 : 3.1;
+      line += `Q${P2(xm, y(xm) + dip)} ${P2(x1, y(x1))}`; ticks += `M${P2(xm, y(xm) + dip * 0.5)}L${P2(xm - 0.2, y(xm) - 3.2)}`; }
+    for (let k = n - 1; k >= 0; k--) { const x0 = 100 - t.wb + (k * 2 * t.wb) / n, x1 = x0 + (2 * t.wb) / n, xm = (x0 + x1) / 2, dip = k % 2 ? 2.4 : 3.1;
+      back += `Q${P2(xm, y(xm) + dip)} ${P2(x0, y(x0))}`; }
+    return { back, line, ticks };
+  }
   function skirtOutline(d, G) {
     const { wSeam, hem, hemW, bww, seamC } = G;
+    if (d.skirt === "tiers") {
+      const T = tierGeo(G); const side = (s) => { const pts = []; T.forEach((t, i) => { pts.push([100 + s * t.wb, t.yb - 4]); const n = T[i + 1]; if (n) { const k = (t.yb - 4 - n.yt) / (n.yb - 4 - n.yt); pts.push([100 + s * (n.wt + (n.wb - n.wt) * k), t.yb - 4]); } }); return pts; };
+      const L = side(-1), R = side(1).reverse(), last = T[T.length - 1];
+      return `M${P2(100 - bww, wSeam)}` + L.map(([x, y]) => `L${P2(x, y)}`).join("") + `Q100 ${F(last.yb + 8)} ${P2(100 + last.wb, last.yb - 4)}` + R.slice(1).map(([x, y]) => `L${P2(x, y)}`).join("") + `L${P2(100 + bww, wSeam)}L100 ${F(seamC)}Z`;
+    }
     if (d.skirt === "puff") return `M${P2(100 - bww, wSeam)}C${P2(100 - hemW * 1.08, wSeam + (hem - wSeam) * 0.3)} ${P2(100 - hemW * 1.08, hem - 6)} ${P2(100 - hemW * 0.78, hem - 2)}Q100 ${F(hem + 6)} ${P2(100 + hemW * 0.78, hem - 2)}C${P2(100 + hemW * 1.08, hem - 6)} ${P2(100 + hemW * 1.08, wSeam + (hem - wSeam) * 0.3)} ${P2(100 + bww, wSeam)}L100 ${F(seamC)}Z`;
     return `M${P2(100 - bww, wSeam)}Q${P2(100 - bww - (hemW - bww) * 0.35, wSeam + (hem - wSeam) * 0.55)} ${P2(100 - hemW, hem - 4)}Q100 ${F(hem + 12)} ${P2(100 + hemW, hem - 4)}Q${P2(100 + bww + (hemW - bww) * 0.35, wSeam + (hem - wSeam) * 0.55)} ${P2(100 + bww, wSeam)}L100 ${F(seamC)}Z`;
   }
@@ -818,8 +848,9 @@
     const so = skirtOutline(d, G);
     const sfab = fabric(u + "sf", d.skirtFabric, C.skirt, C.panel);
     sk.push(sfab.defs);
-    if (d.skirt !== "puff" && d.skirt !== "petal") sk.push(`<path d="${hemCurve(G, 3.2, 0.985)}" stroke="${C.lining}" stroke-width="4" fill="none"/><path d="${hemCurve(G, 4.6, 0.97)}" stroke="${shade(C.lining, -0.3)}" stroke-width="1" fill="none" opacity=".6"/>`);
+    if (d.skirt !== "puff" && d.skirt !== "petal" && d.skirt !== "tiers") sk.push(`<path d="${hemCurve(G, 3.2, 0.985)}" stroke="${C.lining}" stroke-width="4" fill="none"/><path d="${hemCurve(G, 4.6, 0.97)}" stroke="${shade(C.lining, -0.3)}" stroke-width="1" fill="none" opacity=".6"/>`);
     sk.push(`<clipPath id="${u}sc"><path d="${so}"/></clipPath>`);
+    const tierTop = []; // tier shading and ruffled hems go over any colour panels
     if (d.skirt === "petal") {
       // Lining underneath, then overlapping petals with piped edges.
       sk.push(`<g transform="translate(100 0) scale(.95 1) translate(-100 0)"><path d="${so}" fill="${C.lining}"/><path d="${so}" fill="url(#${u}side)"/></g>`);
@@ -833,19 +864,30 @@
         sk.push(`${cloth(pd, sfab, u)}<path d="${pd}" fill="none" stroke="${C.trim}" stroke-width="1.1"/><path d="${pd}" fill="none" stroke="${shade(C.trim, -0.4)}" stroke-width=".3"/>`);
       });
     } else if (d.skirt === "tiers") {
-      sk.push(cloth(so, sfab, u));
-      const sH = hem - wSeam;
-      [0.33, 0.64].forEach((t) => {
-        const y = wSeam + sH * t, W = G.at(y) + 2; let r = `M${P2(100 - W, y - 1)}`;
-        const n = 14; for (let i = 0; i < n; i++) { const x0 = 100 - W + (i * 2 * W) / n, x1 = x0 + (2 * W) / n; r += `Q${P2((x0 + x1) / 2, y + 5)} ${P2(x1, y)}`; }
-        sk.push(`<g clip-path="url(#${u}sc)"><path d="M${P2(100 - W - 4, y)}L${P2(100 + W + 4, y)}L${P2(100 + W + 30, hem + 14)}L${P2(100 - W - 30, hem + 14)}Z" fill="url(#${u}vert)"/><path d="M${P2(100 - W - 4, y + 3)}L${P2(100 + W + 4, y + 3)}L${P2(100 + W + 6, y + 6)}L${P2(100 - W - 6, y + 6)}Z" fill="#fff" opacity=".12"/></g>`);
-        sk.push(`<g clip-path="url(#${u}sc)"><path d="${r}L${P2(100 + W, y + 6)}L${P2(100 - W, y + 6)}Z" fill="#000" opacity=".16" transform="translate(0 1.6)"/><path d="${r}" fill="${shade(C.skirt, 0.08)}" opacity=".0"/><path d="${r}" stroke="${shade(C.trim, -0.3)}" stroke-width="2.2" fill="none"/><path d="${r}" stroke="${C.trim}" stroke-width="1.5" fill="none"/><path d="${r}" stroke="${shade(C.trim, -0.35)}" stroke-width=".35" fill="none" transform="translate(0 .7)"/></g>`);
-        // gathers
-        let gl = ""; for (let i = 0; i < 22; i++) { const x = 100 - W + (i + 0.5) * (2 * W) / 22; gl += `M${P2(x, y - 7)}L${P2(x + 0.3, y + 3)}`; }
-        sk.push(`<g clip-path="url(#${u}sc)"><path d="${gl}" stroke="${shade(C.skirt, -0.35)}" stroke-width=".45" opacity=".5"/></g>`);
-      });
-      let gl = ""; for (let i = 0; i < 26; i++) { const x = 100 - hemW + (i + 0.5) * (2 * hemW) / 26; gl += `M${P2(x, G.hy(x) - 9)}L${P2(x, G.hy(x) + 2)}`; }
-      sk.push(`<g clip-path="url(#${u}sc)"><path d="${gl}" stroke="${shade(C.skirt, -0.35)}" stroke-width=".45" opacity=".5"/></g>`);
+      // 1980s-style tiered flounces: each gathered tier flares out and overlaps the one below,
+      // with a ruffled, piped hem and a peek of underskirt. Drawn from the bottom tier up.
+      const T = tierGeo(G); const N = T.length;
+      sk.push(`<linearGradient id="${u}tsh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".42"/><stop offset=".5" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>`);
+      for (let i = N - 1; i >= 0; i--) {
+        const t = T[i], ruf = tierHem(t, 0), lin = tierHem(t, 1.9);
+        const top = i === 0 ? `M${P2(100 - t.wt, t.yt)}L100 ${F(seamC)}L${P2(100 + t.wt, t.yt)}` : `M${P2(100 - t.wt, t.yt)}L${P2(100 + t.wt, t.yt)}`;
+        const body = `${top}L${P2(100 + t.wb, t.yb - 4)}${ruf.back}Z`;
+        const id = `${u}tr${i}`;
+        // underskirt peeking out below the ruffle
+        sk.push(`<path d="${top}L${P2(100 + t.wb + 1, t.yb - 3)}${lin.back}Z" fill="${C.lining}"/><path d="${lin.line}" fill="none" stroke="${shade(C.lining, -0.35)}" stroke-width=".4"/>`);
+        sk.push(`<clipPath id="${id}"><path d="${body}"/></clipPath>` + cloth(body, sfab, u));
+        // gathers: soft folds that fan out towards the hem
+        let folds = ""; const nf = Math.round(t.wb * 0.9);
+        for (let k = 0; k < nf; k++) { const a = -1 + (k + 0.5) * (2 / nf), b = a + 1 / nf;
+          folds += `<path d="M${P2(100 + a * t.wt, t.yt)}L${P2(100 + a * t.wb * 1.02, t.yb + 3)}L${P2(100 + b * t.wb * 1.02, t.yb + 3)}L${P2(100 + (a + 0.45 / nf) * t.wt, t.yt)}Z" fill="${k % 2 ? "#000" : "#fff"}" opacity="${k % 2 ? 0.16 : 0.09}"/>`; }
+        // shading only where this tier shows, below the ruffle of the tier above
+        const above = i > 0 ? tierHem(T[i - 1], 0).line : "";
+        if (i > 0) sk.push(`<clipPath id="${id}v"><path d="${above}L${P2(100 + t.wb + 4, t.yb + 6)}L${P2(100 - t.wb - 4, t.yb + 6)}Z"/></clipPath>`);
+        tierTop.unshift((i > 0 ? `<g clip-path="url(#${id}v)">` : "<g>") + `<g clip-path="url(#${id})">${folds}${ruf.ticks ? `<path d="${ruf.ticks}" stroke="${shade(C.skirt, -0.45)}" stroke-width=".35" opacity=".3"/>` : ""}` + (i > 0 ? `<rect x="${F(100 - t.wb - 4)}" y="${F(T[i - 1].yb - 5)}" width="${F(t.wb * 2 + 8)}" height="${F((t.yb - T[i - 1].yb + 5) * 0.6)}" fill="url(#${u}tsh)"/>` : "") + `</g></g>`);
+        // ruffle edge: piping and little folds at each scallop
+        tierTop.push(`<path d="${ruf.line}" fill="none" stroke="${shade(C.trim, -0.4)}" stroke-width="1.7"/><path d="${ruf.line}" fill="none" stroke="${C.trim}" stroke-width="1.1"/>`);
+        if (d.sparkle !== "none") tierTop.push(stoneLine(ruf.line, d, 0.75, 1.5));
+      }
     } else {
       sk.push(cloth(so, sfab, u));
     }
@@ -865,6 +907,7 @@
       sk.push(`<path d="${gl}" stroke="${shade(C.skirt, -0.4)}" stroke-width=".6" fill="none" opacity=".45"/><path d="${gl}" stroke="#fff" stroke-width=".4" fill="none" opacity=".18" transform="translate(1.2 0)"/><path d="${so}" fill="url(#${u}puffhi)"/>`);
     }
     sk.push(panelsSkirt(d, G, u));
+    if (tierTop.length) sk.push(`</g>` + tierTop.join("") + `<g clip-path="url(#${u}sc)">`);
     if (d.motif === "lace") {
       sk.push(`<path d="${so}" fill="url(#${u}lace)" opacity=".85"/>`);
       let sc = ""; const n = 16; for (let i = 0; i < n; i++) { const x0 = 100 - hemW + (i * 2 * hemW) / n, x1 = x0 + (2 * hemW) / n, xm = (x0 + x1) / 2; sc += `M${P2(x0, G.hy(x0) - 1)}Q${P2(xm, G.hy(xm) + 6)} ${P2(x1, G.hy(x1) - 1)}`; }
@@ -877,7 +920,7 @@
     sk.push(stones(SP.sk, d, u));
     sk.push(`<path d="${so}" fill="url(#${u}vert)"/>`);
     sk.push(`</g>`);
-    if (d.skirt !== "petal") sk.push(`<path d="${so}" fill="none" stroke="${shade(C.skirt, -0.45)}" stroke-width=".9"/>`);
+    if (d.skirt !== "petal" && d.skirt !== "tiers") sk.push(`<path d="${so}" fill="none" stroke="${shade(C.skirt, -0.45)}" stroke-width=".9"/>`);
     // Tulle: soft see-through layers over the top.
     if (d.skirt === "tulle") {
       [1.05, 1.0].forEach((k, li) => {
@@ -894,7 +937,7 @@
       const hb = `M${P2(100 - hemW * 0.8, hem - 2)}Q100 ${F(hem + 6)} ${P2(100 + hemW * 0.8, hem - 2)}`;
       sk.push(`<path d="${hb}" stroke="${shade(C.trim, -0.35)}" stroke-width="3.6" fill="none"/><path d="${hb}" stroke="${C.trim}" stroke-width="2.6" fill="none"/>`);
       if (d.sparkle !== "none") sk.push(stoneLine(hb, d, 1.1, 1.8));
-    } else if (d.skirt !== "petal") {
+    } else if (d.skirt !== "petal" && d.skirt !== "tiers") {
       const hb = hemCurve(G, -0.6), hb2 = hemCurve(G, -5);
       sk.push(`<path d="${hb}" stroke="${shade(C.trim, -0.35)}" stroke-width="3.4" fill="none"/><path d="${hb}" stroke="${C.trim}" stroke-width="2.4" fill="none"/><path d="${hb}" stroke="#fff" stroke-width=".5" fill="none" opacity=".45" transform="translate(0 -.6)"/>`);
       sk.push(`<path d="${hb2}" stroke="${C.trim}" stroke-width=".7" fill="none" opacity=".9"/>`);
