@@ -39,7 +39,7 @@
     { id: "ruffle", name: "Ruffle frill" }, { id: "bows", name: "Bows" }, { id: "florals", name: "Flowers on one shoulder" }, { id: "cape", name: "Sheer mini cape" }];
   const WAISTS = [{ id: "natural", name: "Natural waist" }, { id: "v", name: "Dropped V" }, { id: "basque", name: "Deep basque" }];
   const SKIRTS = [{ id: "aline", name: "Stiff A-line panels" }, { id: "pleats", name: "Knife pleats" }, { id: "puff", name: "Puffball" },
-    { id: "tiers", name: "Tiered ruffles" }, { id: "petal", name: "Petals" }, { id: "tulle", name: "Ethereal tulle" }];
+    { id: "tiers", name: "Tiered ruffles" }, { id: "petal", name: "Petals" }, { id: "scallop", name: "Scallops and ruffle" }, { id: "tulle", name: "Ethereal tulle" }];
   const SLEEVES = [{ id: "long", name: "Long" }, { id: "puff", name: "Puff at the shoulder" }, { id: "bell", name: "Bell cuff" }, { id: "cap", name: "Cap sleeve" }];
   // Sleeve fabric (Shannon, Dec 2): solid, sheer or net.
   const SLEEVE_FABS = [{ id: "solid", name: "Solid" }, { id: "sheer", name: "Sheer" }, { id: "net", name: "Net" }];
@@ -50,13 +50,13 @@
     { id: "butterfly", name: "Butterflies" }, { id: "shamrock", name: "Shamrocks" }, { id: "geo", name: "Art deco" }, { id: "lace", name: "Lace overlay" }, { id: "scroll", name: "Filigree scrolls" }, { id: "none", name: "No designs" }];
   const TECHS = [{ id: "applique", name: "Appliqué" }, { id: "embroidery", name: "Embroidery" }, { id: "crystal", name: "Crystal outline" }, { id: "both", name: "Appliqué and crystals" }];
   const PANELS = [{ id: "none", name: "No panels" }, { id: "centre", name: "Centre panel" }, { id: "trio", name: "Three panels" }, { id: "sides", name: "Side panels" },
-    { id: "sash", name: "Diagonal sash" }, { id: "yoke", name: "Yoke and hem band" }, { id: "chevron", name: "Colour V stripes" }];
+    { id: "sash", name: "Diagonal sash" }, { id: "yoke", name: "Yoke and hem band" }, { id: "chevron", name: "Colour V stripes" }, { id: "drapes", name: "Pleated drapes" }];
   // Along the hem, the centre piece and where it goes (Shannon, Dec 2).
   const BORDERS = [{ id: "none", name: "Nothing" }, { id: "knots", name: "Celtic knot band" }, { id: "roses", name: "Roses" }, { id: "shamrocks", name: "Shamrocks" },
     { id: "vine", name: "Leafy vine" }, { id: "hearts", name: "Hearts" }];
   const EMBLEMS = [{ id: "none", name: "None" }, { id: "provinces", name: "Four provinces" }, { id: "harp", name: "Harp" }, { id: "claddagh", name: "Claddagh" },
     { id: "brigid", name: "St Brigid's cross" }, { id: "tara", name: "Tara brooch" }, { id: "cross", name: "Celtic cross" }, { id: "shamrock", name: "Shamrock" }];
-  const EMBLEM_AT = [{ id: "chest", name: "Centre of the chest" }, { id: "shoulder", name: "Left shoulder" }, { id: "skirt", name: "Front of the skirt" }];
+  const EMBLEM_AT = [{ id: "waist", name: "Crest at the waist" }, { id: "chest", name: "Centre of the chest" }, { id: "shoulder", name: "Left shoulder" }, { id: "skirt", name: "Front of the skirt" }];
   const EMBLEM_COLS = [{ id: "heraldic", name: "Province colours" }, { id: "dress", name: "My dress colours" }];
   const SPARKLES = [{ id: "none", name: "No crystals" }, { id: "accents", name: "Collar, cuffs and hem" }, { id: "cascade", name: "Waterfall from the waist" },
     { id: "hem", name: "Rising from the hem" }, { id: "allover", name: "All over" }, { id: "cage", name: "Crystal cage" }];
@@ -85,6 +85,10 @@
 
   // Finished looks to start from. Ideas from the 2023-2026 solo dress trends, not copies of any dress.
   const LOOKS = [
+    { id: "crest", name: "Provinces crest", blurb: "Teal velvet, pleated coral drapes to a four provinces crest, a crystal lattice and scalloped hems",
+      d: { shoulder: "none", neck: "round", collar: "crystal", waist: "v", skirt: "scallop", sleeves: "long", sleeveFab: "solid", fabric: "velvet", skirtFabric: "velvet", motif: "none", tech: "both", panels: "drapes", sparkle: "accents", stone: "ab",
+        border: "none", emblem: "provinces", emblemAt: "waist", emblemCol: "heraldic",
+        c: { bodice: "#0b4c4a", skirt: "#0b4c4a", panel: "#e8705d", panel2: "#f7d27a", motif: "#f7d27a", detail: "#ffffff", trim: "#c9ced6", sleeve: "#0b4c4a", collar: "#0b4c4a", lining: "#f08a74", crystal: "#ffffff" } } },
     { id: "rara", name: "Ruffle tiers", blurb: "Four gathered 80s-style ruffle tiers in coral satin, piped in gold",
       d: { shoulder: "ruffle", neck: "sweetheart", collar: "pleats", waist: "v", skirt: "tiers", sleeves: "puff", sleeveFab: "sheer", fabric: "velvet", skirtFabric: "satin", motif: "scroll", tech: "embroidery", panels: "none", sparkle: "accents", stone: "ab",
         border: "none", emblem: "none", emblemAt: "chest", emblemCol: "dress",
@@ -427,44 +431,79 @@
       default: return [];
     }
   }
-  // The four provinces of Ireland on a quartered shield: Leinster (harp), Ulster (red hand),
-  // Munster (three crowns) and Connacht (half eagle and sword).
+  // The four provinces of Ireland on a quartered shield. The order of the quarters varies between
+  // sources; this follows FOTW, with the two blue quarters diagonally opposite: Ulster top left,
+  // Munster top right, Connacht bottom left, Leinster bottom right. Blazons (Armorial of Ireland):
+  // Ulster: Or, on a cross gules an inescutcheon argent charged with a dexter hand erect appaumé
+  //   couped at the wrist gules (an open right hand, palm forward, fingers up, thumb alongside).
+  // Munster: Azure, three antique crowns Or, two and one.
+  // Connacht: Per pale argent and azure, in the first an eagle dimidiated and displayed sable, in the
+  //   second issuant from the partition an arm embowed and vested, the hand holding a sword erect, all argent.
+  // Leinster: Vert, a harp Or stringed argent.
+  // Each quarter's charge is drawn in its own 100-wide box and scaled into place.
   function provinces(d, cx, cy, r, u) {
     const her = d.emblemCol !== "dress", C = d.c;
     const p = (x, y) => P2(cx + x * r, cy + y * r);
     const shield = `M${p(-0.85, -0.95)}H${F(cx + 0.85 * r)}V${F(cy + 0.1 * r)}Q${p(0.85, 0.78)} ${p(0, 1.08)}Q${p(-0.85, 0.78)} ${p(-0.85, 0.1)}Z`;
-    const q = [[-0.85, -0.95], [0, -0.95], [-0.85, 0.06], [0, 0.06]];
-    const bg = her ? ["#1f7a3a", "#f2c230", "#1d4f9c", "#1d4f9c"] : [C.panel, C.panel2, C.panel2, C.panel];
-    const ink = her ? ["#e8b923", "#c8102e", "#e8b923", "#ffffff"] : [C.motif, C.motif, C.motif, C.motif];
+    const q = [[-0.85, -0.95], [0, -0.95], [-0.85, 0.06], [0, 0.06]]; // top left, top right, bottom left, bottom right
+    const bg = her ? ["#f2c230", "#1d4f9c", "#f4f4f4", "#1f7a3a"] : [C.panel2, C.panel, C.panel2, C.panel];
+    const gold = her ? "#e8b923" : C.motif, red = her ? "#c8102e" : C.motif, white = her ? "#f4f4f4" : C.detail;
+    const black = her ? "#1b1b1f" : C.motif, blue = her ? "#1d4f9c" : C.panel, silver = her ? "#e9edf2" : C.detail;
     const id = u + "pv" + Math.round(cx) + Math.round(cy);
+    const sc = (0.85 * r) / 100;
+    const box = (i, body) => `<g transform="translate(${(cx + q[i][0] * r).toFixed(3)} ${(cy + q[i][1] * r).toFixed(3)}) scale(${sc.toFixed(5)})">${body}</g>`;
+    const ln = (c) => `stroke="${shade(c, -0.4)}" stroke-width="1.1" stroke-linejoin="round"`;
     let s = `<clipPath id="${id}"><path d="${shield}"/></clipPath><g clip-path="url(#${id})">`;
-    q.forEach(([x, y], i) => { s += `<rect x="${F(cx + x * r)}" y="${F(cy + y * r)}" width="${F(0.85 * r)}" height="${F(1.1 * r)}" fill="${bg[i]}"/>`; });
-    if (her) s += `<rect x="${F(cx + 0)}" y="${F(cy + 0.06 * r)}" width="${F(0.42 * r)}" height="${F(1.1 * r)}" fill="#f4f4f4"/>`;
+    q.forEach(([x, y], i) => { s += `<rect x="${F(cx + x * r)}" y="${F(cy + y * r)}" width="${F(0.85 * r)}" height="${F(1.12 * r)}" fill="${bg[i]}"/>`; });
+    // Connacht is split down the middle: white on the left, blue on the right.
+    s += box(2, `<rect x="50" y="0" width="50" height="132" fill="${blue}"/>`);
+    // Ulster: the red cross, the white shield and the open red right hand, thumb alongside the fingers.
+    let ul = `<path d="M0 51H100V67H0ZM42 0H58V119H42Z" fill="${red}"/>`;
+    ul += `<path d="M29 32H71V55Q71 75 50 85Q29 75 29 55Z" fill="${white}" stroke="${red}" stroke-width="1.6"/>`;
+    const fingers = [[40.6, 47], [44.9, 43.6], [49.2, 42.6], [53.5, 45]];
+    ul += `<g fill="${red}">` + fingers.map(([x, t]) => `<rect x="${x}" y="${t}" width="3.7" height="${F(60 - t)}" rx="1.85"/>`).join("") +
+      `<rect x="56.6" y="52.5" width="4" height="15" rx="2"/><path d="M40.6 57H57.4L57.6 66Q57 72 55.6 74V78H42.4V74Q40.6 71 40.6 66Z"/></g>`;
+    s += box(0, ul);
+    // Munster: three gold antique crowns, two and one.
+    const crown = (x, y, w) => {
+      const h = w * 0.62, b = y + h * 0.18;
+      let pts = `M${F(x - w / 2)} ${F(b)}`;
+      for (let k = 0; k < 5; k++) { const x0 = x - w / 2 + (k * w) / 5; pts += `L${F(x0 + w / 10)} ${F(y - h * 0.5)}L${F(x0 + w / 5)} ${F(b)}`; }
+      return `<path d="${pts}V${F(b + h * 0.36)}H${F(x - w / 2)}Z" fill="${gold}" ${ln(gold)}/><path d="M${F(x - w / 2)} ${F(b + h * 0.12)}H${F(x + w / 2)}M${F(x - w / 2)} ${F(b + h * 0.26)}H${F(x + w / 2)}" stroke="${shade(gold, -0.3)}" stroke-width=".8"/>` +
+        [-0.3, 0, 0.3].map((f) => `<circle cx="${F(x + f * w)}" cy="${F(b + h * 0.19)}" r="${F(w * 0.035)}" fill="${shade(gold, -0.35)}"/>`).join("");
+    };
+    s += box(1, crown(28, 38, 34) + crown(72, 38, 34) + crown(50, 82, 34));
+    // Connacht: the half eagle against the dividing line on white, head to the left, and on blue a
+    // sleeved arm coming out of the line, bent up at the elbow, the hand holding a sword point up.
+    const eagle = `M50 21L47.5 13.5Q44 9.5 39.5 12.5L34 15.5L39 17.5Q41.5 19.5 43.5 21.5Q45 25 44.5 29L39 25.5L23 12L26.5 22L16 19.5L22.5 28.5L12 29.5L21 36.5L12.5 41.5L24.5 44L18 50L30 48.5Q36 48 40 46.5L43 51.5L38.5 58L33 61.5L35 64L39.5 62L37.5 67L41 66L44 61L45 66L40 76L50 73Z`;
+    const arm = `M50 58H68Q75 58 77 63V41H83V64Q83 72 72 72H50Z`;
+    const sword = `M80 9L82 14V33H78V14Z`;
+    s += box(2, `<path d="${eagle}" fill="${black}"/><circle cx="42.6" cy="15.5" r="1.1" fill="${white}"/>` +
+      `<path d="${sword}" fill="${white}" ${ln(white)}/><path d="M72 33.5H88V36.5H72Z" fill="${white}" ${ln(white)}/>` +
+      `<path d="${arm}" fill="${white}" ${ln(white)}/><path d="M75.5 37Q75.5 43 80 44Q84.5 43 84.5 37Q84.5 34.5 80 34.5Q75.5 34.5 75.5 37Z" fill="${white}" ${ln(white)}/>` +
+      `<path d="M57 58V72M77 66Q80 66 83 64" stroke="${shade(white, -0.3)}" stroke-width=".9" fill="none"/>`);
+    // Leinster: a gold harp with silver strings. The neck runs along the top, the soundbox slopes down
+    // from the top right, and the curved pillar closes the front on the left.
+    const nk = (t) => [(1 - t) * (1 - t) * 26 + 2 * t * (1 - t) * 46 + t * t * 67, (1 - t) * (1 - t) * 22 + 2 * t * (1 - t) * 4 + t * t * 15];
+    const neckY = (x) => { let lo = 0, hi = 1; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2; if (nk(m)[0] < x) lo = m; else hi = m; } return nk(lo)[1]; };
+    const sbY = (x) => 15 + ((67 - x) * 66) / 30; // the soundbox runs from (67,15) down to (37,81)
+    let strings = "";
+    for (let x = 36; x <= 62; x += 3.25) strings += `M${F(x)} ${F(neckY(x) + 2)}V${F(sbY(x) - 2.5)}`;
+    let hp = `<path d="${strings}" stroke="${silver}" stroke-width="1.15" ${her ? "" : `opacity=".9"`}/>`;
+    hp += `<path d="M64 13L71 16L41 84L34 81Z" fill="${gold}" ${ln(gold)}/>`;
+    hp += `<path d="M26 22Q46 4 67 15" stroke="${shade(gold, -0.4)}" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M26 22Q46 4 67 15" stroke="${gold}" stroke-width="4.6" fill="none" stroke-linecap="round"/>`;
+    hp += `<path d="M27 23Q15 52 36 82" stroke="${shade(gold, -0.4)}" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M27 23Q15 52 36 82" stroke="${gold}" stroke-width="4.6" fill="none" stroke-linecap="round"/>`;
+    hp += `<circle cx="24" cy="19.5" r="3.4" fill="${gold}" ${ln(gold)}/>`;
+    s += box(3, hp);
     s += `<path d="${shield}" fill="url(#${u}side)"/></g>`;
-    const one = (items, col) => paint(items.map((it) => Object.assign({}, it, { fill: col })), Object.assign({}, d, { tech: "applique" }), u);
-    const k = r * 0.42;
-    // Leinster: harp
-    s += one(harpShape(cx - 0.42 * r, cy - 0.42 * r, k * 0.95), ink[0]);
-    // Ulster: red cross with a red hand on a white shield
-    const ux = cx + 0.42 * r, uy = cy - 0.42 * r;
-    if (her) s += `<path d="M${P2(ux - k * 0.9, uy - k * 0.1)}h${F(k * 1.8)}v${F(k * 0.2)}h${F(-k * 1.8)}ZM${P2(ux - k * 0.1, uy - k * 0.95)}v${F(k * 1.9)}h${F(k * 0.2)}v${F(-k * 1.9)}Z" fill="#c8102e"/><circle cx="${F(ux)}" cy="${F(uy)}" r="${F(k * 0.55)}" fill="#fff"/>`;
-    s += one([{ d: `M${P2(ux - k * 0.3, uy + k * 0.42)}L${P2(ux - k * 0.32, uy - k * 0.05)}L${P2(ux + k * 0.3, uy - k * 0.05)}L${P2(ux + k * 0.3, uy + k * 0.42)}Z`, closed: true },
-      { d: `M${P2(ux - k * 0.24, uy - k * 0.05)}L${P2(ux - k * 0.26, uy - k * 0.48)}M${P2(ux - k * 0.08, uy - k * 0.05)}L${P2(ux - k * 0.08, uy - k * 0.56)}M${P2(ux + k * 0.08, uy - k * 0.05)}L${P2(ux + k * 0.08, uy - k * 0.54)}M${P2(ux + k * 0.24, uy - k * 0.05)}L${P2(ux + k * 0.26, uy - k * 0.44)}M${P2(ux - k * 0.3, uy + k * 0.15)}L${P2(ux - k * 0.52, uy - k * 0.08)}`, w: Math.max(0.35, k * 0.13) }], ink[1]);
-    // Munster: three crowns
-    const mx = cx - 0.42 * r, my = cy + 0.5 * r;
-    s += one([...crownShape(mx - k * 0.42, my - k * 0.38, k * 0.32), ...crownShape(mx + k * 0.42, my - k * 0.38, k * 0.32), ...crownShape(mx, my + k * 0.38, k * 0.32)], ink[2]);
-    // Connacht: half an eagle (left) and an arm with a sword (right)
-    const cxx = cx + 0.42 * r, cyy = cy + 0.5 * r;
-    s += one([{ d: `M${P2(cxx, cyy - k * 0.7)}Q${P2(cxx - k * 0.35, cyy - k * 0.75)} ${P2(cxx - k * 0.3, cyy - k * 0.45)}L${P2(cxx - k * 0.85, cyy - k * 0.55)}L${P2(cxx - k * 0.55, cyy - k * 0.2)}L${P2(cxx - k * 0.85, cyy)}L${P2(cxx - k * 0.5, cyy + k * 0.15)}L${P2(cxx - k * 0.7, cyy + k * 0.45)}L${P2(cxx, cyy + k * 0.35)}Z`, closed: true }], her ? "#1b1b1f" : ink[3]);
-    s += one([{ d: `M${P2(cxx + k * 0.42, cyy - k * 0.75)}L${P2(cxx + k * 0.42, cyy + k * 0.45)}M${P2(cxx + k * 0.22, cyy + k * 0.22)}L${P2(cxx + k * 0.62, cyy + k * 0.22)}`, w: Math.max(0.4, k * 0.14) }], ink[3]);
-    s += `<path d="${shield}" fill="none" stroke="${shade(C.trim, -0.35)}" stroke-width="${F(r * 0.16 + 0.35)}"/><path d="${shield}" fill="none" stroke="${C.trim}" stroke-width="${F(r * 0.16)}"/>`;
-    s += `<path d="M${p(0, -0.95)}V${F(cy + 1.06 * r)}M${p(-0.85, 0.06)}H${F(cx + 0.85 * r)}" stroke="${C.trim}" stroke-width="${F(r * 0.07)}"/>`;
+    s += `<path d="${shield}" fill="none" stroke="${shade(C.trim, -0.35)}" stroke-width="${F(r * 0.11 + 0.3)}"/><path d="${shield}" fill="none" stroke="${C.trim}" stroke-width="${F(r * 0.11)}"/>`;
+    s += `<path d="M${p(0, -0.95)}V${F(cy + 1.06 * r)}M${p(-0.85, 0.06)}H${F(cx + 0.85 * r)}" stroke="${C.trim}" stroke-width="${F(r * 0.05)}"/>`;
     if (d.sparkle !== "none") s += stoneLine(shield, d, Math.max(0.7, r * 0.07), Math.max(1.2, r * 0.13));
     return s;
   }
   // The centre piece: a little appliqué patch with an emblem, on the chest, left shoulder or skirt.
   function emblemArt(d, G, u, where) {
-    if (d.emblem === "none" || d.emblemAt !== where) return "";
+    if (d.emblem === "none" || (d.emblemAt === "waist" ? "chest" : d.emblemAt) !== where) return "";
     const { shY, wSeam, hem, bw, chestY } = G; const sH = hem - wSeam;
     // The dancer's left shoulder is on the right as you look at her.
     const [cx, cy, r] = where === "chest" ? [100, chestY + 1, Math.min(bw * 0.5, 9.5)] : where === "shoulder" ? [100 + bw * 0.48, shY + 17, 4.8] : [100, wSeam + sH * 0.6, Math.min(12.5, sH * 0.28)];
@@ -1112,14 +1151,16 @@
     const dancerOf = (id) => S().dancers.find((x) => x.id === id) || S().dancers[0];
     const chips = (list, key, cur) => `<div class="av-chips">${list.map((x) => `<button type="button" class="${x.id === cur ? "on" : ""}" data-ds="${key}" data-v="${x.id}">${e(x.name)}</button>`).join("")}</div>`;
     const designOf = (dn) => full((dn.avatar && dn.avatar.studio) || BASE);
-    const artFor = (dn, d, mode, uid) => H.draw(Object.assign({}, dn.avatar || {}, { outfit: "designed", studio: d }), { uid: uid || "ds", body: H.bodyOf(dn), design: d, crop: mode === "close", label: "Your dress design" });
+    // The design sheet (dresssheet.js): the dress drawn large and realistic on a dress form.
+    const sheet = (d, uid, lite, label) => (window.PID_SHEET ? window.PID_SHEET.draw(d, { uid, lite, crop: lite, label }) : null);
+    const artFor = (dn, d, mode, uid) => (mode === "close" && sheet(d, uid || "ds", false, "Your dress design")) || H.draw(Object.assign({}, dn.avatar || {}, { outfit: "designed", studio: d }), { uid: uid || "ds", body: H.bodyOf(dn), design: d, crop: mode === "close", label: "Your dress design" });
 
     function lockedScreen(dn) {
       const picks = ["lagoon", "roselace", "phoenix", "starlight"].map((id) => LOOKS.find((l) => l.id === id));
       return {
         title: "Dress studio", tab: "scores", back: true,
         html: `<div class="ds-hero">
-          <div class="ds-hero-row">${picks.map((l, i) => `<div class="ds-hero-art">${H.draw(Object.assign({}, (dn && dn.avatar) || {}, { outfit: "designed" }), { uid: "h" + i, body: dn ? H.bodyOf(dn) : {}, design: full(l.d), crop: true, label: l.name })}</div>`).join("")}</div>
+          <div class="ds-hero-row">${picks.map((l, i) => `<div class="ds-hero-art">${sheet(full(l.d), "h" + i, true, l.name) || H.draw(Object.assign({}, (dn && dn.avatar) || {}, { outfit: "designed" }), { uid: "h" + i, body: dn ? H.bodyOf(dn) : {}, design: full(l.d), crop: true, label: l.name })}</div>`).join("")}</div>
           <h2>Design your own solo dress</h2>
           <p class="muted">Choose the neckline, collar, waist, skirt and sleeves. Add Celtic knots, roses, feathers, flames or lace in appliqué, embroidery or crystals. Then pick any colour you like for every part of the dress, and see it on ${dn ? e(dn.name) : "your dancer"}'s avatar.</p>
           <span class="chip av-plus">Pocket Plus · coming soon</span></div>
@@ -1136,7 +1177,7 @@
       const saved = av.designs || [];
       let panel = "";
       if (tab === "looks") panel = `<p class="small muted" style="margin-top:0">Start from a finished look, then change anything.</p>
-        <div class="ds-looks">${LOOKS.map((l, i) => `<button type="button" class="ds-look" data-ds="look" data-v="${l.id}"><span class="ds-look-art">${H.draw(av, { uid: "l" + i, body: H.bodyOf(dn), design: full(l.d), crop: true, label: l.name })}</span><strong>${e(l.name)}</strong><span class="small muted">${e(l.blurb)}</span></button>`).join("")}</div>`;
+        <div class="ds-looks">${LOOKS.map((l, i) => `<button type="button" class="ds-look" data-ds="look" data-v="${l.id}"><span class="ds-look-art">${sheet(full(l.d), "l" + i, true, l.name) || H.draw(av, { uid: "l" + i, body: H.bodyOf(dn), design: full(l.d), crop: true, label: l.name })}</span><strong>${e(l.name)}</strong><span class="small muted">${e(l.blurb)}</span></button>`).join("")}</div>`;
       else if (tab === "collar") panel = `<h3>Collar</h3>${chips(COLLARS, "collar", d.collar)}` + (d.collar === "queen"
         ? `<p class="small muted">The Queen collar stands up behind the neck, edged with pearls, over a V neck.</p>` : `<h3>Neckline</h3>${chips(NECKS, "neck", d.neck)}`);
       else if (tab === "shoulders") panel = `<h3>Shoulder details</h3>${chips(SHOULDERS, "shoulder", d.shoulder)}<h3>Bodice fabric</h3>${chips(FABRICS, "fabric", d.fabric)}
@@ -1172,7 +1213,7 @@
         html: `
         ${S().dancers.length > 1 ? `<nav class="kid-switch" aria-label="Your dancers">${S().dancers.map((x) => `<a href="#/studio/${x.id}" class="${x.id === dn.id ? "on" : ""}">${e(x.name)}</a>`).join("")}</nav>` : ""}
         <div class="ds-stage ${view}"><div class="ds-art" data-ds-art>${artFor(dn, d, view)}</div>
-          <div class="ds-viewsw" role="group" aria-label="View"><button type="button" class="${view === "close" ? "on" : ""}" data-ds="view" data-v="close">Close up</button><button type="button" class="${view === "whole" ? "on" : ""}" data-ds="view" data-v="whole">Whole dancer</button></div>
+          <div class="ds-viewsw" role="group" aria-label="View"><button type="button" class="${view === "close" ? "on" : ""}" data-ds="view" data-v="close">Design sheet</button><button type="button" class="${view === "whole" ? "on" : ""}" data-ds="view" data-v="whole">Whole dancer</button></div>
           <button type="button" class="btn ghost sm av-dice" data-ds="random">🎲 Surprise me</button>
           <span class="chip av-plus ds-chip">Pocket Plus</span></div>
         <div class="pill-tabs ds-tabs">${STEPS.map(([k, n], i) => `<button data-ds-tab="${k}" class="${tab === k ? "on" : ""}">${i && i < STEPS.length - 1 ? `<b>${i}</b> ` : ""}${n}</button>`).join("")}</div>
@@ -1181,7 +1222,7 @@
           <button type="button" class="btn" data-ds="wear">${wearing ? `✓ ${e(dn.name)} is wearing it` : `Put it on ${e(dn.name)}`}</button>
           <button type="button" class="btn ghost" data-ds="save">Save to my designs</button>
         </div>
-        ${saved.length ? `<h3 class="ds-h">My designs</h3><div class="ds-saved">${saved.map((x, i) => `<div class="ds-saved-item"><button type="button" data-ds="load" data-v="${i}" aria-label="Open ${e(x.name)}">${H.draw(av, { uid: "s" + i, body: H.bodyOf(dn), design: full(x.d), crop: true, label: x.name })}</button><span class="small">${e(x.name)}</span><button type="button" class="ds-del" data-ds="del" data-v="${i}" aria-label="Delete ${e(x.name)}">✕</button></div>`).join("")}</div>` : ""}
+        ${saved.length ? `<h3 class="ds-h">My designs</h3><div class="ds-saved">${saved.map((x, i) => `<div class="ds-saved-item"><button type="button" data-ds="load" data-v="${i}" aria-label="Open ${e(x.name)}">${sheet(full(x.d), "s" + i, true, x.name) || H.draw(av, { uid: "s" + i, body: H.bodyOf(dn), design: full(x.d), crop: true, label: x.name })}</button><span class="small">${e(x.name)}</span><button type="button" class="ds-del" data-ds="del" data-v="${i}" aria-label="Delete ${e(x.name)}">✕</button></div>`).join("")}</div>` : ""}
         <p class="small muted center" style="margin:12px 8px">Ideas from today's solo dresses. Your designs are saved on this phone only.</p>`
       };
     }
@@ -1252,5 +1293,5 @@
     A.ext.studio = screen;
   }
 
-  window.PID_STUDIO = { init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, SLEEVE_FABS, FABRICS, BORDERS, EMBLEMS, EMBLEM_AT, EMBLEM_COLS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
+  window.PID_STUDIO = { _: { shade, mix, lum, motifs, border, sparkle, paint, sharedDefs, emblemArt }, init, open, back, art, sleeve, full, LOOKS, STORIES, NECKS, COLLARS, SHOULDERS, WAISTS, SKIRTS, SLEEVES, SLEEVE_FABS, FABRICS, BORDERS, EMBLEMS, EMBLEM_AT, EMBLEM_COLS, MOTIFS, TECHS, PANELS, SPARKLES, STONES, PARTS, BASE };
 })();
