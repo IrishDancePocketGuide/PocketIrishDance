@@ -52,6 +52,9 @@
   // (styles, colours, patterns, sleeves, crystals) will be a paid Pocket Plus extra (Shannon, Dec 2).
   // The designer is built but switched off until payments exist.
   const DESIGNER = false;
+  // The wig upgrade (wigs.js), locked with the same preview switch as the dress boutique.
+  const W = () => window.PID_WIGS;
+  const wigsOpen = () => !!(window.PID_STUDIO && window.PID_STUDIO.open());
   const BOYS_FREE = { main: "black", accent: "green", trim: "gold" };
   const col = (list, id, fb) => (list.find((x) => x.id === id) || list.find((x) => x.id === fb) || list[0]).c;
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -98,6 +101,8 @@
   // av: the avatar. o: { uid, body (inches: chest, waist, hips, bodice, skirt, height), dress (a look), fit (rows from the fit check), bust }
   function draw(av, o) {
     av = norm(av); o = o || {};
+    // Wig upgrade styles (wigs.js) show only while it's unlocked; otherwise the free bun wig.
+    if (W() && W().isWig(av.hair) && !wigsOpen()) av = Object.assign({}, av, { hair: "bunwig" });
     const u = (o.uid || "av") + Math.random().toString(36).slice(2, 6);
     const skin = col(SKIN, av.skin), skinD = shade(skin, -0.16), hairC = col(HAIR_COLOURS, av.hairColor, "brown"), hairD = shade(hairC, -0.3), hairL = shade(hairC, 0.22);
     const body = o.body || {};
@@ -132,11 +137,11 @@
 
     P.push(`<defs><radialGradient id="${u}ck"><stop offset="0" stop-color="#ff8f8f" stop-opacity=".55"/><stop offset="1" stop-color="#ff8f8f" stop-opacity="0"/></radialGradient>
       <linearGradient id="${u}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
-      <linearGradient id="${u}fab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`);
+      <linearGradient id="${u}fab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>${W() && W().isWig(av.hair) ? W().defs(u, hairC, hairD, hairL) : ""}</defs>`);
     if (!o.bust) P.push(`<ellipse cx="100" cy="${floor + 4}" rx="${hw + 26}" ry="7" fill="#000" opacity=".10"/>`);
 
     // Back hair and the classic dress's cape go behind everything.
-    P.push(backHair(av, { cy, hr, hairC, hairD, hairL, shY, sw }));
+    P.push(backHair(av, { u, cy, hr, hairC, hairD, hairL, shY, sw }));
     const dg = look ? { u, sw, cw, ww, hw, shY, waistY, hipY, kneeY, hemWant, neckY, hr, legX, legW, ankleY, body, dress: o.dressMeasure, skin, skinD } : null;
     if (look) P.push(isStudio ? ST.back(look, dg) : dressBack(look, dg));
 
@@ -196,7 +201,7 @@
     P.push(`<ellipse cx="${100 - hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/><ellipse cx="${100 + hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/>`);
     P.push(`<ellipse cx="100" cy="${cy}" rx="${hr * 0.94}" ry="${hr}" fill="${skin}"/>`);
     P.push(face(av, { cy, hr, u, skinD }));
-    P.push(frontHair(av, { cy, hr, hairC, hairD, hairL }));
+    P.push(frontHair(av, { u, cy, hr, hairC, hairD, hairL, shY }));
     P.push(headpiece(av, { cy, hr }));
 
     // Fit markers drawn on the dancer.
@@ -251,6 +256,7 @@
 
   function backHair(av, g) {
     const { cy, hr, hairC, hairD, hairL, shY } = g;
+    if (W() && W().isWig(av.hair)) return W().back(av, { u: g.u, cy, hr, shY, c: hairC, cd: hairD, cl: hairL });
     switch (av.hair) {
       case "wig": {
         let s = ""; for (let i = -5; i <= 5; i++) { if (Math.abs(i) < 2) continue; const x = 100 + i * hr * 0.24; s += ringlets(x, cy + hr * 0.1, hr * (1.5 - Math.abs(i) * 0.04) + (shY - cy) * 0.6, hr * 0.17, hairC, hairD, hairL); }
@@ -268,6 +274,7 @@
   function frontHair(av, g) {
     const { cy, hr, hairC, hairD, hairL } = g;
     const cap = (low) => `<path d="M${100 - hr * 0.99} ${cy + hr * low}Q${100 - hr * 1.06} ${cy - hr * 1.08} 100 ${cy - hr * 1.06}Q${100 + hr * 1.06} ${cy - hr * 1.08} ${100 + hr * 0.99} ${cy + hr * low}Q${100 + hr * 0.78} ${cy - hr * 0.5} ${100 + hr * 0.2} ${cy - hr * 0.6}Q100 ${cy - hr * 0.42} ${100 - hr * 0.3} ${cy - hr * 0.58}Q${100 - hr * 0.8} ${cy - hr * 0.48} ${100 - hr * 0.99} ${cy + hr * low}Z" fill="${hairC}" stroke="${hairD}" stroke-width="1.1"/><path d="M${100 - hr * 0.4} ${cy - hr * 0.92}q${hr * 0.35} ${-hr * 0.12} ${hr * 0.6} ${-hr * 0.05}" stroke="${hairL}" stroke-width="${hr * 0.07}" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    if (W() && W().isWig(av.hair)) return cap(0.05) + W().front(av, { u: g.u, cy, hr, shY: g.shY, c: hairC, cd: hairD, cl: hairL });
     switch (av.hair) {
       case "bun": return cap(0.05) + `<circle cx="100" cy="${cy - hr * 1.12}" r="${hr * 0.34}" fill="${hairC}" stroke="${hairD}" stroke-width="1.2"/><path d="M${100 - hr * 0.18} ${cy - hr * 1.2}q${hr * 0.18} ${-hr * 0.12} ${hr * 0.3} 0" stroke="${hairL}" stroke-width="1.6" fill="none"/>`;
       case "bunwig": return cap(0.05) + curls(100, cy - hr * 1.12, hr * 0.62, hr * 0.42, 26, hr * 0.16, hairC, hairD, hairL, 11);
@@ -282,7 +289,7 @@
 
   function headpiece(av, g) {
     const { cy, hr } = g; const c = col(COLOURS, av.headColor, "silver"), cd = shade(c, -0.3);
-    const top = av.hair === "bunwig" || av.hair === "bun" ? cy - hr * 0.98 : cy - hr * 0.92;
+    const top = av.hair === "bunwig" || av.hair === "bun" || (W() && W().isWig(av.hair)) ? cy - hr * 0.98 : cy - hr * 0.92;
     switch (av.head) {
       case "headband": return `<path d="M${100 - hr * 0.95} ${cy - hr * 0.3}Q100 ${top - hr * 0.22} ${100 + hr * 0.95} ${cy - hr * 0.3}" stroke="${c}" stroke-width="${hr * 0.16}" fill="none" stroke-linecap="round"/>${[-0.5, -0.2, 0.1, 0.4].map((x, i) => `<circle cx="${100 + x * hr + hr * 0.05}" cy="${top + (Math.abs(x) * hr * 0.42) - hr * 0.03 + 2}" r="${hr * 0.045}" fill="#fff"/>`).join("")}`;
       case "tiara": return `<g transform="translate(100 ${top + hr * 0.04})"><path d="M${-hr * 0.62} ${hr * 0.12}Q0 ${-hr * 0.12} ${hr * 0.62} ${hr * 0.12}L${hr * 0.48} ${-hr * 0.06}L${hr * 0.26} ${-hr * 0.02}L0 ${-hr * 0.3}L${-hr * 0.26} ${-hr * 0.02}L${-hr * 0.48} ${-hr * 0.06}Z" fill="${c}" stroke="${cd}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="${-hr * 0.12}" r="${hr * 0.06}" fill="#8fd6f5"/><circle cx="${-hr * 0.3}" cy="${hr * 0.02}" r="${hr * 0.04}" fill="#fff"/><circle cx="${hr * 0.3}" cy="${hr * 0.02}" r="${hr * 0.04}" fill="#fff"/></g>`;
@@ -545,6 +552,10 @@
         <div class="av-chips"><button type="button" class="${av.freckles ? "on" : ""}" data-av="freckles">Freckles</button><button type="button" class="${av.glasses ? "on" : ""}" data-av="glasses">Glasses</button></div>`;
       else if (tab === "hair") panel = `
         <h3>Hair or wig</h3>${chips(HAIR, "hair", av.hair)}
+        ${W() && wigsOpen() ? (() => { const t = W().TYPES.find((x) => x.id === av.hair); return `<div class="av-wigs"><h3>💇 Wig upgrade</h3>${chips(W().TYPES, "hair", av.hair)}
+          ${t && t.curl ? `<h3>Curls</h3>${chips(W().CURLS, "wigCurl", av.wigCurl || "tight")}` : ""}${t && t.len ? `<h3>Length</h3>${chips(W().LENGTHS, "wigLen", av.wigLen || "medium")}` : ""}</div>`; })()
+          : W() ? `<div class="av-pro"><strong>💇 Wig upgrade</strong><span class="chip av-plus">Coming soon</span>
+          <p class="small muted" style="margin:6px 0 0">Single and double bun wigs, full wigs with tight ringlets or loose curls in medium or long, and a short bob wig, in any hair colour.</p></div>` : ""}
         <h3>Colour</h3>${sw(HAIR_COLOURS, "hairColor", av.hairColor, "Hair colour")}
         <h3>On the head</h3>${chips(HEAD, "head", av.head)}
         ${av.head !== "none" ? sw(COLOURS, "headColor", av.headColor, "Headpiece colour") : ""}`;

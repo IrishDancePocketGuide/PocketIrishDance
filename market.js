@@ -301,7 +301,7 @@
 
     // ---------- See it on your dancer (avatar try-on) ----------
     // Puts this dress, in the seller's colours and at its measured size, on the dancer's cartoon avatar,
-    // with the fit check drawn on. A paid Pocket Plus extra later; free while we test it.
+    // with the fit check drawn on. Free for now (Shannon, Dec 3: no paid labels).
     function tryOnCard(l) {
       const AV = window.PID_AVATAR; if (!AV || !AV.draw) return "";
       const dn = fitDancer(); if (!dn) return "";
@@ -311,7 +311,7 @@
       const legend = f && f.rows.length ? `<ul class="av-legend">${f.rows.map((r) => `<li class="v-${r.v}"><span></span>${esc(r.m.name)}: ${say[r.v]}</li>`).join("")}</ul>` : "";
       const art = AV.draw(dn.avatar, { uid: "try", body, dress: look, dressMeasure: l, fit: f, label: `${dn.name}'s avatar wearing this dress` });
       return `<div class="card av-try">
-        <div class="row between"><h3 style="margin:0">👗 See it on ${esc(dn.name)}</h3><span class="chip av-plus">Pocket Plus</span></div>
+        <div class="row between"><h3 style="margin:0">👗 See it on ${esc(dn.name)}</h3></div>
         <div class="av-try-row"><div class="av-try-art">${art}</div>
           <div class="av-try-side">${f ? fitChip(f) : ""}${legend}
             ${!dn.avatar ? `<p class="small" style="margin:8px 0 0"><a href="#/avatar/${esc(dn.id)}">Make ${esc(dn.name)}'s avatar</a> so it looks like them.</p>` : ""}
