@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "94"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "95"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -267,18 +267,18 @@
       ${ext.shamrockTile ? ext.shamrockTile() : ""}
 
       <nav class="apps" aria-label="Everything in the app">
-        <a href="#/scores"><img class="app-img" src="icons/home/scores.png" alt="" width="192" height="192">Scores</a>
-        <a href="#/games"><img class="app-img" src="icons/home/games.png" alt="" width="192" height="192">Games</a>
-        <a href="#/feis"><img class="app-img" src="icons/home/feis.png" alt="" width="192" height="192">Feis</a>
-        <a href="#/market"><img class="app-img" src="icons/home/dresses.png" alt="" width="192" height="192">Dresses</a>
-        <a href="#/words"><img class="app-img" src="icons/home/words.png" alt="" width="192" height="192">Words</a>
-        <a href="#/rules"><img class="app-img" src="icons/home/rules.png" alt="" width="192" height="192">Rules</a>
-        <a href="#/levels"><img class="app-img" src="icons/home/levels.png" alt="" width="192" height="192">Levels</a>
-        <a href="#/guide"><img class="app-img" src="icons/home/checklists.png" alt="" width="192" height="192">Checklists</a>
-        <a href="#/schools"><img class="app-img" src="icons/home/schools.png" alt="" width="192" height="192">Schools</a>
-        <a href="#/orgs"><img class="app-img" src="icons/home/orgs.png" alt="" width="192" height="192">Orgs</a>
-        <a href="#/friends"><img class="app-img" src="icons/home/friends.png" alt="" width="192" height="192">Friends</a>
-        <a href="#/resources"><img class="app-img" src="icons/home/trusted.png" alt="" width="192" height="192">Trusted</a>
+        <a href="#/scores"><img class="app-img" src="icons/home/scores.webp" alt="" width="192" height="192">Scores</a>
+        <a href="#/games"><img class="app-img" src="icons/home/games.webp" alt="" width="192" height="192">Games</a>
+        <a href="#/feis"><img class="app-img" src="icons/home/feis.webp" alt="" width="192" height="192">Feis</a>
+        <a href="#/market"><img class="app-img" src="icons/home/dresses.webp" alt="" width="192" height="192">Dresses</a>
+        <a href="#/words"><img class="app-img" src="icons/home/words.webp" alt="" width="192" height="192">Words</a>
+        <a href="#/rules"><img class="app-img" src="icons/home/rules.webp" alt="" width="192" height="192">Rules</a>
+        <a href="#/levels"><img class="app-img" src="icons/home/levels.webp" alt="" width="192" height="192">Levels</a>
+        <a href="#/guide"><img class="app-img" src="icons/home/checklists.webp" alt="" width="192" height="192">Checklists</a>
+        <a href="#/schools"><img class="app-img" src="icons/home/schools.webp" alt="" width="192" height="192">Schools</a>
+        <a href="#/orgs"><img class="app-img" src="icons/home/orgs.webp" alt="" width="192" height="192">Orgs</a>
+        <a href="#/friends"><img class="app-img" src="icons/home/friends.webp" alt="" width="192" height="192">Friends</a>
+        <a href="#/resources"><img class="app-img" src="icons/home/trusted.webp" alt="" width="192" height="192">Trusted</a>
       </nav>
 
       ${standalone ? "" : `<div class="home-install">
