@@ -763,3 +763,22 @@ a.av-pro { text-decoration: none; color: inherit; }
 .ds-tabs button b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 11px; margin-right: 2px; }
 .ds-tabs button.on b { background: #fff; color: var(--green); }
 .ds-next { margin-top: 16px; }
+
+/* Home: Apple-style icon grid (update 91). Fixed brand colors so icons look the same in dark mode. */
+.home-search { margin: 0 0 10px; }
+.home-search .search { border-radius: 999px; background: var(--green-soft); border-color: transparent; }
+.home-who { display: block; text-align: center; font-size: 13px; color: var(--ink-2); text-decoration: none; margin: 0 0 14px; }
+.sh-tile { margin-bottom: 22px; }
+.apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 6px; margin: 4px 0 26px; }
+.apps a { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.apps a:active .app-ic { transform: scale(.92); }
+.app-ic { width: 62px; height: 62px; border-radius: 17px; display: grid; place-items: center; transition: transform .15s ease; box-shadow: 0 8px 16px -10px rgba(2,68,69,.55), inset 0 1px 0 rgba(255,255,255,.25); }
+.app-ic svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.app-ic.t { background: linear-gradient(160deg, #0e7b7d, #024445); color: #fff; }
+.app-ic.c { background: linear-gradient(160deg, #f8a08f, #ee6a52); color: #fff; }
+.app-ic.m { background: linear-gradient(160deg, #d6f1ee, #a9dcd7); color: #024445; }
+.app-ic.p { background: linear-gradient(160deg, #fff1ec, #fbd3c9); color: #c4513a; }
+.home-install { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); padding: 12px; border: 1px dashed var(--line); border-radius: 999px; }
+.home-install svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; flex: none; }
+.home-install .btn { margin-left: 4px; }
+@media (min-width: 640px) { .apps { grid-template-columns: repeat(6, 1fr); } }

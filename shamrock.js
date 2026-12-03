@@ -207,9 +207,9 @@
     // A small card for the home screen and the dancer page.
     A.ext.shamrockTile = function (dn) {
       const s = S(); dn = dn || s.dancers[0];
-      if (!dn) return `<a class="tile wide sh-tile" href="#/practice">${art(0, "good", { uid: "t", small: true })}<span><strong>Feed your shamrock</strong><span>Log practice and watch a shamrock grow from a seed to a golden champion</span></span></a>`;
+      if (!dn) return `<a class="tile wide sh-tile" href="#/practice">${art(0, "good", { uid: "t", small: true })}<span><strong>Feed your shamrock</strong><span>Practice makes it grow</span></span></a>`;
       const I = info(dn.id), md = moodOf(dn.id);
-      return `<a class="tile wide sh-tile" href="#/practice/${dn.id}">${art(I.st, md.m, { uid: "t", small: true, bonus: I.bonus })}<span><strong>Feed ${esc(petName(dn))}</strong><span>${esc(dn.name)}'s shamrock · ${esc(STAGES[I.st].name)} · ${esc(md.t)}</span></span></a>`;
+      return `<a class="tile wide sh-tile" href="#/practice/${dn.id}">${art(I.st, md.m, { uid: "t", small: true, bonus: I.bonus })}<span><strong>Feed ${esc(petName(dn))}</strong><span>${esc(STAGES[I.st].name)} · ${esc(md.t)}</span></span></a>`;
     };
     A.ext.forgetPractice = (id) => { const s = S(); s.practice = log().filter((p) => p.dancerId !== id); };
   };
