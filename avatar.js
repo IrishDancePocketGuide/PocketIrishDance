@@ -210,7 +210,9 @@
     // crop: a close-up of the dress, from the chin to just below the hem.
     const cropTop = shY - (isStudio && look.collar === "queen" ? hr * 0.93 + 4 : 9); // the Queen collar stands up behind the neck
     const cropH = hemWant + 22 - cropTop, cropW = cropH * 0.86;
-    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
+    // A tall wig gets room above the head.
+    const T = W() && W().isWig(av.hair) ? Math.min(0, Math.floor(W().top(av, { cy, hr, shY }))) : 0;
+    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 ${T} 160 ${Math.round(shY + 46 - T)}` : `0 ${T} 200 ${364 - T}`;
     return `<svg class="av-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.label || "Dancer avatar")}">${P.join("")}</svg>`;
   }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -274,7 +276,7 @@
   function frontHair(av, g) {
     const { cy, hr, hairC, hairD, hairL } = g;
     const cap = (low) => `<path d="M${100 - hr * 0.99} ${cy + hr * low}Q${100 - hr * 1.06} ${cy - hr * 1.08} 100 ${cy - hr * 1.06}Q${100 + hr * 1.06} ${cy - hr * 1.08} ${100 + hr * 0.99} ${cy + hr * low}Q${100 + hr * 0.78} ${cy - hr * 0.5} ${100 + hr * 0.2} ${cy - hr * 0.6}Q100 ${cy - hr * 0.42} ${100 - hr * 0.3} ${cy - hr * 0.58}Q${100 - hr * 0.8} ${cy - hr * 0.48} ${100 - hr * 0.99} ${cy + hr * low}Z" fill="${hairC}" stroke="${hairD}" stroke-width="1.1"/><path d="M${100 - hr * 0.4} ${cy - hr * 0.92}q${hr * 0.35} ${-hr * 0.12} ${hr * 0.6} ${-hr * 0.05}" stroke="${hairL}" stroke-width="${hr * 0.07}" fill="none" stroke-linecap="round" opacity=".8"/>`;
-    if (W() && W().isWig(av.hair)) return cap(0.05) + W().front(av, { u: g.u, cy, hr, shY: g.shY, c: hairC, cd: hairD, cl: hairL });
+    if (W() && W().isWig(av.hair)) return W().front(av, { u: g.u, cy, hr, shY: g.shY, c: hairC, cd: hairD, cl: hairL });
     switch (av.hair) {
       case "bun": return cap(0.05) + `<circle cx="100" cy="${cy - hr * 1.12}" r="${hr * 0.34}" fill="${hairC}" stroke="${hairD}" stroke-width="1.2"/><path d="M${100 - hr * 0.18} ${cy - hr * 1.2}q${hr * 0.18} ${-hr * 0.12} ${hr * 0.3} 0" stroke="${hairL}" stroke-width="1.6" fill="none"/>`;
       case "bunwig": return cap(0.05) + curls(100, cy - hr * 1.12, hr * 0.62, hr * 0.42, 26, hr * 0.16, hairC, hairD, hairL, 11);
@@ -289,7 +291,7 @@
 
   function headpiece(av, g) {
     const { cy, hr } = g; const c = col(COLOURS, av.headColor, "silver"), cd = shade(c, -0.3);
-    const top = av.hair === "bunwig" || av.hair === "bun" || (W() && W().isWig(av.hair)) ? cy - hr * 0.98 : cy - hr * 0.92;
+    const top = W() && W().isWig(av.hair) ? cy - hr * 1.12 : av.hair === "bunwig" || av.hair === "bun" ? cy - hr * 0.98 : cy - hr * 0.92;
     switch (av.head) {
       case "headband": return `<path d="M${100 - hr * 0.95} ${cy - hr * 0.3}Q100 ${top - hr * 0.22} ${100 + hr * 0.95} ${cy - hr * 0.3}" stroke="${c}" stroke-width="${hr * 0.16}" fill="none" stroke-linecap="round"/>${[-0.5, -0.2, 0.1, 0.4].map((x, i) => `<circle cx="${100 + x * hr + hr * 0.05}" cy="${top + (Math.abs(x) * hr * 0.42) - hr * 0.03 + 2}" r="${hr * 0.045}" fill="#fff"/>`).join("")}`;
       case "tiara": return `<g transform="translate(100 ${top + hr * 0.04})"><path d="M${-hr * 0.62} ${hr * 0.12}Q0 ${-hr * 0.12} ${hr * 0.62} ${hr * 0.12}L${hr * 0.48} ${-hr * 0.06}L${hr * 0.26} ${-hr * 0.02}L0 ${-hr * 0.3}L${-hr * 0.26} ${-hr * 0.02}L${-hr * 0.48} ${-hr * 0.06}Z" fill="${c}" stroke="${cd}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="0" cy="${-hr * 0.12}" r="${hr * 0.06}" fill="#8fd6f5"/><circle cx="${-hr * 0.3}" cy="${hr * 0.02}" r="${hr * 0.04}" fill="#fff"/><circle cx="${hr * 0.3}" cy="${hr * 0.02}" r="${hr * 0.04}" fill="#fff"/></g>`;
