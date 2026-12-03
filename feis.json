@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T20:10:32.664Z",
+ "checked": "2026-12-03T02:40:28.977Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 40,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 2,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   },
   {
@@ -24,8 +24,8 @@
    "org": "clrg",
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
-   "count": 7,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "count": 9,
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 8,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 22,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 27,
-   "lastGood": "2026-12-02T20:10:32.664Z",
+   "lastGood": "2026-12-03T02:40:28.977Z",
    "problem": ""
   }
  ],
@@ -430,6 +430,16 @@
    "url": "https://idtana.org/events/new-mexico-state-championships-feis-on-the-rio-grande/"
   },
   {
+   "source": "idtana",
+   "org": "clrg",
+   "name": "San Diego Winter Feis",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "DoubleTree by Hilton San Diego, CA, California",
+   "region": "Western US",
+   "url": "https://idtana.org/events/san-diego-winter-feis-2/"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Van Eire Feis",
@@ -449,6 +459,16 @@
    "end": "2027-02-13",
    "place": "Florence, Italy",
    "url": "https://www.irish.dance/competitions-list/2027/2/13/wida-tuscany-open-feis"
+  },
+  {
+   "source": "idtana",
+   "org": "clrg",
+   "name": "Clan Rince Feis",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": "DoubleTree by Hilton San Diego, California",
+   "region": "Western US",
+   "url": "https://idtana.org/events/clan-rince-feis-2/"
   },
   {
    "source": "wida",
