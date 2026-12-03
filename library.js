@@ -287,7 +287,122 @@
       summary: "CRDM does not post a grade syllabus. Teachers arrange grade exams with their region's grade exam officer." },
     { id: "crdm-cs", org: "crdm", cats: ["ethics"], title: "Child Safeguarding Statement", type: "Policy", audience: "Everyone", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
       url: "https://www.crdm.ie/child-safeguarding-statement/", src: "https://www.crdm.ie/child-safeguarding-statement/",
-      summary: "CRDM's commitment to keeping children safe, backed by a written risk assessment covering classes, competitions and events." }
+      summary: "CRDM's commitment to keeping children safe, backed by a written risk assessment covering classes, competitions and events." },
+
+    // ---------- Added Dec 3 2026 (second pass, approved by Shannon) ----------
+    // CLRG
+    { id: "clrg-costume", org: "clrg", cats: ["costume", "rules"], title: "Costume Rules", type: "Rule extract", audience: "Dancers and parents", version: "V2", effective: "June 2025", status: "current", access: "public", priority: "High",
+      url: C + "2025/07/CostumeRules_June25_V2.pdf", src: "https://www.clrg.ie/rules-committee/",
+      summary: "CLRG's own handout of the costume, make-up and shoe rules, taken from Section 5 of the rulebook. The rulebook has been updated since, so check the current rulebook too.",
+      points: ["Championship solo costumes (prelim and open, 3+ judges) may not show names, initials or award symbols like globes. A dancer who can't fix it may dance but won't be scored (from 1 September 2025).", "Necklines at the collarbone or higher; full front, side and back with sleeves; no feathers; no cartoon characters.", "Bun Grád and Tús Grád dancers, up to and including Under 12, wear a class costume or a plain top with a skirt or trousers.", "No make-up (including false eyelashes and tan on the face) up to and including Under 10, or in the first two grades up to Under 12. This goes by the competition's age group, not the dancer's age.", "Hard shoe heels: no metal parts and at most 1.5 inches high."],
+      ref: "Rulebook Section 5" },
+    { id: "clrg-rulehistory", org: "clrg", cats: ["updates", "rules"], title: "Rulebook versions in 2026", type: "Rule change history", audience: "Teachers and parents", version: "V1 to V6", effective: "January to September 2026", status: "current", access: "public", priority: "High",
+      url: C + "2026/09/CLRG_Rules_V6_Sept26.pdf", src: "https://www.clrg.ie/rules-committee/",
+      summary: "CLRG updated its rulebook six times in 2026. Only the newest version (V6, September 2026) counts, so older copies saved on phones or shared in groups may be out of date.",
+      points: ["V1 January, V2 and V2.1 February, V3 March, V4 April, V5 May and July, V6 September 2026.", "If a rule you were told about doesn't match, check the version number on the cover."] },
+    { id: "clrg-appguide", org: "clrg", cats: ["grades"], title: "Exam Application Reference Guide", type: "Guidance", audience: "Exam candidates", version: "V3.1", effective: "October 2026", status: "current", access: "public", priority: "Low",
+      url: C + "2026/10/CLRG_Exams_AppReferenceGuide_V.3.1_Oct26.pdf", src: "https://www.clrg.ie/tmrf-tcrg-exams/",
+      summary: "A checklist of the documents and details needed to apply online for the TMRF, TCRG, ADCRG and BG exams, such as a passport photo, ID, references and the approval form. A place is only confirmed once the receipt arrives." },
+    { id: "clrg-maths", org: "clrg", cats: ["grades", "scoring"], title: "Past Maths Papers", type: "Study material", audience: "Exam candidates", version: "January 2025", effective: "January 2025", status: "current", access: "public", priority: "Low",
+      url: C + "2025/03/CLRGExams_PastMathPapers_Jan25_V1-1.pdf", src: "https://www.clrg.ie/adcrg-bg-exams/",
+      summary: "Earlier exam papers on adding up marks and working out placings, for people preparing for the judging exams." },
+    { id: "clrg-ddf", org: "clrg", cats: ["rules"], title: "Dance Development Fund", type: "Funding guidance", audience: "Groups and teachers", version: "2026", effective: "September 2026", status: "current", access: "public", priority: "Low",
+      url: C + "2026/09/CLRG_DDF_SubmissionCriteria.pdf", src: "https://www.clrg.ie/",
+      summary: "How to apply to CLRG for funding for non-profit Irish dance projects. Running a feis does not qualify, and CLRG must be credited on anything it funds." },
+    { id: "clrg-privacy", org: "clrg", cats: ["ethics"], title: "Privacy Notice", type: "Policy", audience: "Everyone", version: "V1", effective: "December 2025", status: "current", access: "public", priority: "Low",
+      url: C + "2025/12/CLRG_PrivacyNotice_V1_Dec25.pdf", src: "https://www.clrg.ie/",
+      summary: "How CLRG collects and uses personal information." },
+    { id: "clrg-britnats", org: "clrg", region: "Great Britain", cats: ["champs"], title: "British National Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "past", access: "public", priority: "High",
+      url: C + "2026/07/36ed9cda-0c17-42e7-8b85-77fcb5e29990-e34fa007-8171-45b1-bdd1-0daaa9e6f8dd-2026-05-02T16-49_09-910Z.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The competitions, rules and entry details for the 2026 British Nationals." },
+    { id: "clrg-gbchamps", org: "clrg", region: "Great Britain", cats: ["champs"], title: "Great Britain Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "past", access: "public", priority: "High",
+      url: C + "2026/07/45201_Great-Britain-Syllabus-2026.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The competitions, rules and entry details for the 2026 Great Britain Championships, a World qualifier." },
+    { id: "clrg-scotland", org: "clrg", region: "Scotland", cats: ["champs"], title: "All-Scotland Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "past", access: "public", priority: "Medium",
+      url: C + "2026/04/All-Scotland-Syllabus-Final2026.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The competitions and entry details for the 2026 All-Scotland Championships." },
+    { id: "clrg-europe", org: "clrg", region: "Continental Europe", cats: ["champs"], title: "Continental European Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "past", access: "public", priority: "High",
+      url: C + "2026/08/Continental-European-Irish-Dancing-Championships-World-Qualifiers-2026.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The 2026 Continental European Championships, the World qualifier for CLRG dancers in mainland Europe." },
+    { id: "clrg-neengland", org: "clrg", region: "England", cats: ["champs"], title: "NE England Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "past", access: "public", priority: "Low",
+      url: C + "2026/04/NEOEC-2026-SYLLABUS.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The adjudicators, competitions and entry details for the 2026 North East of England Championships." },
+    { id: "clrg-australia", org: "clrg", region: "AIDA (Australia)", cats: ["champs"], title: "Australian Irish Dancing Championships 2025 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2025", effective: "2025", status: "past", access: "public", priority: "High",
+      url: C + "2025/09/2025-Australian-Irish-Dancing-Championships-Syllabus.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "The national championships for CLRG dancers in Australia. This is the latest one posted; check for the 2026 version." },
+    { id: "clrg-nz", org: "clrg", region: "TIDA (New Zealand)", cats: ["champs"], title: "TIDA of NZ Championships 2025 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2025", effective: "25 to 27 September 2025", status: "past", access: "public", priority: "Medium",
+      url: C + "2025/06/2025-NATIONAL-CHAMPIONSHIPS-OFFICIAL-SYLLABUS-V2.pdf", src: "https://www.clrg.ie/find-a-feis/",
+      summary: "New Zealand's 2025 national championships in Takapuna, with adjudicators from the USA and Ireland." },
+
+    // CLRG regional bodies
+    { id: "idtana-ethics", org: "clrg", region: "IDTANA (North America)", cats: ["ethics"], title: "IDTANA Code of Ethics", type: "Policy", audience: "Teachers", version: "2023", effective: "February 2023", status: "current", access: "public", priority: "High",
+      url: "https://idtana.wpengine.com/wp-content/uploads/2023/02/CodeofEthicsIDTANAFinal.pdf", src: "https://idtana.org/ethics/",
+      summary: "The ethics IDTANA expects from its member teachers in the United States, Canada and Mexico. IDTANA teachers are also vetted through CLRG and follow SafeSport (US) and Canadian child protection rules." },
+    { id: "idtana-conduct", org: "clrg", region: "IDTANA (North America)", cats: ["ethics"], title: "IDTANA Code of Conduct and Disciplinary Procedure", type: "Policy", audience: "Teachers, parents and dancers", version: "2023", effective: "February 2023", status: "current", access: "public", priority: "High",
+      url: "https://idtana.wpengine.com/wp-content/uploads/2023/02/Code-of-Conduct-and-Disciplinary-Procedure.pdf", src: "https://idtana.org/ethics/",
+      summary: "How conduct complaints are handled in North America, and what happens when a member breaks the code." },
+    { id: "idtana-naidc", org: "clrg", region: "IDTANA (North America)", cats: ["champs"], title: "North American Irish Dance Championships (NAIDC)", type: "Championship information", audience: "Dancers and parents", version: "2026", effective: "2 to 7 July 2026", status: "past", access: "public", priority: "High",
+      url: "https://www.naidc26.com/", src: "https://idtana.org/naidc/",
+      summary: "North American Nationals, a World qualifier. The 2026 event was in Orlando, Florida, and its official website has the full syllabus." },
+    { id: "idtana-grades", org: "clrg", region: "IDTANA (North America)", cats: ["grades"], title: "Grade Exam Syllabus (IDTANA copy)", type: "Examination", audience: "Dancers and teachers", version: "May 2024", effective: "1 May 2024", status: "superseded", access: "public", priority: "Low",
+      url: "https://idtana.org/wp-content/uploads/2024/08/2024_Syllabus_for_Grade_exams_from_1st_May-1.pdf", src: "https://idtana.org/exams/",
+      summary: "IDTANA's Grade Exams page still links this 2024 syllabus. CLRG has replaced it with V2 (September 2026), so use CLRG's Grade Examination Syllabus instead." },
+    { id: "idtana-south", org: "clrg", region: "Southern Region (US and Mexico)", cats: ["champs", "rules"], title: "Southern Region Oireachtas and regional rules", type: "Regional information", audience: "Dancers and parents", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
+      url: "https://www.idtana-southernregion.com/", src: "https://idtana.org/regions/",
+      summary: "The Southern Region runs the Oireachtas (the Nationals and Worlds qualifier) for the southern US and Mexico, and sets local rules such as moving up." },
+    { id: "idtana-west", org: "clrg", region: "Western US Region", cats: ["champs", "rules"], title: "Western US Region Oireachtas and regional rules", type: "Regional information", audience: "Dancers and parents", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
+      url: "https://www.westernusregion.com/", src: "https://idtana.org/regions/",
+      summary: "The Western US Region's Oireachtas, teacher list and local rules." },
+    { id: "idtana-ne", org: "clrg", region: "New England Region", cats: ["champs", "rules"], title: "New England Region Oireachtas and regional rules", type: "Regional information", audience: "Dancers and parents", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
+      url: "https://www.neidt.org/", src: "https://idtana.org/regions/",
+      summary: "The New England Region's Oireachtas and local rules." },
+    { id: "idtana-ecan", org: "clrg", region: "Eastern Canada Region", cats: ["champs", "rules"], title: "Eastern Canada Region Oireachtas and regional rules", type: "Regional information", audience: "Dancers and parents", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
+      url: "https://www.idtac-er.com/", src: "https://idtana.org/regions/",
+      summary: "The Eastern Canadian Region's Oireachtas, school lists for Ontario and Quebec, and local rules." },
+    { id: "aida-sa", org: "clrg", region: "AIDA (Australia)", cats: ["champs"], title: "AIDA SA, NT and TAS Regional Oireachtas 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "current", access: "public", priority: "Medium",
+      url: "https://comps-online.com.au/Documents/Organiser/OR000090/EV004164/Schedule/AIDA%20SA%20NT%20andTAS%20Regional%20Oireachtas%20Syllabus%202026.pdf", src: "https://comps-online.com.au/",
+      summary: "The 2026 regional Oireachtas for South Australia, the Northern Territory and Tasmania.",
+      points: ["All dancers must be registered with AIDA.", "Solo entries online; céilí entries through the teacher.", "No refunds on entries."] },
+    { id: "tida-rules", org: "clrg", region: "TIDA (New Zealand)", cats: ["rules"], title: "TIDA of NZ Rules and Guidelines for Competing", type: "Regional rules", audience: "Dancers and parents", version: "Online", effective: "Current", status: "current", access: "public", priority: "High",
+      url: "https://irishdance.co.nz/rules", src: "https://irishdance.co.nz/",
+      summary: "New Zealand's own competition rules and guidelines, used alongside CLRG's rulebook. (This site blocks automated checks, so we could not re-check it.)" },
+    { id: "tida-grading", org: "clrg", region: "TIDA (New Zealand)", cats: ["grades", "rules"], title: "TIDA of NZ Grading Syllabus", type: "Regional syllabus", audience: "Dancers and parents", version: "2025", effective: "2025", status: "current", access: "public", priority: "High",
+      url: "https://irishdance.co.nz/uploads/2025-TIDANZ-Grading-Syllabus.pdf", src: "https://irishdance.co.nz/",
+      summary: "What is danced at each grade in New Zealand. A 2026 version may be out; this site blocks automated checks." },
+    { id: "tida-nats", org: "clrg", region: "TIDA (New Zealand)", cats: ["champs"], title: "TIDA of NZ National Championships 2026 Syllabus", type: "Championship syllabus", audience: "Dancers and parents", version: "2026", effective: "2026", status: "current", access: "public", priority: "Medium",
+      url: "https://irishdance.co.nz/uploads/2026-National-Championships-Official-Syllabus.pdf", src: "https://irishdance.co.nz/",
+      summary: "New Zealand's 2026 national championships. (This site blocks automated checks, so we could not re-check it.)" },
+
+    // CRDM older files, still public
+    { id: "crdm-gradessteps", org: "crdm", cats: ["rules", "grades"], title: "Grades and Steps", type: "Competition rule", audience: "Dancers and parents", version: "Code of Practice", effective: "January 2016", status: "current", access: "public", priority: "High",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/05/Grades-Steps.pdf", src: "https://www.crdm.ie/",
+      summary: "How grades and age groups work at CRDM feiseanna. An older file that is still public but no longer linked from CRDM's pages.",
+      points: ["Under 4 (Tiny Tots) competitions are not graded.", "One age group per dance in any grade.", "A win only moves a dancer up when there are at least six dancers in the competition."] },
+    { id: "crdm-media", org: "crdm", cats: ["ethics"], title: "Media Policy", type: "Policy", audience: "Parents", version: "2017", effective: "2017", status: "current", access: "public", priority: "High",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/03/Media-Policy.pdf", src: "https://www.crdm.ie/",
+      summary: "By attending a CRDM event, families agree that CRDM's official photographer or media partners may use their child's photo for promotion. Anyone else taking photos is not allowed." },
+    { id: "crdm-hornpipe", org: "crdm", cats: ["music"], title: "Modern Hornpipe Set Dances", type: "Competition rule", audience: "Dancers and teachers", version: "List", effective: "", status: "current", access: "public", priority: "Medium",
+      url: "https://www.crdm.ie/wp-content/uploads/2013/06/Modern-Hornpipe-Set-Dances.pdf", src: "https://www.crdm.ie/",
+      summary: "The hornpipe-time set dances CRDM accepts, from the Ace and Deuce of Pipering to Rodney's Glory. The current list, CRDM029, only covers jig sets." },
+    { id: "crdm-feisrules", org: "crdm", cats: ["rules"], title: "Feis Rules", type: "Competition rule", audience: "Parents and dancers", version: "2016", effective: "1 September 2016", status: "current", access: "public", priority: "Medium",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/05/Feis-Rules.pdf", src: "https://www.crdm.ie/",
+      summary: "Everyday feis rules from 2016.",
+      points: ["Dancers must be ready 30 minutes before their competition.", "Dancers enter the age group for their age on the day of the feis.", "CRDM is not liable for injuries; entering means accepting this."] },
+    { id: "crdm-ethics", org: "crdm", cats: ["ethics"], title: "Code of Ethics for Teachers and Dancers", type: "Policy", audience: "Teachers and dancers", version: "2017", effective: "2017", status: "current", access: "public", priority: "Medium",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/03/Code-of-Ethics-for-Teachers-and-Dancers-of-CRDM.pdf", src: "https://www.crdm.ie/",
+      summary: "The standards CRDM expects in class, including no alcohol, drugs, smoking or vaping, and honest, professional behaviour." },
+    { id: "crdm-conduct", org: "crdm", cats: ["ethics"], title: "Code of Conduct", type: "Policy", audience: "Everyone at CRDM venues", version: "2017", effective: "2017", status: "current", access: "public", priority: "Medium",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/02/CRDM-Code-of-Conduct.pdf", src: "https://www.crdm.ie/",
+      summary: "Behaviour that isn't accepted at CRDM venues, such as disruption, harassment, abusive or threatening language, and violence." },
+    { id: "crdm-discrimination", org: "crdm", cats: ["ethics"], title: "Discrimination Policy", type: "Policy", audience: "Everyone", version: "2017", effective: "2017", status: "current", access: "public", priority: "Low",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/03/Discrimination-Policy.pdf", src: "https://www.crdm.ie/",
+      summary: "What CRDM counts as discrimination and harassment, including on the basis of religion, sex, colour, orientation or disability." },
+    { id: "crdm-social", org: "crdm", cats: ["ethics"], title: "Social Media Rules", type: "Policy", audience: "Teachers, dancers and parents", version: "2017", effective: "2017", status: "current", access: "public", priority: "Medium",
+      url: "https://www.crdm.ie/wp-content/uploads/2017/04/Social-Media-Rules-of-CRDM.pdf", src: "https://www.crdm.ie/",
+      summary: "Teachers, dancers, parents and families all represent CRDM online, and each person is responsible for what they post." },
+    { id: "crdm-news", org: "crdm", cats: ["updates"], title: "CRDM Newsletters, Volumes 1 to 4", type: "Newsletter", audience: "Teachers and families", version: "2019", effective: "2019", status: "past", access: "public", priority: "Low",
+      url: "https://www.crdm.ie/wp-content/uploads/2019/09/Vol-1.pdf", src: "https://www.crdm.ie/",
+      summary: "CRDM's 2019 newsletters about how the organization works and what was changing. Volumes 2 to 4 are at the same address with Vol-2, Vol-3 and Vol-4." }
   ];
 
   const LOCK_KEY = "pid.library";
@@ -298,12 +413,13 @@
   window.PID_LIBRARY = function (A) {
     const e = A.esc;
     const orgName = (id) => (ORGS.find((o) => o.id === id) || {}).name || id;
+    const orgLabel = (d) => orgName(d.org) + (d.region ? " · " + d.region : "");
     const catOf = (id) => CATS.find((c) => c.id === id);
     const fmt = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }); };
 
     function matches(d, q) {
       if (!q) return true;
-      const hay = [d.title, d.type, d.audience, d.summary, orgName(d.org), (d.points || []).join(" "), d.cats.map((c) => catOf(c).name).join(" ")].join(" ").toLowerCase();
+      const hay = [d.title, d.type, d.audience, d.summary, orgName(d.org), d.region || "", (d.points || []).join(" "), d.cats.map((c) => catOf(c).name).join(" ")].join(" ").toLowerCase();
       const words = hay.split(/[^a-z0-9áéíóú]+/);
       return q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => words.some((x) => x.startsWith(w)));
     }
@@ -315,7 +431,7 @@
       return acc + sts;
     }
     const row = (d, grouped) => `<a class="lib-doc" href="#/library/doc/${d.id}">
-      ${grouped ? "" : `<span class="lib-org">${e(orgName(d.org))}</span>`}
+      ${grouped ? (d.region ? `<span class="lib-org">${e(d.region)}</span>` : "") : `<span class="lib-org">${e(orgLabel(d))}</span>`}
       <strong>${e(d.title)}</strong>
       <span class="lib-meta">${e(d.type)}${d.effective && d.effective !== "Current" ? " · " + e(d.effective) : ""}</span>
       ${badges(d) ? `<span class="lib-badges">${badges(d)}</span>` : ""}
@@ -348,8 +464,8 @@
     function doc(id) {
       const d = DOCS.find((x) => x.id === id);
       if (!d) return home();
-      const facts = [["Organization", orgName(d.org)], ["Type", d.type], ["For", d.audience], ["Version", d.version], ["In force", d.effective], ["Status", STATUS[d.status]], ["Access", ACCESS[d.access]], ["Rule reference", d.ref], ["Last checked", fmt(d.verified || V)]].filter((f) => f[1]);
-      return `<span class="lib-org">${e(orgName(d.org))}</span>
+      const facts = [["Organization", orgName(d.org)], ["Regional authority", d.region], ["Type", d.type], ["For", d.audience], ["Version", d.version], ["In force", d.effective], ["Status", STATUS[d.status]], ["Access", ACCESS[d.access]], ["Rule reference", d.ref], ["Last checked", fmt(d.verified || V)]].filter((f) => f[1]);
+      return `<span class="lib-org">${e(orgLabel(d))}</span>
         <h2 class="lib-title">${e(d.title)}</h2>
         <div class="lib-cattags">${d.cats.map((c) => `<a href="#/library/cat/${c}">${catOf(c).ico} ${e(catOf(c).name)}</a>`).join("")}</div>
         <div class="card lib-sum"><p>${e(d.summary)}</p>${d.points && d.points.length ? `<ul>${d.points.map((p) => `<li>${e(p)}</li>`).join("")}</ul>` : ""}</div>
