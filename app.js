@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "95"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "96"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -284,7 +284,7 @@
       ${standalone ? "" : `<div class="home-install">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
         <span id="installHow">${/iphone|ipad|ipod/i.test(navigator.userAgent) ? "Share › Add to Home Screen" : "Menu › Install app"}</span>
-        <button class="btn sm" id="installBtn" hidden>Install</button>
+        <button class="btn sm" id="installBtn" type="button">Install</button>
       </div>`}
 
       <p class="small muted" style="text-align:center;margin-top:22px">Test version · update ${APP_VERSION} · <a href="${feedbackLink(FEEDBACK[0])}">Report a problem</a></p>`
@@ -1432,7 +1432,6 @@
     loadPhotos();
     if (!route.keepScroll) window.scrollTo(0, 0);
     route.keepScroll = false;
-    wireInstall();
   }
   function rerender() { route.keepScroll = true; route(); }
 
@@ -1533,15 +1532,8 @@
   window.addEventListener("hashchange", route);
 
   // ---------- install ----------
-  let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; wireInstall(); });
-  function wireInstall() {
-    const b = document.getElementById("installBtn"); if (!b) return;
-    if (deferredPrompt) {
-      b.hidden = false; const how = document.getElementById("installHow"); if (how) how.textContent = "Install the app";
-      b.onclick = async () => { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; b.hidden = true; };
-    }
-  }
+  // install.js shows the browser's install prompt, or a picture guide on iPhone.
+  document.addEventListener("click", (e) => { if (e.target.closest("#installBtn")) window.PID_INSTALL && PID_INSTALL.open(); });
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
