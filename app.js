@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "83"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "84"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -276,8 +276,8 @@
           <span class="games-play">Play now ›</span>
         </a>
         ${ext.shamrockTile ? ext.shamrockTile() : ""}
-        <a class="tile wide mk-tile" href="#/market"><span class="ico">👗</span><strong>Dress marketplace</strong><span>Buy and sell solo dresses with verified dance families. Search by your dancer's measurements.</span></a>
-        <a class="tile wide" href="#/feis"><span class="ico">📅</span><strong>Feis calendar</strong><span>Upcoming feiseanna by organization</span></a>
+        <a class="tile mk-tile" href="#/market"><span class="ico">👗</span><strong>Dress marketplace</strong><span>Buy and sell solo dresses, search by measurements</span></a>
+        <a class="tile" href="#/feis"><span class="ico">📅</span><strong>Feis calendar</strong><span>Upcoming feiseanna by organization</span></a>
         <a class="tile wide" href="#/scores"><span class="ico">🏆</span><strong>Score tracker</strong><span>Keep every result in one place</span></a>
         <a class="tile wide workon-tile" href="#/workon"><span class="ico">⭐</span><strong>What to work on</strong><span>Judges' most common comments, tips to practise, and a journal</span></a>
         <a class="tile" href="#/rules"><span class="ico">📘</span><strong>Rules</strong><span>What's allowed at your level, in plain words</span></a>
