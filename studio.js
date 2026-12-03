@@ -1,11 +1,11 @@
-/* Dress studio: design your own solo dress for the dancer's avatar (a Pocket Plus extra).
+/* Dress boutique: design your own solo dress for the dancer's avatar (a one-time paid unlock, planned at $5).
    Build it in order: the neckline and collar, the shoulders, the sleeves, the skirt, then the designs (Celtic knots,
    roses, feathers, flames, lace and more, in appliqué, embroidery or crystals), how the crystals are
    laid out, and any colour at all for every part of the dress.
    Ideas come from looking at today's solo dresses (see avatar-tryon/dress-benchmark.md in the
    project files). No designer's dress is copied.
    The dress is drawn on the avatar by avatar.js, which calls PID_STUDIO.back / art / sleeve.
-   It stays locked ("Pocket Plus, coming soon") until payments exist. */
+   It stays locked ("Dress boutique · coming soon") until payments exist. */
 (function () {
   "use strict";
 
@@ -1158,12 +1158,12 @@
     function lockedScreen(dn) {
       const picks = ["lagoon", "roselace", "phoenix", "starlight"].map((id) => LOOKS.find((l) => l.id === id));
       return {
-        title: "Dress studio", tab: "scores", back: true,
+        title: "Dress boutique", tab: "scores", back: true,
         html: `<div class="ds-hero">
           <div class="ds-hero-row">${picks.map((l, i) => `<div class="ds-hero-art">${sheet(full(l.d), "h" + i, true, l.name) || H.draw(Object.assign({}, (dn && dn.avatar) || {}, { outfit: "designed" }), { uid: "h" + i, body: dn ? H.bodyOf(dn) : {}, design: full(l.d), crop: true, label: l.name })}</div>`).join("")}</div>
           <h2>Design your own solo dress</h2>
           <p class="muted">Choose the neckline, collar, waist, skirt and sleeves. Add Celtic knots, roses, feathers, flames or lace in appliqué, embroidery or crystals. Then pick any colour you like for every part of the dress, and see it on ${dn ? e(dn.name) : "your dancer"}'s avatar.</p>
-          <span class="chip av-plus">Pocket Plus · coming soon</span></div>
+          <span class="chip av-plus">Dress boutique · coming soon</span></div>
           <a class="btn block" href="${dn ? `#/avatar/${dn.id}` : "#/scores"}" style="margin-top:14px">Back to the avatar</a>`
       };
     }
@@ -1171,7 +1171,7 @@
     function screen(parts) {
       const dn = dancerOf(parts[1]);
       if (parts[1] === "preview" || parts[2] === "preview") { try { localStorage.setItem(LOCK_KEY, "preview"); } catch (x) { /* */ } location.replace(`#/studio/${dn ? dn.id : ""}`); }
-      if (!dn) return { title: "Dress studio", tab: "scores", back: true, html: `<div class="empty">Add your dancer first.<br><a class="btn" href="#/dancer/new" style="margin-top:10px">Add a dancer</a></div>` };
+      if (!dn) return { title: "Dress boutique", tab: "scores", back: true, html: `<div class="empty">Add your dancer first.<br><a class="btn" href="#/dancer/new" style="margin-top:10px">Add a dancer</a></div>` };
       if (!open()) return lockedScreen(dn);
       const d = designOf(dn); const av = dn.avatar || {};
       const saved = av.designs || [];
@@ -1209,13 +1209,13 @@
       const wearing = av.outfit === "designed";
       const si = STEPS.findIndex((x) => x[0] === tab), next = STEPS[si + 1];
       return {
-        title: "Dress studio", tab: "scores", back: true,
+        title: "Dress boutique", tab: "scores", back: true,
         html: `
         ${S().dancers.length > 1 ? `<nav class="kid-switch" aria-label="Your dancers">${S().dancers.map((x) => `<a href="#/studio/${x.id}" class="${x.id === dn.id ? "on" : ""}">${e(x.name)}</a>`).join("")}</nav>` : ""}
         <div class="ds-stage ${view}"><div class="ds-art" data-ds-art>${artFor(dn, d, view)}</div>
           <div class="ds-viewsw" role="group" aria-label="View"><button type="button" class="${view === "close" ? "on" : ""}" data-ds="view" data-v="close">Design sheet</button><button type="button" class="${view === "whole" ? "on" : ""}" data-ds="view" data-v="whole">Whole dancer</button></div>
           <button type="button" class="btn ghost sm av-dice" data-ds="random">🎲 Surprise me</button>
-          <span class="chip av-plus ds-chip">Pocket Plus</span></div>
+          <span class="chip av-plus ds-chip">Dress boutique</span></div>
         <div class="pill-tabs ds-tabs">${STEPS.map(([k, n], i) => `<button data-ds-tab="${k}" class="${tab === k ? "on" : ""}">${i && i < STEPS.length - 1 ? `<b>${i}</b> ` : ""}${n}</button>`).join("")}</div>
         <div class="card av-panel">${panel}${next ? `<button type="button" class="btn block ds-next" data-ds-tab="${next[0]}">Next: ${e(next[1])} →</button>` : ""}</div>
         <div class="ds-actions">
