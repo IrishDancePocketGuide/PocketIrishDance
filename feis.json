@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05T01:42:20.646Z",
+ "checked": "2026-12-05T07:29:19.330Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 40,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 2,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 9,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   },
   {
@@ -33,8 +33,8 @@
    "org": "crn",
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
-   "count": 8,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "count": 9,
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 22,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 27,
-   "lastGood": "2026-12-05T01:42:20.646Z",
+   "lastGood": "2026-12-05T07:29:19.330Z",
    "problem": ""
   }
  ],
@@ -478,6 +478,15 @@
    "end": "2027-02-14",
    "place": "Minsk, Belarus",
    "url": "https://www.irish.dance/competitions-list/2027/2/14/wida-st-valentines-open-feis"
+  },
+  {
+   "source": "crn",
+   "org": "crn",
+   "name": "Blackout Challenge",
+   "start": "2027-02-15",
+   "end": "2027-02-15",
+   "region": "CRN North America",
+   "url": "https://crn.feishost.com/"
   },
   {
    "source": "wida",
