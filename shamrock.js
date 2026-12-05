@@ -128,12 +128,19 @@
 
   // Spots on the hill for the little shamrocks: [x, y, size, colour]. The first ones are near the middle,
   // so a small patch looks tidy and later shamrocks fill in around them.
-  const SPOTS = [
-    [100, 122, 1, 0], [78, 128, 0.9, 1], [122, 128, 0.9, 0], [60, 138, 0.8, 0], [140, 138, 0.8, 1], [90, 136, 0.75, 2],
-    [111, 137, 0.75, 0], [42, 150, 0.7, 1], [158, 150, 0.7, 0], [70, 147, 0.65, 0], [130, 147, 0.65, 2], [100, 145, 0.6, 1],
-    [28, 163, 0.6, 0], [172, 163, 0.6, 1], [52, 158, 0.55, 2], [148, 158, 0.55, 0], [84, 152, 0.5, 0], [116, 152, 0.5, 1],
-    [36, 172, 0.5, 1], [164, 172, 0.5, 0], [66, 158, 0.45, 1], [134, 158, 0.45, 2], [20, 180, 0.45, 0], [180, 180, 0.45, 2]
-  ];
+  // Spots in a big pot for the patch: [x, y of the leaves, size, colour]. Middle first, then rings
+  // around it, so a small patch is a neat little bunch and later shamrocks fill in around it.
+  const SPOTS = (function () {
+    const rings = [[3, 22, 74], [5, 44, 92], [7, 62, 108], [9, 72, 124]];
+    const out = [];
+    rings.forEach(([n, w, y], r) => {
+      for (let i = 0; i < n; i++) {
+        const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
+        out.push([Math.round(100 + t * w), Math.round(y + Math.abs(t) * (8 + r * 3) + (i % 2 ? 4 : 0)), 0.95 - r * 0.07, (i + r) % 3 === 1 ? 1 : (i + r) % 4 === 2 ? 2 : 0]);
+      }
+    });
+    return out;
+  })();
   // A field is wider and flatter, with many smaller shamrocks: spots made from a fixed pattern.
   const FIELD = (function () {
     const out = [];
@@ -158,33 +165,42 @@
     const cols = [main, alt, shiny ? [`url(#${u}g)`, L.purple ? "#6a1fa8" : "#c8930c"] : main];
     const stemC = L.purple ? "#6a2f86" : "#2b7a35";
     const four = k >= 3;
+    const potTiny = ([x, y, sz, c], i) => {
+      const [f, e] = cols[c], sc = 0.62 * sz, bx = 100 + (x - 100) * 0.55;
+      const ang = four && i % 4 === 1 ? [-45, 45, -135, 135] : [0, 118, -118];
+      return `<g><path d="M${bx} 150Q${(bx + x) / 2} ${(150 + y) / 2 + 6} ${x} ${y}" stroke="${stemC}" stroke-width="${2.2 * sz + 0.6}" fill="none" stroke-linecap="round"/>${ang.map((a) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${sc})"><path d="${LEAF}" transform="rotate(15) translate(-32 -30)" fill="${f}" stroke="${e}" stroke-width="1.2"/></g>`).join("")}</g>`;
+    };
     const tiny = ([x, y, sz, c], i) => {
       const [f, e] = cols[c], sc = 0.62 * sz, h = 16 * sz;
       const ang = four && i % 4 === 1 ? [-45, 45, -135, 135] : [0, 118, -118];
       return `<g><path d="M${x} ${y}q-1 ${-h / 2} 0 ${-h}" stroke="${stemC}" stroke-width="${1.6 * sz + 0.6}" fill="none" stroke-linecap="round"/>${ang.map((a) => `<g transform="translate(${x} ${y - h}) rotate(${a}) scale(${sc})"><path d="${LEAF}" transform="rotate(15) translate(-32 -30)" fill="${f}" stroke="${e}" stroke-width="1.2"/></g>`).join("")}</g>`;
     };
     // back rows first so front shamrocks overlap them
-    const plants = spots.slice(0, n).map((sp, i) => [sp, i]).sort((p, q) => p[0][1] - q[0][1]).map(([sp, i]) => tiny(sp, i)).join("");
+    const plants = spots.slice(0, n).map((sp, i) => [sp, i]).sort((p, q) => p[0][1] - q[0][1]).map(([sp, i]) => (field ? tiny : potTiny)(sp, i)).join("");
     const rb = L.purple ? ["#f8a5d1", "#e599f7", "#cc5de8", "#9775fa", "#748ffc", "#b197fc"] : ["#ff6b6b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#9775fa"];
     const rainbow = k >= 7 ? `<g fill="none" stroke-width="7" opacity=".5">${rb.map((c, i) => `<path d="M${10 + i * 7} 150A${90 - i * 7} ${90 - i * 7} 0 0 1 ${190 - i * 7} 150" stroke="${c}"/>`).join("")}</g>` : "";
     const sparkle = (x, y, sz, d) => `<path class="sh-twinkle" style="animation-delay:${d}s" d="M${x} ${y - sz}L${x + sz * 0.28} ${y - sz * 0.28}L${x + sz} ${y}L${x + sz * 0.28} ${y + sz * 0.28}L${x} ${y + sz}L${x - sz * 0.28} ${y + sz * 0.28}L${x - sz} ${y}L${x - sz * 0.28} ${y - sz * 0.28}Z" fill="${L.purple ? "#f3d9ff" : "#ffd84d"}"/>`;
     const bonus = Math.min(12, opts.bonus || 0);
-    const stars = (shiny ? [[26, 92, 5, 0], [176, 90, 5, 0.6], [150, 66, 4, 1.1], [50, 68, 4, 1.5]] : [])
+    const stars = (shiny ? (field ? [[26, 92, 5, 0], [176, 90, 5, 0.6], [150, 66, 4, 1.1], [50, 68, 4, 1.5]] : [[22, 80, 5, 0], [178, 76, 5, 0.6], [160, 46, 4, 1.1], [40, 50, 4, 1.5]]) : [])
       .concat(Array.from({ length: bonus }, (_, i) => { const a = (i / 12) * Math.PI * 2; return [100 + Math.cos(a) * 88, 110 + Math.sin(a) * 50, 3.5, i * 0.25]; }))
       .map((x) => sparkle(...x)).join("");
-    const crown = k >= 6 ? `<g transform="translate(100 ${field ? 98 : 92})"><path d="M-14 6L-16 -8L-7 -1L0 -12L7 -1L16 -8L14 6Z" fill="#ffd43b" stroke="#c8930c" stroke-width="1.4" stroke-linejoin="round"/><circle cx="0" cy="-12" r="2.4" fill="#f3836e"/><circle cx="-16" cy="-8" r="2" fill="#4dabf7"/><circle cx="16" cy="-8" r="2" fill="#4dabf7"/></g>` : "";
-    const fl = field ? [[30, 172], [170, 176], [140, 202], [60, 204], [20, 196], [182, 200]] : [[46, 176], [156, 182], [126, 202], [70, 202]];
+    const crown = k >= 6 ? `<g transform="translate(100 ${field ? 98 : 54})"><path d="M-14 6L-16 -8L-7 -1L0 -12L7 -1L16 -8L14 6Z" fill="#ffd43b" stroke="#c8930c" stroke-width="1.4" stroke-linejoin="round"/><circle cx="0" cy="-12" r="2.4" fill="#f3836e"/><circle cx="-16" cy="-8" r="2" fill="#4dabf7"/><circle cx="16" cy="-8" r="2" fill="#4dabf7"/></g>` : "";
+    const fl = field ? [[30, 172], [170, 176], [140, 202], [60, 204], [20, 196], [182, 200]] : [[40, 152], [160, 152], [54, 150], [146, 150]];
     const flowers = k >= 2 ? fl.slice(0, k >= 4 ? fl.length : 2).map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse rx="2.2" ry="3.6" transform="rotate(${a}) translate(0 -3.4)" fill="${L.purple ? "#f3d9ff" : "#fff"}"/>`).join("")}<circle r="2" fill="#ffd43b"/></g>`).join("") : "";
     const hill = field ? "M-6 213Q-6 128 100 118Q206 128 206 213Z" : "M2 213Q2 120 100 112Q198 120 198 213Z";
-    const vb = opts.small ? "4 40 192 175" : "0 44 200 171";
+    const vb = field ? (opts.small ? "4 40 192 175" : "0 44 200 171") : (opts.small ? "8 30 184 185" : "0 28 200 187");
     return `<svg class="sh-art sh-patch ${mood}${opts.small ? " small" : ""}" viewBox="${vb}" role="img" aria-label="${esc(opts.label || STAGES[stage].name)}">
       <defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1">${(L.purple ? ["#f3d9ff", "#c77dff", "#7b2cbf"] : ["#ffe066", "#f5b82e", "#d48c0a"]).map((c, i) => `<stop offset="${[0, 0.55, 1][i]}" stop-color="${c}"/>`).join("")}</linearGradient>
       <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${field ? "#9edb8f" : "#8fd694"}"/><stop offset="1" stop-color="${field ? "#5aa84f" : "#4e9f58"}"/></linearGradient></defs>
       ${rainbow}
-      <path d="${hill}" fill="url(#${u}h)" stroke="#3f8a48" stroke-width="2"/>
+      ${field ? `<path d="${hill}" fill="url(#${u}h)" stroke="#3f8a48" stroke-width="2"/>
       <ellipse cx="76" cy="190" rx="6" ry="3.4" fill="#ffb3a3" opacity=".7"/><ellipse cx="124" cy="190" rx="6" ry="3.4" fill="#ffb3a3" opacity=".7"/>
       ${flowers}
-      <g class="sh-plant">${plants}${crown}</g>
+      <g class="sh-plant">${plants}${crown}</g>` : `<ellipse cx="100" cy="152" rx="66" ry="8" fill="#6b4720"/>
+      <g class="sh-plant">${plants}${crown}</g>${flowers}
+      <path d="M36 156H164L154 207Q153 211 148 211H52Q47 211 46 207Z" fill="#f3836e"/>
+      <rect x="28" y="146" width="144" height="16" rx="7" fill="#e86f58"/>
+      <ellipse cx="76" cy="190" rx="6" ry="3.4" fill="#ffb3a3" opacity=".8"/><ellipse cx="124" cy="190" rx="6" ry="3.4" fill="#ffb3a3" opacity=".8"/>`}
       ${stars}
       ${face(mood)}
       <g class="sh-food" aria-hidden="true">${[[84, 0], [100, 0.12], [116, 0.24], [92, 0.36], [108, 0.48]].map(([x, d]) => `<path style="animation-delay:${d}s" d="M${x} 60q-5 7 0 10q5 -3 0 -10Z" fill="#4dabf7"/>`).join("")}</g>
