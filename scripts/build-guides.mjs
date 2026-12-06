@@ -644,6 +644,11 @@ const eventLd = (e) => {
     },
     description: `An Irish dance competition (feis)${orgById[e.org] ? " run under " + orgById[e.org].name + " rules" : ""}.`,
     organizer: { "@type": "Organization", name: e.host || (orgById[e.org] || {}).fullName || "Feis committee", ...(e.url ? { url: e.url } : {}) },
+    image: [`${SITE}/site/social.png`],
+    // The people on stage at a feis are the competing dancers, so name them as a group (never invent names).
+    performer: { "@type": "PerformingGroup", name: "Irish dance competitors" },
+    // Entry fees aren't in our data, so no price is given: the offer points to the official feis page.
+    ...(e.url ? { offers: { "@type": "Offer", url: e.url, availability: "https://schema.org/InStock" } } : {}),
     ...(e.url ? { url: e.url } : {})
   };
 };
