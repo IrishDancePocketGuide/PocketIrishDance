@@ -830,3 +830,22 @@ a.av-pro { text-decoration: none; color: inherit; }
 .apps a:active .app-img { transform: scale(.92); }
 .sh-round { margin: 10px 0 2px; font-size: 14.5px; }
 .sh-round:first-child { margin-top: 0; }
+
+/* The avatar popping up to say hello (avatar.js). */
+.av-pop { position: fixed; right: 10px; bottom: calc(var(--tabbar-h) + var(--safe-b) + 6px); z-index: 60; display: flex; align-items: flex-end; gap: 0; pointer-events: auto; cursor: pointer;
+  transform: translateY(130%); transition: transform .45s cubic-bezier(.2,1.3,.4,1); }
+.av-pop.in { transform: translateY(0); }
+.av-pop.out { transform: translateY(130%); transition: transform .35s ease-in; }
+.av-pop-art { width: 124px; overflow: hidden; border-radius: 62px 62px 18px 18px; background: linear-gradient(180deg, var(--green-soft), #fff); border: 2px solid #fff; box-shadow: 0 6px 18px rgba(2, 68, 69, .22); }
+.av-pop-art .av-svg { width: 124px; margin-top: 4px; }
+.av-pop.in .av-pop-art .av-svg { animation: av-bob 1.1s ease-in-out .45s 2 alternate; }
+.av-pop-say { position: relative; margin: 0 -4px 60px 0; max-width: 170px; background: #fff; color: var(--green); border: 2px solid var(--gold); border-radius: 16px; padding: 8px 12px; font-weight: 800; font-size: 15px; line-height: 1.25; box-shadow: 0 4px 14px rgba(0,0,0,.12); opacity: 0; transform: scale(.6); transform-origin: right bottom; transition: opacity .25s .35s, transform .35s .35s cubic-bezier(.2,1.4,.4,1); }
+.av-pop-say::after { content: ""; position: absolute; right: -9px; bottom: 12px; border: 7px solid transparent; border-left: 10px solid var(--gold); border-right: 0; }
+.av-pop.in .av-pop-say { opacity: 1; transform: scale(1); }
+@keyframes av-bob { from { transform: translateY(0) rotate(0); } to { transform: translateY(-4px) rotate(2deg); } }
+.celebrate-medal.av-cheer { position: relative; width: 170px; margin: -6px auto 0; overflow: hidden; border-radius: 75px 75px 20px 20px; background: linear-gradient(180deg, var(--green-soft), #fff); font-size: 0; }
+.celebrate-medal.av-cheer .av-svg { width: 170px; margin-top: 6px; }
+.av-cheer-badge { position: absolute; right: 6px; bottom: 6px; font-size: 34px; line-height: 1; }
+.av-popset { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.av-popset > span { display: flex; flex-direction: column; gap: 2px; }
+@media (prefers-reduced-motion: reduce) { .av-pop, .av-pop-say { transition: none; } .av-pop.in .av-pop-art .av-svg { animation: none; } }

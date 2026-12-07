@@ -163,6 +163,7 @@
         ls.save(N);
         if (game.score === ROUNDS && window.PID_CELEBRATE) setTimeout(() => window.PID_CELEBRATE("Perfect ears!", `All ${ROUNDS} dances named. Amazing listening! 🎶`, { shamrocks: true }), 300);
         else if (newBest && N.played > 1) A.toast(`New best: ${game.score} of ${ROUNDS}`);
+        if (game.score !== ROUNDS && window.PID_POP) setTimeout(() => window.PID_POP("done", newBest && N.played > 1 ? "New best! 👍" : ""), 500);
       }
       A.rerender();
     }

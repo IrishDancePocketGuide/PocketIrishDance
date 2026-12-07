@@ -330,7 +330,10 @@
             fedJust = true; A.rerender();
             if (after > before && window.PID_CELEBRATE) {
               setTimeout(() => window.PID_CELEBRATE(`${name} grew!`, `Now a ${STAGES[after].name}. ${STAGES[after].line}`, { shamrocks: true }), 700);
-            } else A.toast(`Yum! +${hm(mins)} for ${name} ☘️`);
+            } else {
+              A.toast(`Yum! +${hm(mins)} for ${name} ☘️`);
+              if (window.PID_POP) setTimeout(() => window.PID_POP("practice", "", dn.id), 2400);
+            }
           });
         }
       };

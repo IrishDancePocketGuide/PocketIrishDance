@@ -321,6 +321,7 @@
       show(`${starText(st)}  ${perfect} perfect · ${good} good · ${pct}% on the beat${newBest && prev ? " · New best!" : ""}`, "");
       if (newBest && st === 3 && window.PID_CELEBRATE) window.PID_CELEBRATE("Spot on!", `${game.score} points in the ${game.d.name.toLowerCase()}. You've got great timing!`, { shamrocks: true });
       else if (newBest && prev) toast(`New best score: ${game.score}`);
+      if (!(newBest && st === 3) && window.PID_POP) setTimeout(() => window.PID_POP("done", st === 3 ? "Spot on! 👍" : newBest && prev ? "New best! 👍" : ""), 900);
     }
 
     function stop() { if (game && !game.done) { game.done = true; try { game.ctx.close(); } catch (e) { /* ignore */ } } }
