@@ -44,6 +44,36 @@
   },
   {
    "org": "clrg",
+   "name": "John & Maureen Kennelly Memorial Feis",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "place": "San Francisco, CA",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Hawaii State Feis",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "Hawaii",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Aloha Championships",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "place": "Hawaii",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
    "name": "Western Canadian Open (Home of the Alberta Belt)",
    "start": "2027-01-30",
    "end": "2027-01-31",
@@ -75,6 +105,16 @@
   },
   {
    "org": "clrg",
+   "name": "Shelley Wasatch Winterfeis",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "place": "Draper, UT",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
    "name": "Van Eire Feis",
    "start": "2027-02-13",
    "end": "2027-02-14",
@@ -96,6 +136,16 @@
   },
   {
    "org": "clrg",
+   "name": "Feis San Francisco",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": "San Francisco, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
    "name": "Cornell Winter Championships & Grades Feis",
    "start": "2027-02-28",
    "end": "2027-02-28",
@@ -103,6 +153,16 @@
    "url": "https://feis.link",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "org": "clrg",
+   "name": "Fog City Feis",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "place": "San Francisco, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
   },
   {
    "org": "clrg",
@@ -128,6 +188,36 @@
   },
   {
    "org": "clrg",
+   "name": "Golden State Feis",
+   "start": "2027-04-10",
+   "end": "2027-04-10",
+   "place": "San Francisco, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "City By the Bay Feis",
+   "start": "2027-04-11",
+   "end": "2027-04-11",
+   "place": "San Francisco, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Crossroads Feis",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "place": "American Fork, UT",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
    "name": "Mattierin Spring Feis in the West",
    "start": "2027-04-24",
    "end": "2027-04-25",
@@ -139,6 +229,127 @@
   },
   {
    "org": "clrg",
+   "name": "Emerald City Feis",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "place": "Seattle, WA",
+   "url": "https://www.emeraldcityfeis.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Feile Denver",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "place": "Castle Rock, CO",
+   "url": "https://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Feis Seattle",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "place": "Seattle, WA",
+   "url": "https://www.emeraldcityfeis.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Centennial State Feis",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "place": "Castle Rock, CO",
+   "url": "https://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "The Great Bay Feis",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "place": "Oyster River High School, NH",
+   "url": "https://idtana.org/events/the-great-bay-feis-3/",
+   "foundOn": "the IDTANA national list (page 2)",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "The Las Vegas Championships",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "place": "Las Vegas, NV",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Silver State Feis",
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "place": "Las Vegas, NV",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "St. Ambrose Spring Feis",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": "Burbank, CA",
+   "url": "https://www.feisinfo.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Ceili On The Lake Championships",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": "San Rafael, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Media City Feis",
+   "start": "2027-05-16",
+   "end": "2027-05-16",
+   "place": "Burbank, CA",
+   "url": "https://www.feisinfo.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Marin Irish Festival Feis",
+   "start": "2027-05-16",
+   "end": "2027-05-16",
+   "place": "San Rafael, CA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Brady Academy Spring Feis",
+   "start": "2027-05-21",
+   "end": "2027-05-23",
+   "place": "Double Tree Hilton West, Edmonton, AB, Canada",
+   "host": "Brady Academy of Irish Dance",
+   "url": "https://www.bradyacademy.ca/spring-feis",
+   "foundOn": "the Western Canada region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
    "name": "West Coast Championships & Penk O'Donnell Spring Feis",
    "start": "2027-05-22",
    "end": "2027-05-23",
@@ -147,6 +358,26 @@
    "url": "https://www.penkodonnell.ca/feiseanna",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "org": "clrg",
+   "name": "PNW Championships",
+   "start": "2027-05-22",
+   "end": "2027-05-22",
+   "place": "Seattle, WA",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Jet City Feis",
+   "start": "2027-05-23",
+   "end": "2027-05-23",
+   "place": "Seattle, WA",
+   "url": "https://www.feisworx.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-07"
   },
   {
    "org": "clrg",
