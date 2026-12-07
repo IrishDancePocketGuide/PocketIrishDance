@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T19:08:51.295Z",
+ "checked": "2026-12-07T01:32:25.136Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 39,
-   "lastGood": "2026-12-06T19:08:51.295Z",
+   "lastGood": "2026-12-07T01:32:25.136Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 2,
-   "lastGood": "2026-12-06T19:08:51.295Z",
+   "lastGood": "2026-12-07T01:32:25.136Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 9,
-   "lastGood": "2026-12-06T19:08:51.295Z",
+   "lastGood": "2026-12-07T01:32:25.136Z",
    "problem": ""
   },
   {
@@ -33,8 +33,8 @@
    "org": "crn",
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
-   "count": 9,
-   "lastGood": "2026-12-06T19:08:51.295Z",
+   "count": 8,
+   "lastGood": "2026-12-07T01:32:25.136Z",
    "problem": ""
   },
   {
@@ -42,54 +42,21 @@
    "org": "crdm",
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
-   "count": 22,
-   "lastGood": "2026-12-06T01:27:52.920Z",
-   "problem": "fetch failed"
+   "count": 20,
+   "lastGood": "2026-12-07T01:32:25.136Z",
+   "problem": ""
   },
   {
    "id": "found",
    "org": "all",
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
-   "count": 27,
-   "lastGood": "2026-12-06T19:08:51.295Z",
+   "count": 25,
+   "lastGood": "2026-12-07T01:32:25.136Z",
    "problem": ""
   }
  ],
  "events": [
-  {
-   "source": "found",
-   "org": "clrg",
-   "name": "Feile na Nollaig",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "place": "Western US",
-   "url": "https://www.westernusregion.com/feiseanna",
-   "foundOn": "the Western US region calendar",
-   "checked": "2026-11-24"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Feile Nollaig",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "place": "New Jersey USA",
-   "kind": "",
-   "organiser": "Gillian Daly",
-   "url": "https://www.crdm.ie/competition-dates/"
-  },
-  {
-   "source": "found",
-   "org": "clrg",
-   "name": "Feile Nollaig",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "place": "Eastern Canada",
-   "url": "https://www.suefayhealy.com/feilenollaig",
-   "foundOn": "the Eastern Canada region calendar",
-   "checked": "2026-11-24"
-  },
   {
    "source": "comhdhail",
    "org": "comhdhail",
@@ -100,17 +67,6 @@
    "kind": "Open",
    "organiser": "Lorraine Gillespie & Joanne Coward",
    "url": "https://web.irishdancingorg.com/index.php/feis"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Mulvihill Feis",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "place": "Bexley Frammer School, Bexley, Kent",
-   "kind": "",
-   "organiser": "Mulvihill Academy",
-   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "crdm",
@@ -133,15 +89,6 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-11-24"
-  },
-  {
-   "source": "crn",
-   "org": "crn",
-   "name": "Dublin Christmas Féile 2026",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "region": "Ireland",
-   "url": "https://crn.feishost.com/"
   },
   {
    "source": "found",
