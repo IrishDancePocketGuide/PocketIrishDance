@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T01:32:25.136Z",
+ "checked": "2026-12-07T07:51:41.779Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 39,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 2,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   },
   {
@@ -24,8 +24,8 @@
    "org": "clrg",
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
-   "count": 9,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "count": 10,
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 8,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 20,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 25,
-   "lastGood": "2026-12-07T01:32:25.136Z",
+   "lastGood": "2026-12-07T07:51:41.779Z",
    "problem": ""
   }
  ],
@@ -690,6 +690,16 @@
    "url": "https://www.mattierin.ca/feisinthewest",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "idtana",
+   "org": "clrg",
+   "name": "The Isles of Shoals Feis",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "place": "Oyster River High School, New Hampshire",
+   "region": "New England",
+   "url": "https://idtana.org/events/the-isles-of-shoals-feis-3/"
   },
   {
    "source": "wida",
