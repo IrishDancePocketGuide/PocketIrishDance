@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T21:02:53.617Z",
+ "checked": "2026-12-08T01:32:09.444Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 39,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   },
   {
@@ -15,8 +15,8 @@
    "org": "comhdhail",
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
-   "count": 2,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "count": 0,
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 8,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   },
   {
@@ -42,8 +42,8 @@
    "org": "crdm",
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
-   "count": 20,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "count": 19,
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   },
   {
@@ -51,68 +51,12 @@
    "org": "all",
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
-   "count": 48,
-   "lastGood": "2026-12-07T21:02:53.617Z",
+   "count": 46,
+   "lastGood": "2026-12-08T01:32:09.444Z",
    "problem": ""
   }
  ],
  "events": [
-  {
-   "source": "comhdhail",
-   "org": "comhdhail",
-   "name": "Londubh Feis",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "place": "Southern England Region",
-   "kind": "Open",
-   "organiser": "Lorraine Gillespie & Joanne Coward",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Northern Ireland Championships",
-   "start": "2026-12-05",
-   "end": "2026-12-06",
-   "place": "Boys Model School, Belfast",
-   "kind": "Championship",
-   "organiser": "Jordan & Kerr Academy",
-   "url": "https://www.crdm.ie/competition-dates/"
-  },
-  {
-   "source": "found",
-   "org": "clrg",
-   "name": "Christmas Feis",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "place": "Western US",
-   "url": "https://www.westernusregion.com/feiseanna",
-   "foundOn": "the Western US region calendar",
-   "checked": "2026-11-24"
-  },
-  {
-   "source": "found",
-   "org": "clrg",
-   "name": "Realt na Nollag Feis (Christmas Star Feis)",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "place": "Whitman Hanson Regional High School, Hanson, MA",
-   "host": "Haley School and Heavey Quinn School",
-   "url": "http://www.heaveyquinn.com",
-   "foundOn": "the New England region calendar",
-   "checked": "2026-11-24"
-  },
-  {
-   "source": "comhdhail",
-   "org": "comhdhail",
-   "name": "South Derry South West Antrim Branch Feis",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "place": "South Derry South West Antrim",
-   "kind": "Confined",
-   "organiser": "Séamus McNicholl",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
-  },
   {
    "source": "crn",
    "org": "crn",
