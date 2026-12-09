@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-08T01:32:09.444Z",
+ "checked": "2026-12-09T11:26:52.783Z",
  "sources": [
   {
    "id": "wida",
    "org": "wida",
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
-   "count": 39,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "count": 41,
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 0,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 8,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 46,
-   "lastGood": "2026-12-08T01:32:09.444Z",
+   "lastGood": "2026-12-09T11:26:52.783Z",
    "problem": ""
   }
  ],
@@ -545,6 +545,15 @@
   {
    "source": "wida",
    "org": "wida",
+   "name": "WIDA Leinster Championships",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "place": "Trim, Co. Meath, Ireland",
+   "url": "https://www.irish.dance/competitions-list/2027/3/6/wida-leinster-championships"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
    "name": "WIDA Spring Melody Open Feis",
    "start": "2027-03-06",
    "end": "2027-03-06",
@@ -997,6 +1006,15 @@
    "url": "https://www.penkodonnell.ca/feiseanna",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA All England Championships",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "place": "Swindon, England",
+   "url": "https://www.irish.dance/competitions-list/2027/5/22/wida-all-england-championships"
   },
   {
    "source": "wida",
