@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T11:26:52.783Z",
+ "checked": "2026-12-10T03:04:43.657Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 41,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   },
   {
@@ -15,8 +15,8 @@
    "org": "comhdhail",
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
-   "count": 0,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "count": 130,
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 8,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 46,
-   "lastGood": "2026-12-09T11:26:52.783Z",
+   "lastGood": "2026-12-10T03:04:43.657Z",
    "problem": ""
   }
  ],
@@ -94,6 +94,40 @@
    "url": "https://crn.feishost.com/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Matthew Donohoe Memorial South Belfast Open Championships",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "place": "Belfast",
+   "kind": "Open",
+   "organiser": "Alison Norney",
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27001.pdf"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Crumlin",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Ciara Kellett",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Chill Chainnigh",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "place": "Mid Leinster Alliance",
+   "kind": "Open",
+   "organiser": "Michelle Malone",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "John & Maureen Kennelly Memorial Feis",
@@ -103,6 +137,28 @@
    "url": "https://www.feisworx.com",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Kathleen Keniry Memorial Feis",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "place": "Cork",
+   "kind": "Open",
+   "organiser": "Michael Cahill",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "OGQ Winter Feis",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Katherine Skehan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "idtana",
@@ -155,6 +211,17 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "All England Championships",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "England",
+   "kind": "Provincial",
+   "organiser": "London & Home Counties Branch",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "DG Elite Feis",
@@ -166,6 +233,29 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feili Atha Cliath",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "Dublin",
+   "kind": "Confined",
+   "organiser": "Catherine Connolly",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Gasyard Feis",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "Derry/Donegal",
+   "kind": "Open",
+   "organiser": "Sallyann Mulholland & Margaret McGinley",
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27007.pdf"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Hawaii State Feis",
@@ -175,6 +265,28 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Lisburn Feis",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "Belfast Regional",
+   "kind": "Confined",
+   "organiser": "Olivia Rainey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Mid Ulster Branch Feis",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "Mid Ulster",
+   "kind": "Confined",
+   "organiser": "Aileen Lawrenson",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "crn",
@@ -195,6 +307,39 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "All Scotland Championships",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "place": "Scotland",
+   "kind": "Provincial",
+   "organiser": "Scottish Branch",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Anna O'Kane Memorial Feis",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "place": "West Tyrone",
+   "kind": "Open",
+   "organiser": "Dolores & Coleen O'Kane",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "North Kildare Championships",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Michelle Lee",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -224,6 +369,51 @@
    "end": "2027-01-31",
    "place": "Lecarrow, Roscommon",
    "url": "https://www.irish.dance/competitions-list/2027/1/31/wida-roscommon-open-feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Balbriggan Feis",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Damien O'Shaughnessy & Ann McFadden O'Shaughnessy",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Claddagh Feis",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "place": "Southern England Region",
+   "kind": "Open",
+   "organiser": "Marie Halpin & Kieran McHugh",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Clare Feis",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "place": "London & Home Counties",
+   "kind": "Open",
+   "organiser": "Amy Foley & Calum Kelly",
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27016.pdf"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Cork Championships",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "place": "Cork",
+   "kind": "Confined",
+   "organiser": "Michael Cahill",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -256,6 +446,17 @@
    "kind": "",
    "organiser": "Royal Tara Dance Academy",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Omagh Championships",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "place": "West Tyrone",
+   "kind": "Open",
+   "organiser": "Frances Brogan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -335,6 +536,18 @@
    "url": "https://crn.feishost.com/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Dreams Come True",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "place": "Branch of Americas",
+   "kind": "Open",
+   "organiser": "Sarah Costello-Hyland",
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27017.pdf"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "Feile Na Mhumhan",
@@ -344,6 +557,17 @@
    "kind": "",
    "organiser": "Lorraine Twomey & Alice Chambers",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Glenullin",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "South Derry South West Antrim",
+   "kind": "Open",
+   "organiser": "Séamus McNicholl",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "idtana",
@@ -356,6 +580,17 @@
    "url": "https://idtana.org/events/new-mexico-state-championships-feis-on-the-rio-grande/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Rince O'Chroi",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Catherine Connolly",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "idtana",
    "org": "clrg",
    "name": "San Diego Winter Feis",
@@ -364,6 +599,17 @@
    "place": "DoubleTree by Hilton San Diego, CA, California",
    "region": "Western US",
    "url": "https://idtana.org/events/san-diego-winter-feis-2/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "South Leinster Championships",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "South Leinster",
+   "kind": "Confined",
+   "organiser": "Sharon Keenaghan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -397,6 +643,17 @@
    "url": "https://idtana.org/events/clan-rince-feis-2/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Mid Leinster Alliance Teams",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "place": "Mid Leinster Alliance",
+   "kind": "Confined",
+   "organiser": "Michelle Malone",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA St Valentine’s Open Feis",
@@ -415,6 +672,39 @@
    "url": "https://crn.feishost.com/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "May Allen Memorial Feis",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "place": "South Derry South West Antrim",
+   "kind": "Open",
+   "organiser": "Aileen Close",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Six Mile Water Feis",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "place": "Belfast",
+   "kind": "Confined",
+   "organiser": "Briege Crawford",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "TCRG & ADCRG Examinations",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "place": "",
+   "kind": "",
+   "organiser": "Ciara Duggan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Northern Provinces Open Feis",
@@ -422,6 +712,17 @@
    "end": "2027-02-20",
    "place": "Letterkenny, Ireland",
    "url": "https://www.irish.dance/competitions-list/2027/2/20/wida-northern-provinces-open-feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feis at the Castle",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Maureen Quinlivan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "crdm",
@@ -433,6 +734,39 @@
    "kind": "",
    "organiser": "Furness & O'Brien School",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Waterford Branch Feis",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "place": "Waterford",
+   "kind": "Confined",
+   "organiser": "Jean Mulcahy Harris",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Bridie Goodman Memorial Feis",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Rosaleen & Susan Goodman",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Connaught Championships",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "Connaught",
+   "kind": "Provincial",
+   "organiser": "Marie Gavin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "crdm",
@@ -466,6 +800,17 @@
    "url": "https://feis.link",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Special Care Baby Unit Feis",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "place": "Derry/Donegal",
+   "kind": "Open",
+   "organiser": "Sinead & Orlaith Leppard",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -522,6 +867,17 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Naomh Iosef",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Elaine Crean & Nadine Cannon",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Feis Solas Nua",
@@ -532,6 +888,28 @@
    "url": "https://www.wcidta.ca/feis-dates",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Rosario Feis",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "place": "Belfast Regional",
+   "kind": "Open",
+   "organiser": "Olivia Rainey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "St Francis Feis",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Patricia Patton",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -570,6 +948,61 @@
    "url": "https://www.irish.dance/competitions-list/2027/3/6/wida-stratford-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Kilcullen Parish Feis",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "South Leinster",
+   "kind": "Open",
+   "organiser": "Tracey O'Dwyer",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "McElduff Charity Feis",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "West Tyrone",
+   "kind": "Confined",
+   "organiser": "Donna McElduff",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Oonah McCreanor Memorial Open Feis",
+   "start": "2027-03-08",
+   "end": "2027-03-09",
+   "place": "Belfast Regional",
+   "kind": "Open",
+   "organiser": "Una Maginn",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Dublin Branch Championships",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "place": "Confined",
+   "kind": "Open",
+   "organiser": "Catherine Connolly",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Rince Chill Dara",
+   "start": "2027-03-13",
+   "end": "2027-03-14",
+   "place": "Mid Leinster Alliance",
+   "kind": "Open",
+   "organiser": "Carmel Somers",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Falkirk Open Feis",
@@ -588,6 +1021,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/3/13/wida-omsk-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "USA IDA Branch Feis",
+   "start": "2027-03-17",
+   "end": "2027-03-17",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Confined",
+   "organiser": "Jacqueline Sabo",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "London Championships",
@@ -597,6 +1041,17 @@
    "kind": "Championship",
    "organiser": "Academy ANS",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "An Chomhdháil World Irish Dance Championships",
+   "start": "2027-03-20",
+   "end": "2027-03-27",
+   "place": "Killarney",
+   "kind": "Open",
+   "organiser": "Ciara Duggan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -626,6 +1081,17 @@
    "kind": "",
    "organiser": "Seams Mernagh",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Wicklow Branch Feis",
+   "start": "2027-03-27",
+   "end": "2027-03-27",
+   "place": "Wicklow",
+   "kind": "Confined",
+   "organiser": "Louise Ni Bhrannagain",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -713,6 +1179,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Good Counsel Feis",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Denise O'Rafferty",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Féile Thrá Lí",
@@ -720,6 +1197,17 @@
    "end": "2027-04-17",
    "place": "Tralee, Ireland",
    "url": "https://www.irish.dance/competitions-list/2027/4/17/wida-feili-trali"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Mount Temple Feis",
+   "start": "2027-04-18",
+   "end": "2027-04-18",
+   "place": "Midlands (Ireland)",
+   "kind": "Open",
+   "organiser": "Dairine Ganley",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "idtana",
@@ -730,6 +1218,28 @@
    "place": "Halifax, Nova Scotia, Canada",
    "region": "Eastern Canada",
    "url": "https://idtana.org/events/atlantic-canadian-irish-dance-championships-2/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Belfast Championships",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "place": "Belfast",
+   "kind": "Confined",
+   "organiser": "Emma Jane Henderson",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Castlecomer Feis",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "place": "Laois",
+   "kind": "Open",
+   "organiser": "Evelyn White",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -752,6 +1262,17 @@
    "url": "https://www.cofeis.org",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Four Masters Championships",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "place": "Derry/Donegal",
+   "kind": "Open",
+   "organiser": "Vivienne McLaughlin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -796,6 +1317,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Fionnbarra Cork",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "place": "Cork",
+   "kind": "Open",
+   "organiser": "Carol O'Mahony",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Feis Seattle",
@@ -825,6 +1357,17 @@
    "end": "2027-05-03",
    "region": "Ireland",
    "url": "https://crn.feishost.com/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Central Scotland Championships",
+   "start": "2027-05-01",
+   "end": "2027-05-02",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Arlene McLaughlin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "crdm",
@@ -858,6 +1401,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/5/1/wida-isle-of-bute-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Manresa Feis",
+   "start": "2027-05-02",
+   "end": "2027-05-03",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Doreen Tierney & Michelle Dolan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "Peters Feis",
@@ -867,6 +1421,17 @@
    "kind": "",
    "organiser": "Sara Paters",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Sean Girvan Memorial Feis",
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "place": "Mid Ulster",
+   "kind": "Open",
+   "organiser": "Denise & Colleen Girvan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -889,6 +1454,28 @@
    "kind": "",
    "organiser": "Behan Academy",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Donnycarney Feis",
+   "start": "2027-05-08",
+   "end": "2027-05-09",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Jillian & Corinna O'Brien",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "South of England Open Championships",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "place": "Southern England Region",
+   "kind": "Open",
+   "organiser": "Michelle Steen-Plomer",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -940,6 +1527,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/5/15/wida-sweets-of-may-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Hazel Flanagan Memorial Feis",
+   "start": "2027-05-16",
+   "end": "2027-05-16",
+   "place": "South Leinster",
+   "kind": "Open",
+   "organiser": "Tracey O'Dwyer",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Marin Irish Festival Feis",
@@ -962,6 +1560,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "South Dublin Summer Feis",
+   "start": "2027-05-16",
+   "end": "2027-05-17",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Jean Hunter",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Brady Academy Spring Feis",
@@ -972,6 +1581,17 @@
    "url": "https://www.bradyacademy.ca/spring-feis",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Eddie Keogh Memorial Feis",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Siobhan Keogh",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "crdm",
@@ -994,6 +1614,17 @@
    "url": "https://www.feisworx.com",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Siofra Teape Memorial Feis",
+   "start": "2027-05-22",
+   "end": "2027-05-23",
+   "place": "Derry Donegal",
+   "kind": "Open",
+   "organiser": "Finola Ferry",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -1035,6 +1666,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/5/22/wida-novosibirsk-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Cork Open Feis",
+   "start": "2027-05-23",
+   "end": "2027-05-23",
+   "place": "Cork",
+   "kind": "Open",
+   "organiser": "Michael Cahill",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Jet City Feis",
@@ -1046,6 +1688,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Sweets of May Feis",
+   "start": "2027-05-23",
+   "end": "2027-05-23",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Maureen Quinlivan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Unicorn Open Feis (digital)",
@@ -1055,6 +1708,39 @@
    "url": "https://www.irish.dance/competitions-list/2027/5/23/wida-unicorn-open-feis-digital"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Cionnaith Open Championships",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "John McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "St Brigid's Feis",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "place": "Mid Ulster",
+   "kind": "Open",
+   "organiser": "Hugh McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Summer Feis Belfast",
+   "start": "2027-05-29",
+   "end": "2027-05-30",
+   "place": "Belfast Regional",
+   "kind": "Confined",
+   "organiser": "Olivia Rainey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Minsk Open Feis",
@@ -1062,6 +1748,17 @@
    "end": "2027-05-29",
    "place": "Minsk, Belarus",
    "url": "https://www.irish.dance/competitions-list/2027/5/29/wida-minsk-open-feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Boyneside Feis",
+   "start": "2027-06-05",
+   "end": "2027-06-06",
+   "place": "Newry",
+   "kind": "Open",
+   "organiser": "Lolo Robinson",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -1104,6 +1801,28 @@
    "url": "https://www.irish.dance/competitions-list/2027/6/5/wida-venlo-open-feis"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Summer Branch Feis",
+   "start": "2027-06-06",
+   "end": "2027-06-06",
+   "place": "Derry/Donegal",
+   "kind": "Confined",
+   "organiser": "Rachel Porter",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Iosagáin",
+   "start": "2027-06-12",
+   "end": "2027-06-13",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Orla Gannon & Caroline Joyce",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Feis on the Flatlands",
@@ -1116,6 +1835,50 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Four Provinces Feis",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "place": "Southern England Region",
+   "kind": "Open",
+   "organiser": "Anna-Marie O'Connor",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "West Tyrone Branch Feis",
+   "start": "2027-06-12",
+   "end": "2027-06-13",
+   "place": "West Tyrone",
+   "kind": "Confined",
+   "organiser": "Ailish Mullan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Ballyfin Feis",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "Laois",
+   "kind": "Open",
+   "organiser": "Christina Dunne",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Portaferry Open Feis",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "Belfast",
+   "kind": "Open",
+   "organiser": "Colette Maxwell",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA East Coast Open Feis",
@@ -1123,6 +1886,28 @@
    "end": "2027-06-13",
    "place": "Ashbourne, Ireland",
    "url": "https://www.irish.dance/competitions-list/2027/6/13/wida-east-coast-open-feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "TCRG & ADCRG Examinations",
+   "start": "2027-06-17",
+   "end": "2027-06-20",
+   "place": "",
+   "kind": "",
+   "organiser": "Ciara Duggan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Chualann - Bray Feis",
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "place": "Wicklow",
+   "kind": "Open",
+   "organiser": "Claire Dowling",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -1167,6 +1952,28 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Waterford Summer Feis",
+   "start": "2027-06-20",
+   "end": "2027-06-20",
+   "place": "Waterford",
+   "kind": "Open",
+   "organiser": "Dawn Threadgold",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Great Britain Championships",
+   "start": "2027-06-25",
+   "end": "2027-06-27",
+   "place": "East Kilbride, Scotland",
+   "kind": "Open",
+   "organiser": "John McKenna & Mary Anderson",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Wild West Irish Dancing Championships",
@@ -1177,6 +1984,17 @@
    "url": "https://www.blakeyobrien.com/feis",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "North American Championships",
+   "start": "2027-06-26",
+   "end": "2027-06-27",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Sean Cousland",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "wida",
@@ -1208,6 +2026,39 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Glasnevin Feis",
+   "start": "2027-07-03",
+   "end": "2027-07-04",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Ursula Purcell",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Emerald Championships",
+   "start": "2027-07-10",
+   "end": "2027-07-10",
+   "place": "London",
+   "kind": "Open",
+   "organiser": "Tanya Smith & Niamh Murray",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Crocaigh",
+   "start": "2027-07-10",
+   "end": "2027-07-11",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Jacqueline Leigh & Claire Ryan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "Southern England Championships",
@@ -1217,6 +2068,61 @@
    "kind": "Championship",
    "organiser": "Aimee Leigh Dance Academy",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "All Ireland Championships",
+   "start": "2027-07-22",
+   "end": "2027-07-25",
+   "place": "",
+   "kind": "Open",
+   "organiser": "Ciara Duggan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Bogside",
+   "start": "2027-08-07",
+   "end": "2027-08-08",
+   "place": "Derry/Donegal",
+   "kind": "Open",
+   "organiser": "Margaret McGinley & Sallyann Mulholland",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "An Chomhdháil AGM",
+   "start": "2027-08-14",
+   "end": "2027-08-15",
+   "place": "",
+   "kind": "",
+   "organiser": "",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Caledonia Championships",
+   "start": "2027-08-21",
+   "end": "2027-08-21",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Margaret Murray",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Esther Treanor Memorial Feis",
+   "start": "2027-08-21",
+   "end": "2027-08-22",
+   "place": "West Tyrone",
+   "kind": "Open",
+   "organiser": "Michaela & Aisling Treanor",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -1241,6 +2147,17 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Scottish National Championships",
+   "start": "2027-08-31",
+   "end": "2027-08-31",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Siobhan McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Fiddlehead Feis",
@@ -1250,6 +2167,193 @@
    "url": "https://www.idtac-er.com/regional-feiseanna",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "St Agnes Charity Feis",
+   "start": "2027-09-04",
+   "end": "2027-09-05",
+   "place": "Belfast",
+   "kind": "Open",
+   "organiser": "John Ferris",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Anna McCoy Perpetual Open Feis",
+   "start": "2027-09-11",
+   "end": "2027-09-12",
+   "place": "Belfast Regional",
+   "kind": "Open",
+   "organiser": "Olivia Rainey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Rince Naomh Peregrine",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Mary Fleming",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feis at the Farm",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Jacqueline Sabo",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feis MK",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "place": "London & Home Counties",
+   "kind": "Open",
+   "organiser": "Claire Theobald & Vicki Kerridge",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Nancy Troy Memorial Championships",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "place": "Mid Leinster Alliance & Laois",
+   "kind": "Open",
+   "organiser": "Candice Baldwin & Muriel Baldwin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "St John's Feis Magherafelt",
+   "start": "2027-09-18",
+   "end": "2027-09-19",
+   "place": "South Derry South West Antrim",
+   "kind": "Open",
+   "organiser": "Eugene Smith",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Derry/Donegal Branch Championships",
+   "start": "2027-09-24",
+   "end": "2027-09-26",
+   "place": "Derry/Donegal",
+   "kind": "Confined",
+   "organiser": "Rachel Porter",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "City of Discovery Championships",
+   "start": "2027-09-25",
+   "end": "2027-09-26",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Mhairi Gillespie & Jillian Mitchell",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Eileen Rooney Memorial Open Championships",
+   "start": "2027-09-25",
+   "end": "2027-09-26",
+   "place": "Mid Ulster",
+   "kind": "Open",
+   "organiser": "Eamonn O'Malley",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Eblana",
+   "start": "2027-09-25",
+   "end": "2027-09-26",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Joanne Dawson McDonnell",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "St Patrick's Feis, Fintona",
+   "start": "2027-10-01",
+   "end": "2027-10-03",
+   "place": "West Tyrone",
+   "kind": "Open",
+   "organiser": "Claire McCarney",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Carryduff Confined Feis",
+   "start": "2027-10-02",
+   "end": "2027-10-03",
+   "place": "Belfast",
+   "kind": "Confined",
+   "organiser": "Alison Norney",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Liffey Championships",
+   "start": "2027-10-02",
+   "end": "2027-10-03",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Colm Keogh",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feis Phort Lairge",
+   "start": "2027-10-03",
+   "end": "2027-10-03",
+   "place": "Waterford",
+   "kind": "Open",
+   "organiser": "Vikki Caulfield",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Newry Branch Team Feis",
+   "start": "2027-10-03",
+   "end": "2027-10-03",
+   "place": "Newry",
+   "kind": "Confined",
+   "organiser": "Niamh McAvoy",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Carolina Southern Classic Feis",
+   "start": "2027-10-06",
+   "end": "2027-10-06",
+   "place": "USA IDA",
+   "kind": "Open",
+   "organiser": "Anna Carpenter",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
@@ -1264,6 +2368,127 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Herts Championships",
+   "start": "2027-10-09",
+   "end": "2027-10-10",
+   "place": "London & Home Counties",
+   "kind": "Open",
+   "organiser": "Maria Grant",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "North Belfast Championships",
+   "start": "2027-10-09",
+   "end": "2027-10-10",
+   "place": "Mid Ulster",
+   "kind": "Open",
+   "organiser": "Aileen Lawrenson & Arlene Toal",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Spina Bifida Feis",
+   "start": "2027-10-09",
+   "end": "2027-10-10",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Ciara Duggan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feis Cois Laoi",
+   "start": "2027-10-10",
+   "end": "2027-10-10",
+   "place": "Cork",
+   "kind": "Open",
+   "organiser": "Michael Kelly",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Laois Regional Championships",
+   "start": "2027-10-10",
+   "end": "2027-10-10",
+   "place": "Laois",
+   "kind": "Confined",
+   "organiser": "Grainne Buggie",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Mid Leinster Alliance Feis",
+   "start": "2027-10-10",
+   "end": "2027-10-10",
+   "place": "Mid Leinster Alliance",
+   "kind": "Confined",
+   "organiser": "Michelle Malone",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "South Derry Championships",
+   "start": "2027-10-15",
+   "end": "2027-10-17",
+   "place": "Mid Ulster",
+   "kind": "Open",
+   "organiser": "Hugh McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Corpus Christi Feis",
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "place": "Belfast Regional",
+   "kind": "Confined",
+   "organiser": "Fidelma Curran",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Feile Glaschnoic",
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Claire & Angela Doyle & Joan Herlihy",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Gort Feis",
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "place": "Connaught",
+   "kind": "Open",
+   "organiser": "Marie Gavin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Hagen Halloween Feis",
+   "start": "2027-10-16",
+   "end": "2027-10-16",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Open",
+   "organiser": "Jean Hagen-Duffy",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Feili an Chladaigh",
@@ -1276,6 +2501,160 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Royal Meath Championships",
+   "start": "2027-10-23",
+   "end": "2027-10-24",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Eavann D'Arcy",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Shamrock Feis",
+   "start": "2027-10-23",
+   "end": "2027-10-24",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Siobhan McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Ulster Championships",
+   "start": "2027-10-24",
+   "end": "2027-10-30",
+   "place": "Ulster",
+   "kind": "Provincial",
+   "organiser": "West Tyrone Branch",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Celtic Championships",
+   "start": "2027-11-06",
+   "end": "2027-11-07",
+   "place": "London & Home Counties",
+   "kind": "Open",
+   "organiser": "Deirdre O'Sullivan & Stephanie Caine",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Munster Championships",
+   "start": "2027-11-06",
+   "end": "2027-11-07",
+   "place": "Munster",
+   "kind": "Provincial",
+   "organiser": "Waterford Branch",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "River Slaney Open Championships",
+   "start": "2027-11-06",
+   "end": "2027-11-07",
+   "place": "Mid Leinster Alliance",
+   "kind": "Open",
+   "organiser": "Emily Kirwan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Drumragh Confined Feis",
+   "start": "2027-11-07",
+   "end": "2027-11-07",
+   "place": "West Tyrone",
+   "kind": "Confined",
+   "organiser": "Mary Baxter",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Corpus Christi Christmas Feis",
+   "start": "2027-11-13",
+   "end": "2027-11-14",
+   "place": "Dublin",
+   "kind": "Open",
+   "organiser": "Terry McCluskey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Craobhacha Laighean",
+   "start": "2027-11-18",
+   "end": "2027-11-21",
+   "place": "Leinster",
+   "kind": "Provincial",
+   "organiser": "Michelle Malone",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Columba Feis",
+   "start": "2027-11-20",
+   "end": "2027-11-21",
+   "place": "Scotland",
+   "kind": "Open",
+   "organiser": "Phemia McGorry",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "USA IDA Provincial",
+   "start": "2027-11-20",
+   "end": "2027-11-21",
+   "place": "USA Irish Dance Alliance",
+   "kind": "Provincial",
+   "organiser": "Jacqueline Sabo",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Derry/Donegal Branch Christmas Feis",
+   "start": "2027-11-21",
+   "end": "2027-11-21",
+   "place": "Derry/Donegal",
+   "kind": "Confined",
+   "organiser": "Vivienne McLaughlin",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Craobhacha Laighean",
+   "start": "2027-11-25",
+   "end": "2027-11-28",
+   "place": "Leinster",
+   "kind": "Provincial",
+   "organiser": "Michelle Malone",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Christmas Feis",
+   "start": "2027-11-27",
+   "end": "2027-11-28",
+   "place": "Belfast Regional",
+   "kind": "Confined",
+   "organiser": "Olivia Rainey",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "ECRO Mini Feis",
@@ -1285,6 +2664,61 @@
    "url": "https://www.idtac-er.com/regional-feiseanna",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Michelle Carlin Memorial Feis",
+   "start": "2027-11-27",
+   "end": "2027-11-28",
+   "place": "Belfast",
+   "kind": "Confined",
+   "organiser": "Carrie McKenna",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Brian Boru Feis",
+   "start": "2027-11-28",
+   "end": "2027-11-28",
+   "place": "Cork",
+   "kind": "Open",
+   "organiser": "Michael Cahill",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Killyclogher Feis",
+   "start": "2027-11-28",
+   "end": "2027-11-28",
+   "place": "West Tyrone",
+   "kind": "Confined",
+   "organiser": "Bernadette Groogan",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Londubh Feis",
+   "start": "2027-12-04",
+   "end": "2027-12-05",
+   "place": "Southern England Region",
+   "kind": "Open",
+   "organiser": "Lorraine Gillespie",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "SDSW Antrim Branch Feis",
+   "start": "2027-12-21",
+   "end": "2027-12-21",
+   "place": "South Derry South West Antrim",
+   "kind": "Confined",
+   "organiser": "Séamus McNicholl",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "found",
