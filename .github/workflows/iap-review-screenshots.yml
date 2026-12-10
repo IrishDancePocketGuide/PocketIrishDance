@@ -1,0 +1,19 @@
+# Sends the App Review screenshots in ios-app/iap-review/ to the in-app purchases
+# and the Pocket Verified subscription in App Store Connect.
+name: iPhone app - send purchase review screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-kyiubl]
+    paths: [ios-app/iap-review/**, scripts/upload-iap-review.py, .github/workflows/iap-review-screenshots.yml]
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/upload-iap-review.py
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
