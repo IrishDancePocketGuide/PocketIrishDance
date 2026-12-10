@@ -1,0 +1,19 @@
+# Sends the App Store screenshots in ios-app/store-screenshots/ to App Store Connect
+# (version being prepared, English U.S., iPhone 6.9"). Replaces any screenshots already there.
+name: iPhone app - send store screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-kyiubl]
+    paths: [ios-app/store-screenshots/**, scripts/upload-screenshots.py, .github/workflows/store-screenshots.yml]
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/upload-screenshots.py
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
