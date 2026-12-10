@@ -296,6 +296,14 @@ page({
   <p class="note">In grade competitions, each dance is its own competition. In a championship, a panel of judges decides one overall place. For each round, one judge from the panel is picked at random, and that judge's placings become everyone's placing for that round. So a round placing reflects only one judge, and can be very different from the overall place.</p>
   ${champLevels.length ? `<h2>CLRG championships</h2>${champLevels.map((l) => `
   <div class="qa"><h3>${esc(l.name)}</h3><p>${esc(sentence(l.danced))}</p></div>`).join("")}` : ""}
+  <h2>Major championships</h2>
+  <p>At the big CLRG championships the panel is bigger, and each dancer's highest and lowest judge is dropped. Each judge places every dancer, those places become Irish points (1st is 100, 2nd 75, 3rd 65, 4th 60, down to 1 point for 50th), and the points that count are added up. The highest total wins.</p>
+  <ul class="list">
+    <li><strong>Regional Oireachtas, Nationals and Worlds:</strong> a new panel of 5 judges each round. The highest and lowest Irish points are dropped every round, so 3 judges count, up to 300 points a round.</li>
+    <li><strong>All-Irelands:</strong> the same 5 judges watch the whole competition. The highest and lowest are dropped before the recall and again for the final result. A separate judge decides the round awards.</li>
+    <li><strong>All-Scotland:</strong> a new panel of 3 judges each round (one Irish, one North American, one English), all counting.</li>
+  </ul>
+  <p class="muted small">From the 2026 regional Oireachtas, Nationals, Worlds and All-Scotland syllabi and the 2025 to 2027 All-Ireland syllabi. Each event's own syllabus has the final word.</p>
   <h2>The words you'll see on results</h2>
   ${judgingWords.map(wordCard).join("")}
   <h2>Why tracking each judge helps</h2>
@@ -644,6 +652,11 @@ const eventLd = (e) => {
     },
     description: `An Irish dance competition (feis)${orgById[e.org] ? " run under " + orgById[e.org].name + " rules" : ""}.`,
     organizer: { "@type": "Organization", name: e.host || (orgById[e.org] || {}).fullName || "Feis committee", ...(e.url ? { url: e.url } : {}) },
+    image: [`${SITE}/site/social.png`],
+    // The people on stage at a feis are the competing dancers, so name them as a group (never invent names).
+    performer: { "@type": "PerformingGroup", name: "Irish dance competitors" },
+    // Entry fees aren't in our data, so no price is given: the offer points to the official feis page.
+    ...(e.url ? { offers: { "@type": "Offer", url: e.url, availability: "https://schema.org/InStock" } } : {}),
     ...(e.url ? { url: e.url } : {})
   };
 };

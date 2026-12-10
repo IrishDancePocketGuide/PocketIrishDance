@@ -132,7 +132,7 @@
         <div class="row between ws-stats small"><span>Tune ${game.round + 1} of ${ROUNDS}</span><span>${game.score} right</span></div>
         <div class="tq-dots">${game.order.map((_, i) => `<i class="${i < game.round ? (game.picks[i] ? "ok" : "no") : i === game.round ? "now" : ""}"></i>`).join("")}</div>
         <div class="rt-stage">
-          <button type="button" class="rt-pad nd-play" id="ndPlay" data-nd-play aria-label="Play the tune">▶︎<span class="small" style="display:block;font-size:14px">${game.heard ? "Play again" : "Play"}</span></button>
+          <button type="button" class="rt-pad nd-play" id="ndPlay" data-nd-play aria-label="Play the tune">▶︎<span class="small" style="display:block;font-size:0.824rem">${game.heard ? "Play again" : "Play"}</span></button>
         </div>
         <p class="small muted" style="text-align:center;margin:4px 0 10px">Which dance is this tune for?</p>
         <div class="stack" id="ndOpts">${DANCES.map((x, i) => `<button type="button" class="btn ghost block tq-opt" data-nd="${i}" ${game.answered ? "disabled" : ""}>${esc(x.name)}</button>`).join("")}</div>
@@ -163,6 +163,7 @@
         ls.save(N);
         if (game.score === ROUNDS && window.PID_CELEBRATE) setTimeout(() => window.PID_CELEBRATE("Perfect ears!", `All ${ROUNDS} dances named. Amazing listening! 🎶`, { shamrocks: true }), 300);
         else if (newBest && N.played > 1) A.toast(`New best: ${game.score} of ${ROUNDS}`);
+        if (game.score !== ROUNDS && window.PID_POP) setTimeout(() => window.PID_POP("done", newBest && N.played > 1 ? "New best! 👍" : ""), 500);
       }
       A.rerender();
     }

@@ -119,6 +119,7 @@
         ls.save(N);
         if (game.score === TOTAL && window.PID_CELEBRATE) setTimeout(() => window.PID_CELEBRATE("Maith thú!", `All ${TOTAL} Irish words right. Well done! ☘️`, { shamrocks: true }), 300);
         else if (newBest && N.played > 1) A.toast(`New best: ${game.score} of ${TOTAL}`);
+        if (game.score !== TOTAL && window.PID_POP) setTimeout(() => window.PID_POP("done", newBest && N.played > 1 ? "New best! 👍" : ""), 500);
       }
       A.rerender();
       try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }

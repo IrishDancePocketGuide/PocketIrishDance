@@ -190,6 +190,7 @@
         ls.save(N);
         if (game.score === TOTAL && window.PID_CELEBRATE) setTimeout(() => window.PID_CELEBRATE("Perfect!", `All ${TOTAL} counties right. ☘️`, { shamrocks: true }), 300);
         else if (newBest && prev) A.toast(`New best: ${game.score} of ${TOTAL}`);
+        if (game.score !== TOTAL && window.PID_POP) setTimeout(() => window.PID_POP("done", newBest && prev ? "New best! 👍" : ""), 500);
       }
       A.rerender();
       try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }

@@ -175,8 +175,20 @@
     // Arms, straight down by the sides: the way Irish dancers hold them.
     const sleeve = look ? (look.style === "capsleeve" ? "cap" : "long") : av.outfit === "class" ? "cap" : "short";
     const handY = hipY + 18;
+    // Pop-up poses (o.pose): one arm up for a thumbs up or a wave, both arms up to cheer.
+    // The arm turns at the shoulder; the hand is drawn on top so the thumb or fingers point up.
+    const pose = o.pose || "";
+    const raised = (s) => (pose === "cheer" ? 148 : (pose === "thumbs" || pose === "wave") && s === 1 ? (pose === "wave" ? 150 : 118) : 0);
+    const hands = [];
     [-1, 1].forEach((s) => {
       const x0 = 100 + s * (sw - armW * 0.5), x1 = 100 + s * (Math.max(hw, cw) + armW * 0.55);
+      const rot = raised(s);
+      if (rot) {
+        const k = pose === "thumbs" ? 0.8 : 1; // a thumbs-up arm is a little shorter, as if the elbow bends towards us
+        P.push(`<g transform="rotate(${-s * rot} ${x0} ${shY + 2}) translate(${x0} ${shY + 2}) scale(1 ${k}) translate(${-x0} ${-(shY + 2)})">`);
+        const a = -s * rot * Math.PI / 180, dx = x1 - x0, dy = (handY + 3 - (shY + 2)) * k;
+        hands.push({ s, x: x0 + dx * Math.cos(a) - dy * Math.sin(a), y: shY + 2 + dx * Math.sin(a) + dy * Math.cos(a) });
+      }
       P.push(`<path d="M${x0 - armW} ${shY + 6}Q${x0 - armW} ${shY - 4} ${x0} ${shY - 3}Q${x0 + armW} ${shY - 4} ${x0 + armW} ${shY + 6}L${x1 + armW * 0.85} ${handY}L${x1 - armW * 0.85} ${handY}Z" fill="${skin}"/>`);
       P.push(`<circle cx="${x1}" cy="${handY + 3}" r="${armW * 0.95}" fill="${skin}"/>`);
       const sc = look ? (look.style === "boys" ? "#ffffff" : col(COLOURS, look.main)) : av.outfit === "class" ? "#1b1b1f" : "#0f7c7d";
@@ -185,6 +197,7 @@
       if (isStudio) P.push(ST.sleeve(look, { x0, x1, armW, shY, handY, s }, dg));
       else if (look && look.style !== "boys") P.push(sleeveArt(look, x0, xe, armW, shY, end, s));
       else P.push(`<path d="M${x0 - armW - 1} ${shY + 6}Q${x0 - armW - 1} ${shY - 5} ${x0} ${shY - 4}Q${x0 + armW + 1} ${shY - 5} ${x0 + armW + 1} ${shY + 6}L${xe + armW * 0.95} ${end}L${xe - armW * 0.95} ${end}Z" fill="${sc}" stroke="${shade(sc, -0.15)}" stroke-width="1"/>`);
+          if (rot) P.push(`</g>`);
     });
 
 
@@ -192,10 +205,13 @@
     // The shawl's brooch sits on top of the left shoulder (school and classic dresses).
     if (look && (look.style === "school" || look.style === "classic")) P.push(`<g transform="translate(${100 - hr * 0.32 - 9} ${shY + 7})"><path d="M-10 5L10 -5" stroke="#c9ced6" stroke-width="1.3" stroke-linecap="round"/><circle r="5.6" fill="${col(COLOURS, look.trim)}" stroke="${shade(col(COLOURS, look.trim), -0.35)}" stroke-width="1"/><circle r="2.8" fill="none" stroke="#fff" stroke-width=".9"/><circle r="1.6" fill="#fff"/></g>`);
 
+    // Hands for the pop-up poses, on top of the arm.
+    hands.forEach((h) => P.push(poseHand(pose, h, armW, skin, skinD)));
+
     // Head.
     P.push(`<ellipse cx="${100 - hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/><ellipse cx="${100 + hr * 0.96}" cy="${cy + 4}" rx="${hr * 0.16}" ry="${hr * 0.22}" fill="${skinD}"/>`);
     P.push(`<ellipse cx="100" cy="${cy}" rx="${hr * 0.94}" ry="${hr}" fill="${skin}"/>`);
-    P.push(face(av, { cy, hr, u, skinD }));
+    P.push(face(av, { cy, hr, u, skinD, grin: !!pose }));
     P.push(frontHair(av, { cy, hr, hairC, hairD, hairL }));
     P.push(headpiece(av, { cy, hr }));
 
@@ -205,7 +221,7 @@
     // crop: a close-up of the dress, from the chin to just below the hem.
     const cropTop = shY - (isStudio && look.collar === "queen" ? hr * 0.93 + 4 : 9); // the Queen collar stands up behind the neck
     const cropH = hemWant + 22 - cropTop, cropW = cropH * 0.86;
-    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : "0 0 200 364";
+    const vb = o.crop ? `${(100 - cropW / 2).toFixed(1)} ${cropTop.toFixed(1)} ${cropW.toFixed(1)} ${cropH.toFixed(1)}` : o.bust ? `20 0 160 ${Math.round(shY + 46)}` : o.top ? `-22 -34 244 ${Math.round(hipY + 70)}` : hands.length ? "-30 -36 260 400" : "0 0 200 364";
     return `<svg class="av-svg" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.label || "Dancer avatar")}">${P.join("")}</svg>`;
   }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -225,11 +241,29 @@
       out.push(`<ellipse cx="${x}" cy="${ey}" rx="${er * 0.9}" ry="${er * 1.12}" fill="#fff"/><ellipse cx="${x}" cy="${ey + er * 0.1}" rx="${er * 0.68}" ry="${er * 0.86}" fill="${e}"/><circle cx="${x}" cy="${ey + er * 0.14}" r="${er * 0.38}" fill="#151515"/><circle cx="${x + er * 0.28}" cy="${ey - er * 0.3}" r="${er * 0.26}" fill="#fff"/>`);
       out.push(`<path d="M${x - er * 1.1} ${ey - er * 1.75}q${er * 1.1} ${-er * 0.7} ${er * 2.2} 0" stroke="${shade(col(HAIR_COLOURS, av.hairColor, "brown"), -0.25)}" stroke-width="${hr * 0.055}" fill="none" stroke-linecap="round"/>`);
     });
-    out.push(`<path d="M${100 - hr * 0.2} ${cy + hr * 0.42}q${hr * 0.2} ${hr * 0.2} ${hr * 0.4} 0" stroke="#7a2e2a" stroke-width="${hr * 0.07}" fill="none" stroke-linecap="round"/>`);
+    if (g.grin) { // a big open smile for the pop-ups
+      const mw = hr * 0.3, my = cy + hr * 0.4, md = hr * 0.26;
+      out.push(`<path d="M${100 - mw} ${my}Q100 ${my + md * 1.55} ${100 + mw} ${my}Q100 ${my + md * 0.25} ${100 - mw} ${my}Z" fill="#8a2f2c"/>`);
+      out.push(`<path d="M${100 - mw * 0.82} ${my + md * 0.12}Q100 ${my + md * 0.4} ${100 + mw * 0.82} ${my + md * 0.12}L${100 + mw * 0.7} ${my + md * 0.3}Q100 ${my + md * 0.55} ${100 - mw * 0.7} ${my + md * 0.3}Z" fill="#fff"/>`);
+      out.push(`<ellipse cx="100" cy="${my + md * 0.6}" rx="${mw * 0.42}" ry="${md * 0.22}" fill="#e8787a"/>`);
+    } else out.push(`<path d="M${100 - hr * 0.2} ${cy + hr * 0.42}q${hr * 0.2} ${hr * 0.2} ${hr * 0.4} 0" stroke="#7a2e2a" stroke-width="${hr * 0.07}" fill="none" stroke-linecap="round"/>`);
     out.push(`<path d="M${100 - hr * 0.04} ${cy + hr * 0.24}q${hr * 0.05} ${hr * 0.05} ${hr * 0.1} 0" stroke="${g.skinD}" stroke-width="${hr * 0.05}" fill="none" stroke-linecap="round"/>`);
     if (av.freckles) [[-0.5, 0.26], [-0.42, 0.34], [-0.58, 0.33], [0.5, 0.26], [0.42, 0.34], [0.58, 0.33], [-0.34, 0.27], [0.34, 0.27]].forEach(([dx, dy]) => out.push(`<circle cx="${100 + dx * hr}" cy="${cy + dy * hr}" r="${hr * 0.028}" fill="#a35a35" opacity=".7"/>`));
     if (av.glasses) out.push(`<g fill="none" stroke="#2c2c34" stroke-width="${hr * 0.05}"><circle cx="${100 - ex}" cy="${ey}" r="${er * 1.55}"/><circle cx="${100 + ex}" cy="${ey}" r="${er * 1.55}"/><path d="M${100 - ex + er * 1.55} ${ey}h${2 * ex - er * 3.1}"/></g>`);
     return out.join("");
+  }
+
+  // A hand for a pop-up pose at h (x, y): a fist with the thumb up, or an open hand for waving and cheering.
+  function poseHand(pose, h, armW, skin, skinD) {
+    const r = armW * (pose === "thumbs" ? 1.2 : 1.05), { x, y } = h;
+    if (pose === "thumbs") return `<g class="av-hand"><rect x="${x - r * 1.05}" y="${y - r * 0.85}" width="${r * 2.1}" height="${r * 1.8}" rx="${r * 0.75}" fill="${skin}" stroke="${skinD}" stroke-width=".9"/>
+      <path d="M${x - r * 1.0} ${y - r * 0.25}h${r * 1.4}M${x - r * 1.0} ${y + r * 0.3}h${r * 1.4}" stroke="${skinD}" stroke-width=".9" stroke-linecap="round"/>
+      <rect x="${x - r * 0.42}" y="${y - r * 2.35}" width="${r * 0.84}" height="${r * 1.85}" rx="${r * 0.42}" fill="${skin}" stroke="${skinD}" stroke-width=".9"/></g>`;
+    const f = [-0.62, -0.2, 0.22, 0.62].map((k, i) => `<rect x="${x + k * r - r * 0.21}" y="${y - r * (i === 0 || i === 3 ? 1.75 : 2.05)}" width="${r * 0.42}" height="${r * 1.3}" rx="${r * 0.21}" fill="${skin}" stroke="${skinD}" stroke-width=".7" transform="rotate(${k * 14} ${x + k * r} ${y - r * 0.5})"/>`).join("");
+    const th = `<rect x="${x - h.s * r * 0.95 - r * 0.2}" y="${y - r * 0.9}" width="${r * 0.42}" height="${r * 1.05}" rx="${r * 0.21}" fill="${skin}" stroke="${skinD}" stroke-width=".7" transform="rotate(${-h.s * 40} ${x - h.s * r * 0.75} ${y - r * 0.2})"/>`;
+    const palm = `<ellipse cx="${x}" cy="${y - r * 0.35}" rx="${r * 0.95}" ry="${r * 0.9}" fill="${skin}"/>`;
+    const lines = pose === "wave" ? [1, 2].map((k) => `<path d="M${x + h.s * r * (1.5 + k * 0.6)} ${y - r * (2.2 + k * 0.3)}q${h.s * r * 0.55} ${r * 0.9} 0 ${r * 1.8}" stroke="#f3836e" stroke-width="1.6" fill="none" stroke-linecap="round"/>`).join("") : "";
+    return `<g class="av-hand">${f}${th}${palm}${lines}</g>`;
   }
 
   // Ringlet curls, the look of an Irish dance wig.
@@ -550,7 +584,7 @@
         ${av.head !== "none" ? sw(COLOURS, "headColor", av.headColor, "Headpiece colour") : ""}`;
       else if (tab === "outfit") panel = `
         <h3>Wearing</h3>${chips(studioOpen && av.studio ? OUTFITS.concat([{ id: "designed", name: "My design ✨" }]) : OUTFITS, "outfit", av.outfit === "designed" && !studioOpen ? "dress" : av.outfit)}
-        ${!DESIGNER ? `<a class="av-pro" href="#/studio/${dn.id}"><strong>👗 Design your own dress</strong><span class="chip av-plus">Pocket Plus${studioOpen ? "" : " · coming soon"}</span>
+        ${!DESIGNER ? `<a class="av-pro" href="#/studio/${dn.id}"><strong>👗 Design your own dress</strong>${!studioOpen && window.PID_PAY ? `<span class="chip av-plus">${e(PID_PAY.tag("boutique"))}</span>` : ""}
           <p class="small muted" style="margin:6px 0 0">Every avatar gets the green school dress. In the dress studio you design a solo dress: neckline, skirt, sleeves, Celtic knots, roses, lace or crystals, and any colour for every part.</p></a>` : ""}
         ${DESIGNER && (av.outfit === "dress" || av.outfit === "boys") ? `
           ${av.outfit === "dress" ? `<h3>Style</h3>${chips(STYLES.filter((s) => s.id !== "boys"), "d.style", av.dress.style)}` : ""}
@@ -575,12 +609,15 @@
           <button type="button" class="btn ghost sm av-dice" data-av="random">🎲 Surprise me</button></div>
         <div class="pill-tabs av-tabs">${[["look", "Face"], ["hair", "Hair"], ["outfit", "Outfit"], ["size", "Size"]].map(([k, n]) => `<button data-av-tab="${k}" class="${tab === k ? "on" : ""}">${n}</button>`).join("")}</div>
         <div class="card av-panel">${panel}</div>
+        <div class="card av-popset"><span><strong>Say hello around the app</strong><span class="small muted">Now and then ${e(dn.name)}'s avatar pops up to smile, wave or give a thumbs up, like after a game.</span></span>
+          <button type="button" class="btn sm ${popState().off ? "ghost" : ""}" data-av="pops" aria-pressed="${!popState().off}">${popState().off ? "Off" : "On"}</button></div>
         <a class="btn block" href="#/dancer/${dn.id}">Done</a>
         <p class="small muted center" style="margin:12px 8px">A cartoon instead of a photo, so ${e(dn.name)} stays private. The avatar is saved only on this phone.</p>`
       };
     }
 
     function set(dn, key, v) {
+      if (key === "pops") { const st = popState(); st.off = !st.off; popSave(st); A.rerender(); if (!st.off) show("hello", "Hi! 👋", dn); return; }
       const av = norm(dn.avatar);
       if (key === "random") {
         Object.assign(av, { skin: pick(SKIN).id, hair: pick(HAIR).id, hairColor: pick(HAIR_COLOURS.slice(0, 7)).id, head: pick(HEAD).id, headColor: pick(["silver", "gold", "white", "coral", "teal"]), eyes: pick(EYES).id,
@@ -613,6 +650,83 @@
       else delete av.height;
       dn.avatar = av; A.save(); A.rerender();
     });
+
+    // ---------- pop-ups: the avatar says hello now and then ----------
+    // Once a family has made an avatar, it peeks up from the bottom of the screen every so often:
+    // smiling, waving, or giving a thumbs up after a game or some practice. Kept rare on purpose:
+    // never twice within 4 minutes (90 seconds after a game), at most 6 a day, and only
+    // on some screens. It cheers on the fireworks card too. Families can switch it off on the avatar screen.
+    const POP_KEY = "pid.avatar.pops";
+    const popState = () => { try { return Object.assign({ off: false, last: 0, day: "", n: 0 }, JSON.parse(localStorage.getItem(POP_KEY) || "{}")); } catch (x) { return { off: false, last: 0, day: "", n: 0 }; } };
+    const popSave = (st) => { try { localStorage.setItem(POP_KEY, JSON.stringify(st)); } catch (x) { /* private mode */ } };
+    const withAvatar = () => S().dancers.filter((d) => d.avatar);
+    const SAY = {
+      hello: [["wave", "Hi! 👋"], ["wave", "Dia duit! 👋"], ["smile", "Let's dance! ☘️"], ["smile", "Point those toes! ✨"], ["wave", "Hello again!"]],
+      games: [["wave", "Pick a game! 🎮"], ["smile", "I love this one!"], ["thumbs", "You've got this!"]],
+      feis: [["smile", "Feis day soon? 💃"], ["thumbs", "Pack the poodle socks!"]],
+      dancer: [["wave", "That's me! 👋"], ["thumbs", "Look how far I've come!"], ["smile", "Keep practising! ☘️"]],
+      done: [["thumbs", "Nice one!"], ["thumbs", "Great job!"], ["cheer", "Woohoo! 🎉"], ["thumbs", "Brilliant!"]],
+      practice: [["thumbs", "Great practice!"], ["cheer", "Look at it grow! ☘️"], ["thumbs", "Practice makes it grow!"]]
+    };
+    let popTimer = 0;
+    function pop(kind, line, dancerId) {
+      const st = popState(); if (st.off) return false;
+      const list = withAvatar(); if (!list.length) return false;
+      const event = kind === "done" || kind === "practice";
+      const now = Date.now(), day = new Date().toDateString();
+      if (st.day !== day) { st.day = day; st.n = 0; }
+      if (st.n >= 6 || now - st.last < (event ? 90e3 : 240e3)) return false;
+      if (Math.random() > (event ? 0.6 : 0.3)) return false;
+      if (document.getElementById("celebrate") || document.querySelector(".av-pop")) return false;
+      st.last = now; st.n++; popSave(st);
+      show(kind, line, list.find((d) => d.id === dancerId) || pick(list));
+      return true;
+    }
+    function show(kind, line, dn, only) {
+      const opts = (SAY[kind] || SAY.hello).filter((x) => !only || x[0] === only);
+      const [pose, said] = pick(opts.length ? opts : [[only, ""]]);
+      const el = document.createElement("div");
+      el.className = "av-pop"; el.setAttribute("role", "status");
+      el.innerHTML = `<div class="av-pop-say"></div><div class="av-pop-art">${draw(dn.avatar, { uid: "pop", body: bodyOf(dn), pose, top: true, label: dn.name + "'s avatar" })}</div>`;
+      el.querySelector(".av-pop-say").textContent = line || said;
+      const close = () => { if (!el.parentNode) return; el.classList.add("out"); setTimeout(() => el.remove(), 400); };
+      el.addEventListener("click", close);
+      document.body.appendChild(el);
+      requestAnimationFrame(() => el.classList.add("in"));
+      setTimeout(close, 4600);
+      window.addEventListener("hashchange", close, { once: true });
+    }
+    // Screens where a hello can happen. Not on forms, the avatar builder, the studio or the shop.
+    function where(h) {
+      const p = h.replace(/^#\/?/, "").split(/[/?]/);
+      if (!p[0]) return "hello";
+      if (p[0] === "games") return "games";
+      if (p[0] === "feis") return "feis";
+      if (p[0] === "dancer" && p[1] && p[1] !== "new" && !p[2]) return "dancer";
+      if (["words", "levels", "guide", "scores", "practice"].includes(p[0])) return "hello";
+      return "";
+    }
+    function onRoute() {
+      clearTimeout(popTimer);
+      const k = where(location.hash); if (!k) return;
+      const id = k === "dancer" ? location.hash.split("/")[2] : "";
+      popTimer = setTimeout(() => { if (where(location.hash) === k) pop(k, "", id); }, 1800);
+    }
+    window.addEventListener("hashchange", onRoute);
+    setTimeout(onRoute, 4000); // the first screen too, once things have settled
+    window.PID_POP = (kind, line, dancerId) => pop(kind, line, dancerId);
+    window.PID_POP.show = (kind, line, i, pose) => { const l = withAvatar(); if (l.length) show(kind, line, l[i || 0] || l[0], pose); }; // for screenshots and tests
+
+    // The fireworks card: the avatar cheers instead of the plain medal.
+    const celebrate = window.PID_CELEBRATE;
+    if (celebrate) window.PID_CELEBRATE = function (title, line, opts) {
+      celebrate(title, line, opts);
+      const list = withAvatar(); if (!list.length || popState().off) return;
+      const m = document.querySelector("#celebrate .celebrate-medal"); if (!m) return;
+      const dn = pick(list);
+      m.classList.add("av-cheer");
+      m.innerHTML = `${draw(dn.avatar, { uid: "cel", body: bodyOf(dn), pose: "cheer", top: true, label: dn.name + " cheering" })}<span class="av-cheer-badge">${m.textContent}</span>`;
+    };
 
     A.ext.avatar = screen;
     // Small picture for the dancer page. Tapping it opens the builder.

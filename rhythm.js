@@ -210,7 +210,7 @@
           <div class="row between small rt-score"><span id="rtScore"></span><span id="rtCombo"></span></div>
         </div>
         <p class="small muted" style="text-align:center">🔊 Turn your sound up. On iPhone, check the silent switch is off.</p>
-        <p class="small muted" style="text-align:center;font-size:11px;opacity:.8">Accordion and piano sounds from the FluidR3 GM sound set by Frank Wen (CC BY 3.0). Tunes written for Pocket Irish Dance.</p>`,
+        <p class="small muted" style="text-align:center;font-size:0.647rem;opacity:.8">Accordion and piano sounds from the FluidR3 GM sound set by Frank Wen (CC BY 3.0). Tunes written for Pocket Irish Dance.</p>`,
         after: wire
       };
     }
@@ -321,6 +321,7 @@
       show(`${starText(st)}  ${perfect} perfect · ${good} good · ${pct}% on the beat${newBest && prev ? " · New best!" : ""}`, "");
       if (newBest && st === 3 && window.PID_CELEBRATE) window.PID_CELEBRATE("Spot on!", `${game.score} points in the ${game.d.name.toLowerCase()}. You've got great timing!`, { shamrocks: true });
       else if (newBest && prev) toast(`New best score: ${game.score}`);
+      if (!(newBest && st === 3) && window.PID_POP) setTimeout(() => window.PID_POP("done", st === 3 ? "Spot on! 👍" : newBest && prev ? "New best! 👍" : ""), 900);
     }
 
     function stop() { if (game && !game.done) { game.done = true; try { game.ctx.close(); } catch (e) { /* ignore */ } } }

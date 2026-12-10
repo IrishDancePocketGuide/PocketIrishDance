@@ -737,9 +737,19 @@
             <strong class="small">${esc(x.feis)}</strong> <span class="small muted">${esc(fmtDate(x.date))}</span>
             <div class="two"><label class="field"><span>Competitor number</span><input name="num${i}" maxlength="10" value="${esc(x.number || "")}"></label>
             <label class="field"><span>Results link (optional)</span><input name="link${i}" type="url" maxlength="300" value="${esc(x.link || "")}" placeholder="https://"></label></div></div>`).join("")}
-          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc((v && v.note) || "")}</textarea></label>
-          <button class="btn block">${v ? "Send again" : "Ask to be verified"}</button>
-          <p class="small muted" style="margin:8px 0 0">Pocket Verified is a paid check. We'll email you the price and how to pay before we start, and you only pay if you want to go ahead.</p>
+          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc(((v && v.note) || "").replace(/\s*\[Paid [^\]]*\]\s*$/, ""))}</textarea></label>
+          ${(() => {
+            // iPhone app: a yearly Apple subscription, started when the request is first sent (pay.js).
+            // Website: no checkout yet, so the team emails how to pay.
+            // Apple asks for the price, length, auto-renewal and links to the terms next to the button (App Review 3.1.2).
+            const P = window.PID_PAY; const app = P && P.canBuy; const paid = app && P.owns("verified");
+            return `<button class="btn block">${paid || !app ? (v ? "Send again" : "Ask to be verified") : `Subscribe for ${esc(P.price("verified"))} a year and ask`}</button>
+          <p class="small muted" style="margin:8px 0 0">${app
+            ? (paid ? "Your Pocket Verified subscription is active. Sending again is free."
+              : `Pocket Verified is ${esc(P.price("verified"))} a year, paid through your Apple ID. It renews each year unless you cancel at least 24 hours before the renewal date, in your iPhone Settings › your name › Subscriptions. Paying gets our check, not a guaranteed badge, and the badge stays while you're subscribed. <a href="#/terms">Terms of use</a> · <a href="#/privacy">Privacy policy</a>`)
+            : "Pocket Verified costs $10 a year. We'll email you how to pay before we start, and you only pay if you want to go ahead. Paying gets our check, not a guaranteed badge."}</p>
+          ${paid ? `<button type="button" class="btn ghost sm" data-m="pv-manage" style="margin-top:6px">Manage subscription</button>` : ""}`;
+          })()}
         </form>`);
     }
 
@@ -926,6 +936,7 @@
       const m = t.dataset.m;
       try {
         if (m === "retry") { M.err = ""; rerender(); }
+        else if (m === "pv-manage") { if (window.PID_PAY) PID_PAY.manage(); }
         else if (m === "cat") { M.cat = t.dataset.c; rerender(); }
         else if (m === "unit") { const f = t.closest("form"); if (f && f.dataset.mform === "listing") readForm(f); ls.set("pid.market.unit", t.dataset.u); rerender(); }
         else if (m === "unphoto" || m === "unproof") {
@@ -1005,7 +1016,15 @@
             const i = r.dataset.i;
             return { feis: r.dataset.feis, date: r.dataset.date, number: f["num" + i].value.trim().slice(0, 10), link: f["link" + i].value.trim().slice(0, 300) };
           });
-          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg: f.note.value }));
+          // In the iPhone app, pay for the check through Apple first (once). The team sees the
+          // Apple transaction number in the note and ticks "paid" after checking it.
+          let msg = f.note.value;
+          const P = window.PID_PAY;
+          if (P && P.canBuy) {
+            if (!P.owns("verified") && !(await P.buy("verified", true))) { if (btn) btn.disabled = false; return; }
+            msg = (msg ? msg + "\n\n" : "") + "[Paid " + P.price("verified") + " a year through Apple" + (P.txn("verified") ? ", transaction " + P.txn("verified") : "") + "]";
+          }
+          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg }));
           await loadMe(); toast("Sent. We'll email you when it's checked."); rerender();
         } else if (kind === "send") {
           const msg = f.msg.value.trim(); if (!msg) return;
