@@ -11,7 +11,10 @@
   const PRODUCTS = {
     boutique: { id: "com.pocketirishdance.app.boutique", name: "Dress boutique", price: "$5.00" },
     wigs: { id: "com.pocketirishdance.app.wigs", name: "Wig upgrade", price: "$3.00" },
-    library: { id: "com.pocketirishdance.app.library", name: "Publication Library", price: "$5.00" }
+    library: { id: "com.pocketirishdance.app.library", name: "Publication Library", price: "$5.00" },
+    // Pocket Verified (dress marketplace): pays for the team's check, not a guaranteed badge.
+    // Paid once per Apple ID; sending the request again after "we need more" is free.
+    verified: { id: "com.pocketirishdance.app.verified", name: "Pocket Verified check", price: "$10.00" }
   };
   const KEY = "pid.owned";
   const N = window.PID_NATIVE || { isApp: false };
@@ -21,9 +24,9 @@
 
   let owned = {};
   try { owned = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { owned = {}; }
-  function grant(productId) {
+  function grant(productId, txn) {
     const k = byId[productId]; if (!k || owned[k]) return false;
-    owned[k] = true;
+    owned[k] = txn ? String(txn) : true;
     try { localStorage.setItem(KEY, JSON.stringify(owned)); } catch (e) { /* ignore */ }
     return true;
   }
@@ -43,16 +46,21 @@
   async function syncOwned() {
     if (!P) return 0;
     const { purchases } = await P.getPurchases({ productType: "inapp" });
-    let n = 0; (purchases || []).forEach((t) => { if (grant(t.productIdentifier)) n++; });
+    let n = 0; (purchases || []).forEach((t) => { if (grant(t.productIdentifier, t.transactionId)) n++; });
     return n;
   }
 
-  async function buy(k) {
+  // quiet: the caller shows its own message and carries on (Pocket Verified sends the request next).
+  async function buy(k, quiet) {
     if (!P || !PRODUCTS[k]) return false;
     try {
       const t = await P.purchaseProduct({ productIdentifier: PRODUCTS[k].id, productType: "inapp", quantity: 1 });
-      if (t && t.productIdentifier) grant(t.productIdentifier);
-      if (owned[k]) { toast(PRODUCTS[k].name + " unlocked. Thank you! ☘️"); if (N.haptic) N.haptic("success"); redraw(); return true; }
+      if (t && t.productIdentifier) grant(t.productIdentifier, t.transactionId);
+      if (owned[k]) {
+        if (N.haptic) N.haptic("success");
+        if (!quiet) { toast(PRODUCTS[k].name + " unlocked. Thank you! ☘️"); redraw(); }
+        return true;
+      }
       return false;
     } catch (e) {
       const msg = String((e && (e.message || e.code)) || "");
@@ -97,9 +105,9 @@
 
   if (P) {
     // Purchases that finish later (Ask to Buy, a payment problem fixed in Settings) arrive here.
-    try { P.addListener("transactionUpdated", (t) => { if (t && grant(t.productIdentifier)) { toast("Purchase complete. Thank you! ☘️"); redraw(); } }); } catch (e) { /* ignore */ }
+    try { P.addListener("transactionUpdated", (t) => { if (t && grant(t.productIdentifier, t.transactionId)) { toast("Purchase complete. Thank you! ☘️"); redraw(); } }); } catch (e) { /* ignore */ }
     loadPrices().then(() => syncOwned()).then((n) => { if (n) redraw(); }).catch(() => { /* offline */ });
   }
 
-  window.PID_PAY = { products: PRODUCTS, canBuy: !!P, owns: (k) => !!owned[k], buy, restore, lockHtml, tag };
+  window.PID_PAY = { products: PRODUCTS, canBuy: !!P, owns: (k) => !!owned[k], txn: (k) => (typeof owned[k] === "string" ? owned[k] : ""), price: (k) => prices[k] || (PRODUCTS[k] || {}).price, buy, restore, lockHtml, tag };
 })();

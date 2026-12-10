@@ -29,7 +29,7 @@ Invite links and fresh feis listings use `publicUrl` in `config.js` (https://poc
 
 ## In-app purchases
 
-`pay.js` sells three one-time extras with Apple's in-app purchase (plugin `@capgo/native-purchases`).
+`pay.js` sells four one-time extras with Apple's in-app purchase (plugin `@capgo/native-purchases`).
 Create each in App Store Connect > the app > In-App Purchases as a **Non-Consumable**, with exactly these
 Product IDs:
 
@@ -38,6 +38,7 @@ Product IDs:
 | Dress boutique | `com.pocketirishdance.app.boutique` | $5.00 |
 | Wig upgrade | `com.pocketirishdance.app.wigs` | $3.00 |
 | Publication Library | `com.pocketirishdance.app.library` | $5.00 |
+| Pocket Verified check | `com.pocketirishdance.app.verified` | $10.00 |
 
 Apple needs the Paid Apps agreement, bank and tax details signed in App Store Connect before purchases work.
 Restore purchases is in Settings and on each locked screen.

@@ -737,9 +737,16 @@
             <strong class="small">${esc(x.feis)}</strong> <span class="small muted">${esc(fmtDate(x.date))}</span>
             <div class="two"><label class="field"><span>Competitor number</span><input name="num${i}" maxlength="10" value="${esc(x.number || "")}"></label>
             <label class="field"><span>Results link (optional)</span><input name="link${i}" type="url" maxlength="300" value="${esc(x.link || "")}" placeholder="https://"></label></div></div>`).join("")}
-          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc((v && v.note) || "")}</textarea></label>
-          <button class="btn block">${v ? "Send again" : "Ask to be verified"}</button>
-          <p class="small muted" style="margin:8px 0 0">Pocket Verified is a paid check. We'll email you the price and how to pay before we start, and you only pay if you want to go ahead.</p>
+          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc(((v && v.note) || "").replace(/\s*\[Paid [^\]]*\]\s*$/, ""))}</textarea></label>
+          ${(() => {
+            // iPhone app: a one-time $10 Apple purchase when the request is first sent (pay.js).
+            // Website: no checkout yet, so the team emails how to pay.
+            const P = window.PID_PAY; const app = P && P.canBuy; const paid = app && P.owns("verified");
+            return `<button class="btn block">${paid || !app ? (v ? "Send again" : "Ask to be verified") : `Pay ${esc(P.price("verified"))} and ask to be verified`}</button>
+          <p class="small muted" style="margin:8px 0 0">${app
+            ? (paid ? "You've paid for your Pocket Verified check. Sending again is free." : "Pocket Verified is a one-time purchase through Apple. Paying gets our check, not a guaranteed badge. If anything's missing we'll ask, and sending again is free.")
+            : "Pocket Verified costs $10, one time. We'll email you how to pay before we start, and you only pay if you want to go ahead. Paying gets our check, not a guaranteed badge."}</p>`;
+          })()}
         </form>`);
     }
 
@@ -1005,7 +1012,15 @@
             const i = r.dataset.i;
             return { feis: r.dataset.feis, date: r.dataset.date, number: f["num" + i].value.trim().slice(0, 10), link: f["link" + i].value.trim().slice(0, 300) };
           });
-          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg: f.note.value }));
+          // In the iPhone app, pay for the check through Apple first (once). The team sees the
+          // Apple transaction number in the note and ticks "paid" after checking it.
+          let msg = f.note.value;
+          const P = window.PID_PAY;
+          if (P && P.canBuy) {
+            if (!P.owns("verified") && !(await P.buy("verified", true))) { if (btn) btn.disabled = false; return; }
+            msg = (msg ? msg + "\n\n" : "") + "[Paid " + P.price("verified") + " through Apple" + (P.txn("verified") ? ", transaction " + P.txn("verified") : "") + "]";
+          }
+          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg }));
           await loadMe(); toast("Sent. We'll email you when it's checked."); rerender();
         } else if (kind === "send") {
           const msg = f.msg.value.trim(); if (!msg) return;
