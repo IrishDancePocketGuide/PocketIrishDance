@@ -12,9 +12,9 @@
     boutique: { id: "com.pocketirishdance.app.boutique", name: "Dress boutique", price: "$5.00" },
     wigs: { id: "com.pocketirishdance.app.wigs", name: "Wig upgrade", price: "$3.00" },
     library: { id: "com.pocketirishdance.app.library", name: "Publication Library", price: "$5.00" },
-    // Pocket Verified (dress marketplace): pays for the team's check, not a guaranteed badge.
-    // Paid once per Apple ID; sending the request again after "we need more" is free.
-    verified: { id: "com.pocketirishdance.app.verified", name: "Pocket Verified check", price: "$10.00" }
+    // Pocket Verified (dress marketplace): a yearly auto-renewing subscription (Shannon, Dec 10).
+    // It pays for the team's check and keeping the badge, not a guaranteed badge.
+    verified: { id: "com.pocketirishdance.app.verified", name: "Pocket Verified", price: "$10.00", sub: true, period: "year" }
   };
   const KEY = "pid.owned";
   const N = window.PID_NATIVE || { isApp: false };
@@ -38,8 +38,11 @@
   async function loadPrices() {
     if (!P) return;
     try {
-      const { products } = await P.getProducts({ productIdentifiers: Object.values(PRODUCTS).map((p) => p.id), productType: "inapp" });
-      (products || []).forEach((p) => { if (byId[p.identifier]) prices[byId[p.identifier]] = p.priceString; });
+      for (const type of ["inapp", "subs"]) {
+        const ids = Object.values(PRODUCTS).filter((p) => !!p.sub === (type === "subs")).map((p) => p.id);
+        const { products } = await P.getProducts({ productIdentifiers: ids, productType: type });
+        (products || []).forEach((p) => { if (byId[p.identifier]) prices[byId[p.identifier]] = p.priceString; });
+      }
     } catch (e) { /* offline: the usual price is shown */ }
   }
 
@@ -47,6 +50,13 @@
     if (!P) return 0;
     const { purchases } = await P.getPurchases({ productType: "inapp" });
     let n = 0; (purchases || []).forEach((t) => { if (grant(t.productIdentifier, t.transactionId)) n++; });
+    // Subscriptions: only an active one counts, so a lapsed Pocket Verified is taken away again.
+    const subs = (await P.getPurchases({ productType: "subs" })).purchases || [];
+    Object.keys(PRODUCTS).filter((k) => PRODUCTS[k].sub).forEach((k) => {
+      const t = subs.find((x) => x.productIdentifier === PRODUCTS[k].id && x.isActive !== false && (!x.expirationDate || new Date(x.expirationDate) > new Date()));
+      if (t) { if (grant(t.productIdentifier, t.transactionId)) n++; }
+      else if (owned[k]) { delete owned[k]; try { localStorage.setItem(KEY, JSON.stringify(owned)); } catch (e) { /* ignore */ } }
+    });
     return n;
   }
 
@@ -54,7 +64,7 @@
   async function buy(k, quiet) {
     if (!P || !PRODUCTS[k]) return false;
     try {
-      const t = await P.purchaseProduct({ productIdentifier: PRODUCTS[k].id, productType: "inapp", quantity: 1 });
+      const t = await P.purchaseProduct({ productIdentifier: PRODUCTS[k].id, productType: PRODUCTS[k].sub ? "subs" : "inapp", quantity: 1 });
       if (t && t.productIdentifier) grant(t.productIdentifier, t.transactionId);
       if (owned[k]) {
         if (N.haptic) N.haptic("success");
@@ -109,5 +119,5 @@
     loadPrices().then(() => syncOwned()).then((n) => { if (n) redraw(); }).catch(() => { /* offline */ });
   }
 
-  window.PID_PAY = { products: PRODUCTS, canBuy: !!P, owns: (k) => !!owned[k], txn: (k) => (typeof owned[k] === "string" ? owned[k] : ""), price: (k) => prices[k] || (PRODUCTS[k] || {}).price, buy, restore, lockHtml, tag };
+  window.PID_PAY = { products: PRODUCTS, canBuy: !!P, manage: () => (P && P.manageSubscriptions ? P.manageSubscriptions().catch(() => {}) : null), owns: (k) => !!owned[k], txn: (k) => (typeof owned[k] === "string" ? owned[k] : ""), price: (k) => prices[k] || (PRODUCTS[k] || {}).price, buy, restore, lockHtml, tag };
 })();
