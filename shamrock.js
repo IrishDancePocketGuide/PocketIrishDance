@@ -344,7 +344,10 @@
       const s = S();
       if (t.dataset.shDel) {
         if (!confirm("Delete this practice?")) return;
-        s.practice = log().filter((p) => p.id !== t.dataset.shDel); A.save(); A.rerender(); return;
+        const all = log(); const at = all.findIndex((p) => p.id === t.dataset.shDel); const gone = all[at];
+        s.practice = all.filter((p) => p.id !== t.dataset.shDel); A.save(); A.rerender();
+        if (gone && A.undoToast) A.undoToast("Practice deleted", () => { s.practice = log().slice(); s.practice.splice(at, 0, gone); A.save(); A.rerender(); });
+        return;
       }
       if (t.dataset.shRename !== undefined) {
         const id = (location.hash.split("/")[2] || "");

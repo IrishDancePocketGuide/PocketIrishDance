@@ -5,7 +5,7 @@
    Ideas come from looking at today's solo dresses (see avatar-tryon/dress-benchmark.md in the
    project files). No designer's dress is copied.
    The dress is drawn on the avatar by avatar.js, which calls PID_STUDIO.back / art / sleeve.
-   It stays locked ("Pocket Plus, coming soon") until payments exist. */
+   A one-time purchase in the iPhone app (pay.js). On the website it still says "coming soon". */
 (function () {
   "use strict";
 
@@ -1100,8 +1100,12 @@
 
   // ---------- the studio screen ----------
   const LOCK_KEY = "pid.plus";
-  // Locked until payments exist. A preview switch (#/studio/preview or #/studio/<dancer>/preview) unlocks it on one phone for testing.
-  function open() { try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; } }
+  // Unlocked by buying it in the iPhone app (pay.js). A preview switch (#/studio/preview or
+  // #/studio/<dancer>/preview) still unlocks it on one phone for testing.
+  function open() {
+    if (window.PID_PAY && PID_PAY.owns("boutique")) return true;
+    try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; }
+  }
 
   // The steps, in the order a dress is built: collar, shoulders, sleeves, skirt, then the designs on top (Shannon, Dec 2).
   const STEPS = [["looks", "Looks"], ["collar", "Collar"], ["shoulders", "Shoulders"], ["sleeves", "Sleeves"], ["skirt", "Skirt"], ["designs", "Designs"], ["colours", "Colours"]];
@@ -1122,7 +1126,7 @@
           <div class="ds-hero-row">${picks.map((l, i) => `<div class="ds-hero-art">${H.draw(Object.assign({}, (dn && dn.avatar) || {}, { outfit: "designed" }), { uid: "h" + i, body: dn ? H.bodyOf(dn) : {}, design: full(l.d), crop: true, label: l.name })}</div>`).join("")}</div>
           <h2>Design your own solo dress</h2>
           <p class="muted">Choose the neckline, collar, waist, skirt and sleeves. Add Celtic knots, roses, feathers, flames or lace in appliqué, embroidery or crystals. Then pick any colour you like for every part of the dress, and see it on ${dn ? e(dn.name) : "your dancer"}'s avatar.</p>
-          <span class="chip av-plus">Pocket Plus · coming soon</span></div>
+          ${window.PID_PAY ? PID_PAY.lockHtml("boutique") : ""}</div>
           <a class="btn block" href="${dn ? `#/avatar/${dn.id}` : "#/scores"}" style="margin-top:14px">Back to the avatar</a>`
       };
     }
@@ -1174,7 +1178,7 @@
         <div class="ds-stage ${view}"><div class="ds-art" data-ds-art>${artFor(dn, d, view)}</div>
           <div class="ds-viewsw" role="group" aria-label="View"><button type="button" class="${view === "close" ? "on" : ""}" data-ds="view" data-v="close">Close up</button><button type="button" class="${view === "whole" ? "on" : ""}" data-ds="view" data-v="whole">Whole dancer</button></div>
           <button type="button" class="btn ghost sm av-dice" data-ds="random">🎲 Surprise me</button>
-          <span class="chip av-plus ds-chip">Pocket Plus</span></div>
+</div>
         <div class="pill-tabs ds-tabs">${STEPS.map(([k, n], i) => `<button data-ds-tab="${k}" class="${tab === k ? "on" : ""}">${i && i < STEPS.length - 1 ? `<b>${i}</b> ` : ""}${n}</button>`).join("")}</div>
         <div class="card av-panel">${panel}${next ? `<button type="button" class="btn block ds-next" data-ds-tab="${next[0]}">Next: ${e(next[1])} →</button>` : ""}</div>
         <div class="ds-actions">

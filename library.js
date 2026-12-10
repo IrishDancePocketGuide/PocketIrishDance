@@ -2,7 +2,7 @@
    Every entry is a summary in our own words with a link to the official source. We never copy or host the
    documents themselves (reproduction permission is "Not confirmed" for all of them).
    Sources were checked on the organizations' own websites; "verified" is the date each one was last checked.
-   Locked ("coming soon") until payments exist. #/library/preview unlocks it on one phone for testing. */
+   A one-time purchase in the iPhone app (pay.js); "coming soon" on the website. #/library/preview unlocks it on one phone for testing. */
 (function () {
   "use strict";
 
@@ -406,7 +406,11 @@
   ];
 
   const LOCK_KEY = "pid.library";
-  function open() { try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; } }
+  // Unlocked by buying it in the iPhone app (pay.js); #/library/preview unlocks it on one phone for testing.
+  function open() {
+    if (window.PID_PAY && PID_PAY.owns("library")) return true;
+    try { return localStorage.getItem(LOCK_KEY) === "preview"; } catch (e) { return false; }
+  }
 
   const st = { org: null, cat: "", q: "" };
 
@@ -477,7 +481,7 @@
     function locked() {
       return `<div class="lib-hero"><span aria-hidden="true">📚</span><h2>Library</h2></div>
         <div class="lib-cats lib-locked" aria-hidden="true">${CATS.map((c) => `<div class="lib-cat"><span class="lib-ico">${c.ico}</span><strong>${e(c.name)}</strong></div>`).join("")}</div>
-        <div class="card lib-soon"><p>Every official rulebook, syllabus, exam and policy from CLRG, An Chomhdháil, WIDA, CRN and CRDM, explained in plain words and side by side.</p><span class="chip gold">Coming soon</span></div>
+        <div class="card lib-soon"><p>Every official rulebook, syllabus, exam and policy from CLRG, An Chomhdháil, WIDA, CRN and CRDM, explained in plain words and side by side.</p>${window.PID_PAY ? PID_PAY.lockHtml("library") : '<span class="chip gold">Coming soon</span>'}</div>
         <a class="btn ghost block" href="#/rules" style="margin-top:12px">Back to Rules</a>`;
     }
 

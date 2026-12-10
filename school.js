@@ -45,7 +45,7 @@
     };
     const page = (title, html, after, back) => ({ title, tab: "scores", back: back !== false, html, after });
     const loading = (title) => page(title, `<div class="empty"><span class="spinner" aria-hidden="true"></span><p>Loading…</p></div>`);
-    const appLink = (hash) => location.origin + location.pathname + hash;
+    const appLink = (hash) => (window.PID_NATIVE && PID_NATIVE.isApp ? PID_NATIVE.publicUrl + "app.html" : location.origin + location.pathname) + hash;
     const mailto = (subject, body) => `mailto:${A.contactEmail}?subject=${encodeURIComponent("Pocket Irish Dance: " + subject)}&body=${encodeURIComponent(body || "")}`;
     const where = (sc) => [sc.town, sc.country].filter(Boolean).join(", ");
 
@@ -495,15 +495,13 @@
           case "invite-teacher": {
             const text = `Hi! I use Pocket Irish Dance to keep track of results. If you claim ${t.dataset.name} in the app, families can choose to share their dancers' results with you.`;
             const link = appLink("#/teach");
-            if (navigator.share) { try { await navigator.share({ title: "Pocket Irish Dance", text, url: link }); } catch (err) { /* closed */ } }
-            else { await navigator.clipboard.writeText(text + "\n" + link); toast("Copied. Paste it in a message to your teacher."); }
+            if (!(await (window.PID_NATIVE ? PID_NATIVE.share({ title: "Pocket Irish Dance", text, url: link }) : Promise.resolve(false)))) { await navigator.clipboard.writeText(text + "\n" + link); toast("Copied. Paste it in a message to your teacher."); }
             break;
           }
           case "invite-families": {
             const text = `${t.dataset.name} is on Pocket Irish Dance. If you'd like me to see your dancer's feis results, pick ${t.dataset.name} on your dancer's Scores page and choose to share. It's up to you, and you can stop any time.`;
             const link = appLink("#/scores");
-            if (navigator.share) { try { await navigator.share({ title: "Pocket Irish Dance", text, url: link }); } catch (err) { /* closed */ } }
-            else { await navigator.clipboard.writeText(text + "\n" + link); toast("Copied. Paste it in your school's group chat or email."); }
+            if (!(await (window.PID_NATIVE ? PID_NATIVE.share({ title: "Pocket Irish Dance", text, url: link }) : Promise.resolve(false)))) { await navigator.clipboard.writeText(text + "\n" + link); toast("Copied. Paste it in your school's group chat or email."); }
             break;
           }
           case "end-claim": {
