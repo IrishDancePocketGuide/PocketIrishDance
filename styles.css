@@ -849,3 +849,21 @@ a.av-pro { text-decoration: none; color: inherit; }
 .av-popset { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
 .av-popset > span { display: flex; flex-direction: column; gap: 2px; }
 @media (prefers-reduced-motion: reduce) { .av-pop, .av-pop-say { transition: none; } .av-pop.in .av-pop-art .av-svg { animation: none; } }
+
+/* Major championships: panel of judges per round, dropped high and low */
+.three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.three label.field { margin: 4px 0; }
+.three label.field span { font-size: 0.75rem; }
+.major-head, .major-judge { display: grid; grid-template-columns: 2.3fr 1fr 1fr 1fr; gap: 6px; align-items: center; }
+.major-head { font-size: 0.72rem; font-weight: 600; color: var(--ink-2); margin: 4px 0 2px; }
+.major-judge { margin: 4px 0; position: relative; }
+.major-judge input { width: 100%; min-width: 0; padding: 9px 8px; font-size: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+.major-judge.dropped input:not(:placeholder-shown) { text-decoration: line-through; }
+.major-judge.dropped input { opacity: 0.55; }
+.major-judge.dropped::after { content: attr(data-drop); grid-column: 1 / -1; font-size: 0.72rem; font-weight: 600; color: var(--warn); margin: -2px 0 2px 4px; }
+.major-sum { margin: 6px 0 0; color: var(--green); font-weight: 600; }
+.major-total { margin: 12px 0 0; font-size: 1.05rem; }
+.major-grid tr.dropped td, .major-grid tr.dropped th a { text-decoration: line-through; opacity: 0.55; }
+.major-grid .drop-tag { font-size: 0.7rem; font-weight: 600; color: var(--warn); text-decoration: none; }
+.major-grid tfoot th, .major-grid tfoot td { border-bottom: 0; }
+.major-grid + .grid-wrap { margin-top: 10px; }
