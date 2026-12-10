@@ -8,11 +8,17 @@ APP_ID = "6845641720"
 DISPLAY = "APP_IPHONE_67"  # 6.9" / 6.7" iPhone screenshots (1320 x 2868)
 API = "https://api.appstoreconnect.apple.com/v1"
 
+def pem(text):
+    # The secret may have lost its line breaks when pasted; rebuild a clean PEM.
+    body = "".join(text.replace("-----BEGIN PRIVATE KEY-----", "").replace("-----END PRIVATE KEY-----", "").replace("\\n", "").split())
+    return "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+
 def token():
     now = int(time.time())
     return jwt.encode({"iss": os.environ["ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
-                      os.environ["KEY"], algorithm="ES256", headers={"kid": os.environ["KEY_ID"], "typ": "JWT"})
+                      pem(os.environ["KEY"]), algorithm="ES256", headers={"kid": os.environ["KEY_ID"], "typ": "JWT"})
 
+_k = os.environ["KEY"]; print("key check: lines", len(_k.strip().splitlines()), "has header", "BEGIN PRIVATE KEY" in _k, "body chars", len("".join(pem(_k).splitlines()[1:-1])))
 H = {"Authorization": "Bearer " + token(), "Content-Type": "application/json"}
 
 def call(method, url, **kw):
