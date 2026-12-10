@@ -33,7 +33,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "98"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "99"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -124,6 +124,12 @@
   // never the overall place, because the overall comes from the whole panel.
   function judgePlacings(r) {
     if (!isChamp(r)) return judgesOf(r).map((j) => ({ name: j.name, place: Number(r.place) || 0, marks: j.marks || r.marks || "", r, kind: "grade" }));
+    // Majors: each panel judge's own place for the dancer, and whether it was the high or low that got dropped.
+    if (isMajor(r) && (r.panel || []).length) {
+      const mt = majorTally(r); const ps = [];
+      mt.secs.forEach((s) => s.rows.filter((j) => j.name).forEach((j) => ps.push({ name: j.name, place: Number(j.place) || 0, marks: j.score || "", r, kind: "major", round: s.n, roundLabel: s.label, pts: j.points, dropped: j.dropped })));
+      return ps;
+    }
     const out = [];
     roundsOf(r).filter((x) => x.judge).forEach((x) => out.push({ name: x.judge, place: Number(x.place) || 0,
       marks: (judgesOf(r).find((j) => judgeKey(j.name) === judgeKey(x.judge)) || {}).marks || "", r, kind: "round", round: x.n }));
@@ -151,6 +157,91 @@
   }).join("");
   const readRounds = (get, count) => [1, 2, 3].slice(0, count || 3).map((n) => ({ n, judge: String(get("r" + n + "judge") || "").trim().slice(0, 60), place: get("r" + n + "place") ? Number(get("r" + n + "place")) : "" })).filter((x) => x.judge || x.place);
   const ROUNDS_HELP = "Prelim (PC) has 2 rounds: soft shoe and hard shoe. Open (OC) adds a 3rd, the set round. Adult Championship's 3rd round is a traditional set; Advanced Adult's is a set dance. For each round one judge is picked at random from the panel, and that judge's placings count for everyone in that round. The overall score adds up every judge's scores, so the overall place can be very different from the round places.";
+
+  // ---------- major championships (CLRG) ----------
+  // Checked Dec 2026 against the 2026 regional Oireachtas, NAIDC and Worlds syllabi, the 2025-2027 All-Ireland
+  // syllabi and the 2026 All-Scotland syllabus. Each judge's placing becomes Irish points; at most majors a
+  // panel of 5 judges each round, and each dancer's highest and lowest Irish points are dropped, so 3 count.
+  const MAJORS = [
+    { id: "oireachtas", name: "Regional Oireachtas", panel: 5, drop: true, setPanel: false },
+    { id: "nationals", name: "Nationals (NAIDC)", panel: 5, drop: true, setPanel: false },
+    { id: "allireland", name: "All-Irelands", panel: 5, drop: true, setPanel: true },
+    { id: "allscotland", name: "All-Scotland", panel: 3, drop: false, setPanel: false },
+    { id: "worlds", name: "Worlds", panel: 5, drop: true, setPanel: false }
+  ];
+  const majorById = (id) => MAJORS.find((m) => m.id === id) || null;
+  const isMajor = (r) => !!(r && isChamp(r) && majorById(r.major));
+  // Majors are CLRG events; WIDA (w_) and An Comhdháil (ac_) championships are left as they are.
+  const canBeMajor = (r) => isChamp(r) && !/^(w_|ac_)/.test(r.level || "");
+  function guessMajor(name) {
+    const s = String(name || "").toLowerCase();
+    if (/all[\s-]*ireland|oireachtas rince na h[ée]ireann/.test(s)) return "allireland";
+    if (/all[\s-]*scotland/.test(s)) return "allscotland";
+    if (/\bworlds?\b|rince na cruinne/.test(s)) return "worlds";
+    if (/\bnationals?\b|naidc|north american irish dance championships/.test(s)) return "nationals";
+    if (/oireachtas|regionals?\b/.test(s)) return "oireachtas";
+    return "";
+  }
+  // Place → Irish points: 100, 75, 65, 60, 56, 53, 50, 47, 45, 43, 41, 39, 38, then one less each place to 1 point for 50th.
+  const IRISH_POINTS = [100, 75, 65, 60, 56, 53, 50, 47, 45, 43, 41, 39, 38].concat(Array.from({ length: 37 }, (_, i) => 37 - i));
+  const irishPoints = (place) => (place >= 1 && place <= 50 ? IRISH_POINTS[place - 1] : 0);
+  const num = (v) => (v === "" || v === null || v === undefined || isNaN(parseFloat(v)) ? null : parseFloat(v));
+  // The points a judge gave: typed in from the results, or worked out from the judge's place.
+  const judgePts = (j) => { const p = num(j.pts); if (p !== null) return p; const pl = num(j.place); return pl ? irishPoints(Math.round(pl)) : null; };
+  const fmtPts = (n) => (n === null || n === undefined ? "" : String(Math.round(n * 100) / 100));
+  // Which panel sections a major has: one per round, or one for the whole competition when the same judges sit throughout.
+  function majorSections(r) {
+    const m = majorById(r.major); if (!m) return [];
+    if (m.setPanel) return [{ n: 0, label: "All rounds (same 5 judges)" }];
+    return Array.from({ length: roundCount(r) }, (_, i) => ({ n: i + 1, label: i === 2 ? "Round 3 · " + roundLabel(3, r) : "Round " + (i + 1) }));
+  }
+  // Works out which judges were dropped and the points that count.
+  function tallySection(judges, m) {
+    const rows = (judges || []).filter((j) => j && (j.name || num(j.place) || num(j.pts) !== null)).map((j) => Object.assign({}, j, { points: judgePts(j), dropped: "" }));
+    const scored = rows.filter((j) => j.points !== null);
+    if (m && m.drop && scored.length >= 5) {
+      const byPts = scored.slice().sort((a, b) => a.points - b.points);
+      byPts[0].dropped = "low"; byPts[byPts.length - 1].dropped = "high";
+    }
+    const total = scored.filter((j) => !j.dropped).reduce((a, j) => a + j.points, 0);
+    return { rows, total, counted: scored.filter((j) => !j.dropped).length, complete: scored.length >= (m ? m.panel : 3) };
+  }
+  function majorTally(r) {
+    const m = majorById(r.major);
+    const secs = majorSections(r).map((s) => Object.assign({}, s, tallySection(((r.panel || []).find((p) => p.n === s.n) || {}).judges, m)));
+    return { m, secs, total: secs.reduce((a, s) => a + s.total, 0), any: secs.some((s) => s.rows.some((j) => j.points !== null)) };
+  }
+  const majorRule = (m) => m.setPanel ? "The same 5 judges watch every round. Each judge's place for your dancer becomes Irish points, the highest and lowest are dropped, and the other 3 are added up."
+    : m.drop ? `A new panel of ${m.panel} judges each round. Each judge's place for your dancer becomes Irish points, the highest and lowest are dropped, and the other 3 are added up (up to 300 a round).`
+    : `A new panel of ${m.panel} judges each round, and all ${m.panel} judges' Irish points are added up.`;
+  const majorNames = (panel) => { const out = []; (panel || []).forEach((p) => (p.judges || []).forEach((j) => { if (j.name && !out.some((o) => judgeKey(o.name) === judgeKey(j.name))) out.push({ name: j.name, marks: "" }); })); return out; };
+  // Read view: one small table per round with the dropped judges crossed out.
+  function majorTable(r) {
+    const t = majorTally(r); if (!t.m) return "";
+    return t.secs.filter((s) => s.rows.length).map((s) => { const raw = s.rows.some((j) => j.score); return `<div class="grid-wrap"><table class="panel-grid major-grid"><thead><tr><th>${esc(s.label)}</th>${raw ? "<th>Raw</th>" : ""}<th>Place</th><th>Irish pts</th></tr></thead><tbody>
+      ${s.rows.map((j) => `<tr class="${j.dropped ? "dropped" : ""}"><th scope="row">${j.name ? `<a href="#/judge/${esc(r.dancerId || "")}/${encodeURIComponent(j.name)}">${esc(j.name)}</a>` : "Judge"}${j.dropped ? `<div class="drop-tag">dropped (${j.dropped === "high" ? "highest" : "lowest"})</div>` : ""}</th>${raw ? `<td>${esc(j.score || "–")}</td>` : ""}<td>${j.place ? esc(ordinal(j.place)) : "–"}</td><td><strong>${esc(fmtPts(j.points)) || "–"}</strong></td></tr>`).join("")}
+      </tbody><tfoot><tr><th scope="row">Counts</th><td colspan="${raw ? 3 : 2}"><strong>${esc(fmtPts(s.total))}</strong> <span class="small muted">from ${s.counted} judge${s.counted === 1 ? "" : "s"}</span></td></tr></tfoot></table></div>`; }).join("");
+  }
+  // Form: judge rows for each round of a major.
+  function majorInputs(r, keep) {
+    const m = majorById(r.major); if (!m) return "";
+    const old = (n, i) => (((keep || r.panel || []).find((p) => p.n === n) || {}).judges || [])[i] || {};
+    return `<p class="small muted" style="margin:0 0 6px">${esc(majorRule(m))} Type each judge's place for your dancer and the app works out the Irish points. If the results show the Irish points, type those instead.</p>` +
+      majorSections(r).map((s) => `<div class="major-sec" data-sec="${s.n}"><h4 style="margin:12px 0 2px">${esc(s.label)}</h4>
+        <div class="major-head" aria-hidden="true"><span>Judge</span><span>Raw score</span><span>Their place</span><span>Irish pts</span></div>
+        ${Array.from({ length: m.panel }, (_, i) => { const j = old(s.n, i); return `<div class="major-judge" data-i="${i}">
+          <input data-m="name" list="judgeList" value="${esc(j.name || "")}" placeholder="Judge ${i + 1}" maxlength="60" aria-label="${esc(s.label)}, judge ${i + 1} name">
+          <input data-m="score" inputmode="decimal" value="${esc(j.score || "")}" placeholder="–" maxlength="8" aria-label="Judge ${i + 1} raw score">
+          <input data-m="place" type="number" inputmode="numeric" min="1" max="300" value="${esc(j.place || "")}" placeholder="–" aria-label="Judge ${i + 1} place for your dancer">
+          <input data-m="pts" inputmode="decimal" value="${esc(j.pts || "")}" placeholder="auto" maxlength="7" aria-label="Judge ${i + 1} Irish points"></div>`; }).join("")}
+        <p class="small major-sum" data-sum="${s.n}"></p></div>`).join("") +
+      `<p class="major-total" id="majorTotal"></p>`;
+  }
+  function readMajor(box) {
+    return [...box.querySelectorAll(".major-sec")].map((sec) => ({ n: Number(sec.dataset.sec),
+      judges: [...sec.querySelectorAll(".major-judge")].map((row) => { const g = (k) => String(row.querySelector(`[data-m="${k}"]`).value || "").trim(); return { name: g("name").slice(0, 60), score: g("score").slice(0, 8), place: g("place") ? Number(g("place")) : "", pts: g("pts").slice(0, 7) }; })
+        .filter((j) => j.name || j.score || j.place || j.pts) })).filter((s) => s.judges.length);
+  }
 
   // Fireworks for 1st places
   function cheer(dn, recs) {
@@ -839,17 +930,20 @@
     return {
       n: ps.length, firsts: placed.filter((n) => n === 1).length, best: placed.length ? Math.min(...placed) : 0,
       avg: placed.length ? placed.reduce((a, b) => a + b, 0) / placed.length : 0,
-      avgScore: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0
+      avgScore: scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0,
+      high: ps.filter((p) => p.dropped === "high").length, low: ps.filter((p) => p.dropped === "low").length
     };
   }
   function statLine(st) {
     return [`judged ${st.n} time${st.n === 1 ? "" : "s"}`, st.firsts && `${st.firsts} × 1st 🥇`, st.best && `best ${ordinal(st.best)}`,
-      st.avg && `average place ${st.avg.toFixed(1)}`, st.avgScore && `average score ${st.avgScore.toFixed(1)}`].filter(Boolean).join(" · ");
+      st.avg && `average place ${st.avg.toFixed(1)}`, st.avgScore && `average score ${st.avgScore.toFixed(1)}`,
+      st.high && `dropped as the highest ${st.high}×`, st.low && `dropped as the lowest ${st.low}×`].filter(Boolean).join(" · ");
   }
   function placingLabel(p) {
     const dn = (danceById(p.r.dance) || {}).name || "";
     if (p.kind === "round") return `${p.place ? ordinal(p.place) : "?"} · ${dn} ${(roundLabel(p.round, p.r) || "round " + p.round).toLowerCase()}`;
     if (p.kind === "panel") return p.place ? `${ordinal(p.place)} · ${dn} (judge's rank)` : `Panel · ${dn}`;
+    if (p.kind === "major") return `${p.place ? ordinal(p.place) : "?"} · ${dn} ${p.round ? "R" + p.round : ""}${p.dropped ? " ↕ dropped " + p.dropped : ""}`.replace(/\s+/g, " ");
     return `${p.place ? ordinal(p.place) : "NP"} · ${dn}`;
   }
   function judgeGroups(rs) {
@@ -861,7 +955,7 @@
     const list = judgeGroups(rs);
     const none = rs.filter((r) => !judgePlacings(r).length).length;
     if (!list.length) return `<div class="empty"><div class="big">⚖️</div>No judges added yet. Add the judge's name to a result (it's on most results sheets as the adjudicator) to see how ${esc(dn.name)} does with each one.</div>`;
-    return `<p class="small muted" style="margin:8px 4px">In grades, this is the place the judge gave. In championships, it's the place that judge gave in their round, not the overall.</p>` +
+    return `<p class="small muted" style="margin:8px 4px">In grades, this is the place the judge gave. In championships, it's the place that judge gave in their round, not the overall. At majors it also shows when that judge was the dropped high or low.</p>` +
       list.map((g) => `<a class="card judge-card" href="#/judge/${dn.id}/${encodeURIComponent(g.name)}" style="text-decoration:none;color:inherit;display:block">
         <div class="row between"><h3 style="margin:0">⚖️ ${esc(g.name)}</h3><span class="muted" aria-hidden="true">›</span></div>
         ${judgeTagline(g.name) ? `<p class="judge-tag">${esc(judgeTagline(g.name))}</p>` : ""}<p class="small muted" style="margin:4px 0 6px">${esc(statLine(judgeStats(g.ps)))}</p>
@@ -976,6 +1070,7 @@
     const rows = ps.map((p) => {
       const d = danceById(p.r.dance);
       const sub = p.kind === "round" ? `${roundName(p.round)}: this judge's placing. Overall ${p.r.place ? ordinal(p.r.place) : "not placed"} from the whole panel.`
+        : p.kind === "major" ? `${(majorById(p.r.major) || {}).name || "Major"}, ${p.roundLabel.toLowerCase()}: this judge placed them ${p.place ? ordinal(p.place) : "?"}${p.pts !== null && p.pts !== undefined ? ` (${fmtPts(p.pts)} Irish points${p.dropped ? `, dropped as the ${p.dropped === "high" ? "highest" : "lowest"}` : ", counted"})` : ""}. Overall ${p.r.place ? ordinal(p.r.place) : "not placed"}.`
         : p.kind === "panel" ? (p.place ? `This judge ranked them ${ordinal(p.place)}${(p.rounds || []).length ? " (" + p.rounds.map((x) => `${roundLabel(x.n, p.r).toLowerCase()} ${x.rank ? ordinal(x.rank) : "?"}`).join(", ") + ")" : ""}. Overall ${p.r.place ? ordinal(p.r.place) : "not placed"} from the whole panel.` : `On the panel. Overall ${p.r.place ? ordinal(p.r.place) : "not placed"}.`)
         : esc((levelById(p.r.level) || {}).name || "");
       return `<a class="card result" href="#/result/${p.r.id}" style="text-decoration:none;color:inherit">${placeBadge(p.place)}
@@ -988,7 +1083,7 @@
       html: `${judgeProfile(name)}
         <div class="card"><p class="small muted" style="margin:0 0 4px">${esc(dn.name)} with this judge</p>
           <p style="margin:0">${esc(statLine(st)) || "No results yet"}</p>
-          ${champs ? `<p class="small muted" style="margin:8px 0 0">Championship places here are the round this judge placed, not the overall. The overall comes from the whole panel.</p>` : ""}</div>
+          ${champs ? `<p class="small muted" style="margin:8px 0 0">Championship places here are the round this judge placed, not the overall. The overall comes from the whole panel.${st.high || st.low ? " At majors, each dancer's highest and lowest judge is dropped. A judge who is often the dropped highest placed your dancer higher than the rest of the panel did. One who is often the dropped lowest placed them lower." : ""}</p>` : ""}</div>
         ${byDance ? `<div class="card" style="padding:6px 14px">${byDance}</div>` : ""}
         ${pts.length > 1 ? `<div class="card"><h3>This judge's placings over time</h3>${chartFor(pts) || ""}</div>` : ""}
         ${rows}`,
@@ -1089,14 +1184,18 @@
           </div>
           <label class="field"><span id="marksLbl">${isChamp(r) ? "Overall score (all judges added up)" : "Score, if shown"}</span><input name="marks" inputmode="decimal" value="${esc(r.marks)}" placeholder="e.g. 75 or 233.5" maxlength="30"></label>
           <div id="champBox" ${isChamp(r) ? "" : "hidden"}>
+            <label class="field" id="majorPick" ${canBeMajor(r) ? "" : "hidden"}><span>Was this a feis or a major?</span><select name="major"><option value="">A feis</option>${MAJORS.map((m) => `<option value="${m.id}" ${r.major === m.id ? "selected" : ""}>Major: ${esc(m.name)}</option>`).join("")}</select></label>
+            <div id="feisChamp" ${isMajor(r) ? "hidden" : ""}>
             <h3 style="margin:14px 0 2px">Rounds</h3>
             <p class="small muted" style="margin:0 0 6px">${ROUNDS_HELP}</p>
             ${roundInputs(r.rounds, "name", roundCount(r), r)}
             <h3 style="margin:14px 0 2px">Judging panel</h3>
-            <p class="small muted" style="margin:0 0 6px">Usually 3 judges, 5 at major championships, and 6 at the All-Irelands with 5 counting. Round judges are added for you. Add each judge's score if the results show it.</p>
+            <p class="small muted" style="margin:0 0 6px">Usually 3 judges at a feis. Round judges are added for you. Add each judge's score if the results show it. For an Oireachtas, Nationals, All-Irelands, All-Scotland or Worlds, choose it above.</p>
+            </div>
+            <div id="majorBox" ${isMajor(r) ? "" : "hidden"}>${isMajor(r) ? `<h3 style="margin:14px 0 2px">Judging panel</h3>${majorInputs(r)}` : ""}</div>
           </div>
-          <div id="judgeRows">${rJudges.map((j) => `<div class="two judge-row"><label class="field"><span>Judge (adjudicator)</span><input name="jname" list="judgeList" value="${esc(j.name)}" placeholder="Name" maxlength="60"></label><label class="field"><span>Their score</span><input name="jmarks" inputmode="decimal" value="${esc(j.marks || "")}" placeholder="optional" maxlength="12"></label></div>`).join("")}</div>
-          <button type="button" class="btn plain sm" id="addJudge" ${isChamp(r) ? "" : "hidden"}>＋ Another panel judge</button>
+          <div id="judgeRows" ${isMajor(r) ? "hidden" : ""}>${rJudges.map((j) => `<div class="two judge-row"><label class="field"><span>Judge (adjudicator)</span><input name="jname" list="judgeList" value="${esc(j.name)}" placeholder="Name" maxlength="60"></label><label class="field"><span>Their score</span><input name="jmarks" inputmode="decimal" value="${esc(j.marks || "")}" placeholder="optional" maxlength="12"></label></div>`).join("")}</div>
+          <button type="button" class="btn plain sm" id="addJudge" ${isChamp(r) && !isMajor(r) ? "" : "hidden"}>＋ Another panel judge</button>
           ${judgeDatalist()}
           <label class="toggle" id="recallBox" ${isChamp(r) ? "" : "hidden"}><input type="checkbox" name="recall" ${r.recall ? "checked" : ""}> Recalled</label>
           <label class="field"><span>Comments and notes</span><textarea name="notes" maxlength="1200" placeholder="Anything to remember: judges' comments, how it felt…">${esc(r.notes)}</textarea></label>
@@ -1111,6 +1210,50 @@
         const who = () => S.dancers.find((d) => d.id === (f.who ? f.who.value : dancerId)) || dn;
         let newPhoto = null;
         // Pre-fill level from the dancer's level in that dance
+        const majorBox = document.getElementById("majorBox");
+        let majorKey = isMajor(r) ? [r.major, roundCount(r)].join("|") : "";
+        // Shows the major's panel (5 judges a round, or 3 at All-Scotland) or the usual feis rounds and judges.
+        const setMajor = () => {
+          const cur = { dance: f.dance.value, level: f.level.value, major: f.major.value };
+          document.getElementById("majorPick").hidden = !canBeMajor(cur);
+          const on = isMajor(cur) && canBeMajor(cur);
+          document.getElementById("feisChamp").hidden = on;
+          document.getElementById("judgeRows").hidden = on;
+          document.getElementById("addJudge").hidden = on || !isChamp(cur);
+          majorBox.hidden = !on;
+          const key = on ? [cur.major, roundCount(cur)].join("|") : "";
+          if (on && key !== majorKey) {
+            const keep = majorBox.querySelector(".major-sec") ? readMajor(majorBox) : null;
+            majorBox.innerHTML = `<h3 style="margin:14px 0 2px">Judging panel</h3>${majorInputs(cur, keep)}`;
+          }
+          majorKey = key;
+          if (on) showTally();
+        };
+        // Live: points for each judge, who is dropped, and the totals.
+        const showTally = () => {
+          const cur = { dance: f.dance.value, level: f.level.value, major: f.major.value, panel: readMajor(majorBox) };
+          const t = majorTally(cur);
+          majorBox.querySelectorAll(".major-sec").forEach((sec) => {
+            const n = Number(sec.dataset.sec); const s2 = t.secs.find((x) => x.n === n); if (!s2) return;
+            sec.querySelectorAll(".major-judge").forEach((row) => {
+              const g = (k) => row.querySelector(`[data-m="${k}"]`).value;
+              const pl = num(g("place")); const pts = row.querySelector('[data-m="pts"]');
+              pts.placeholder = pl ? fmtPts(irishPoints(Math.round(pl))) : "auto";
+              const name = String(g("name") || "").trim();
+              const j = s2.rows.find((x) => x.name === name && String(x.place || "") === String(g("place") || "") && String(x.pts || "") === String(g("pts") || "").trim());
+              row.classList.toggle("dropped", !!(j && j.dropped));
+              row.dataset.drop = j && j.dropped ? (j.dropped === "high" ? "Dropped: highest" : "Dropped: lowest") : "";
+            });
+            const sum = sec.querySelector(".major-sum");
+            sum.textContent = s2.rows.some((x) => x.points !== null) ? `Counts: ${fmtPts(s2.total)} Irish points from ${s2.counted} judge${s2.counted === 1 ? "" : "s"}${t.m.drop && !s2.complete ? ` (the highest and lowest are dropped once all ${t.m.panel} are in)` : ""}` : "";
+          });
+          const tot = document.getElementById("majorTotal");
+          if (tot) tot.innerHTML = t.any ? `Total: <strong>${esc(fmtPts(t.total))}</strong> Irish points` : "";
+        };
+        majorBox.addEventListener("input", showTally);
+        f.major.addEventListener("change", setMajor);
+        f.feis.addEventListener("change", () => { const g = guessMajor(f.feis.value); if (g && !f.major.value) { f.major.value = g; setMajor(); } });
+        if (isMajor(r)) showTally();
         const setChamp = () => {
           const c = isChamp({ dance: f.dance.value, level: f.level.value });
           ["champBox", "addJudge", "recallBox"].forEach((id) => { document.getElementById(id).hidden = !c; });
@@ -1123,6 +1266,8 @@
           const l3 = f.querySelector('[data-rlabel="3"]'), p3 = f.querySelector('[data-rplace="3"]');
           if (l3) l3.textContent = roundName(3, cur) + " judge";
           if (p3) p3.textContent = roundLabel(3, cur) + " place";
+          if (!f.major.value && guessMajor(f.feis.value)) f.major.value = guessMajor(f.feis.value);
+          setMajor();
         };
         f.level.addEventListener("change", setChamp);
         f.dance.addEventListener("change", () => {
@@ -1245,6 +1390,7 @@
               const rec = picked.find((p) => p._row === row.dataset.row); if (!rec || !isChamp(rec)) return;
               rec.rounds = hasGrid(rec) ? [] : readRounds((k) => (row.querySelector(`[data-k="${k}"]`) || {}).value, roundCount(rec));
               rec.judges = mergePanel(rec.judges, rec.rounds);
+              if (canBeMajor(rec) && guessMajor(rec.feis)) rec.major = guessMajor(rec.feis);
             });
             picked.forEach((p) => { delete p._row; });
             if (newPhoto) {
@@ -1275,6 +1421,12 @@
           };
           if (isChamp(rec)) { rec.rounds = readRounds((k) => fd.get(k), roundCount(rec)); rec.judges = mergePanel(rec.judges, rec.rounds); }
           else { rec.rounds = []; rec.recall = false; }
+          rec.major = canBeMajor(rec) ? (fd.get("major") || "") : "";
+          if (isMajor(rec)) {
+            // A major's judges come from its panel; the overall Irish points fill the score if it's blank.
+            rec.panel = readMajor(majorBox); rec.rounds = []; rec.judges = majorNames(rec.panel);
+            const t = majorTally(rec); if (!rec.marks && t.any) rec.marks = fmtPts(t.total);
+          } else rec.panel = [];
           if (newPhoto) {
             const pid = "ph_" + rec.id + "_" + Date.now().toString(36);
             try { await photos.put(pid, newPhoto); releasePhoto(rec.photoId, rec.id); rec.photoId = pid; }
@@ -1302,8 +1454,10 @@
         <dt>${isChamp(r) ? "Overall place" : "Place"}</dt><dd>${r.place ? esc(ordinal(r.place)) : "Not placed"}${r.entrants ? ` of ${esc(r.entrants)}` : ""}</dd>
         ${isChamp(r) && roundsOf(r).length ? `<dt>Rounds</dt><dd>${roundsOf(r).map((x) => `${roundName(x.n)}: ${x.place ? esc(ordinal(x.place)) : "?"}${x.judge ? ` (<a href="#/judge/${esc(r.dancerId)}/${encodeURIComponent(x.judge)}">${esc(x.judge)}</a>)` : ""}`).join("<br>")}<div class="small muted" style="margin-top:4px">${ROUNDS_HELP}</div></dd>` : ""}
         ${r.marks ? `<dt>${isChamp(r) ? "Total points" : "Score"}</dt><dd>${esc(r.marks)}</dd>` : ""}
+        ${isMajor(r) ? `<dt>Major</dt><dd>${esc(majorById(r.major).name)}<div class="small muted" style="margin-top:2px">${esc(majorRule(majorById(r.major)))}</div></dd>` : ""}
+        ${isMajor(r) && majorTally(r).secs.some((x) => x.rows.length) ? `<dt>Judging panel</dt><dd>${majorTable(r)}${majorTally(r).any ? `<p style="margin:6px 0 0">Total: <strong>${esc(fmtPts(majorTally(r).total))}</strong> Irish points</p>` : ""}</dd>` : ""}
         ${isChamp(r) && hasGrid(r) ? `<dt>Round by round</dt><dd>${panelGrid(r)}</dd>` : ""}
-        ${judgesOf(r).length ? `<dt>${isChamp(r) ? "Judging panel" : "Judge" + (judgesOf(r).length > 1 ? "s" : "")}</dt><dd>${judgesOf(r).map((j) => `<a href="#/judge/${esc(r.dancerId)}/${encodeURIComponent(j.name)}">${esc(j.name)}</a>${j.marks ? ` (${esc(j.marks)})` : ""}${judgeTagline(j.name) ? `<div class="small muted">${esc(judgeTagline(j.name))}</div>` : ""}`).join("<br>")}</dd>` : ""}
+        ${judgesOf(r).length && !(isMajor(r) && (r.panel || []).length) ? `<dt>${isChamp(r) ? "Judging panel" : "Judge" + (judgesOf(r).length > 1 ? "s" : "")}</dt><dd>${judgesOf(r).map((j) => `<a href="#/judge/${esc(r.dancerId)}/${encodeURIComponent(j.name)}">${esc(j.name)}</a>${j.marks ? ` (${esc(j.marks)})` : ""}${judgeTagline(j.name) ? `<div class="small muted">${esc(judgeTagline(j.name))}</div>` : ""}`).join("<br>")}</dd>` : ""}
         ${r.recall ? `<dt>Recall</dt><dd>Yes ✨</dd>` : ""}
         ${r.notes ? `<dt>Notes</dt><dd>${esc(r.notes)}</dd>` : ""}
       </dl></div>
