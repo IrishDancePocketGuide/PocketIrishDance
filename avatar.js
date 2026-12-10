@@ -584,7 +584,7 @@
         ${av.head !== "none" ? sw(COLOURS, "headColor", av.headColor, "Headpiece colour") : ""}`;
       else if (tab === "outfit") panel = `
         <h3>Wearing</h3>${chips(studioOpen && av.studio ? OUTFITS.concat([{ id: "designed", name: "My design ✨" }]) : OUTFITS, "outfit", av.outfit === "designed" && !studioOpen ? "dress" : av.outfit)}
-        ${!DESIGNER ? `<a class="av-pro" href="#/studio/${dn.id}"><strong>👗 Design your own dress</strong><span class="chip av-plus">Pocket Plus${studioOpen ? "" : " · coming soon"}</span>
+        ${!DESIGNER ? `<a class="av-pro" href="#/studio/${dn.id}"><strong>👗 Design your own dress</strong>${!studioOpen && window.PID_PAY ? `<span class="chip av-plus">${e(PID_PAY.tag("boutique"))}</span>` : ""}
           <p class="small muted" style="margin:6px 0 0">Every avatar gets the green school dress. In the dress studio you design a solo dress: neckline, skirt, sleeves, Celtic knots, roses, lace or crystals, and any colour for every part.</p></a>` : ""}
         ${DESIGNER && (av.outfit === "dress" || av.outfit === "boys") ? `
           ${av.outfit === "dress" ? `<h3>Style</h3>${chips(STYLES.filter((s) => s.id !== "boys"), "d.style", av.dress.style)}` : ""}

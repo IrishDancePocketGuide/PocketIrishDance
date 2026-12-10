@@ -74,7 +74,10 @@
       }
       toast((err && err.message) || fallback || "Something went wrong. Check your connection.");
     };
-    const inviteLink = (code) => location.origin + location.pathname + "#/join/" + code;
+    const N = window.PID_NATIVE || { isApp: false, share: async () => false };
+    // Inside the iPhone app the page address is the phone itself, so links point at the website.
+    const siteUrl = () => (N.isApp ? N.publicUrl + "app.html" : location.origin + location.pathname);
+    const inviteLink = (code) => siteUrl() + "#/join/" + code;
 
     // ---------- loading ----------
     async function load() {
@@ -206,7 +209,14 @@
             <li>You choose each win to share. Everything else stays on your phone.</li>
           </ul>
         </div>`}
-        ${codeStep ? `
+        ${F.step === "password" ? `
+        <form class="card" data-fform="password">
+          <h3>App Review sign-in</h3>
+          <p class="small muted" style="margin-top:0">This account is only for Apple's App Review team, who can't receive our emailed codes.</p>
+          <label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn block">Sign in</button>
+          <button type="button" class="btn plain block" data-f="restart">Use a different email</button>
+        </form>` : codeStep ? `
         <form class="card" data-fform="code">
           <h3>Check your email</h3>
           <p class="small muted" style="margin-top:0">We sent an email to <strong>${esc(F.email)}</strong>. Type the 6-digit code from the email here. It can take a minute to arrive, so check your junk folder too.</p>
@@ -376,6 +386,7 @@
             <li>scores shared with a teacher, and any request to be a school's teacher</li>
             <li>your dress marketplace listings, photos, messages and reviews</li>
           </ul>
+          ${window.PID_PAY && PID_PAY.canBuy ? `<p class="small muted">Extras bought in the iPhone app belong to your Apple ID, not this account. Deleting your account doesn't cancel or refund them, and you can restore them any time in Settings.</p>` : ""}
           ${F.user && F.user.email ? `<p class="small muted" style="margin-bottom:0">Signed in as ${esc(F.user.email)}</p>` : ""}
         </div>
         <form class="card" data-fform="delete-account">
@@ -456,9 +467,18 @@
       try {
         if (kind === "email") {
           F.email = f.email.value.trim();
-          const { error } = await sb.auth.signInWithOtp({ email: F.email, options: { shouldCreateUser: true, emailRedirectTo: location.origin + location.pathname } });
+          // Apple's reviewers can't read a code we email them, so their test account signs in
+          // with a password instead (see reviewEmail in config.js). Everyone else gets a code.
+          const rev = (window.PID_CONFIG && PID_CONFIG.reviewEmail) || "";
+          if (rev && F.email.toLowerCase() === rev.toLowerCase()) { F.step = "password"; rerender(); return; }
+          const { error } = await sb.auth.signInWithOtp({ email: F.email, options: { shouldCreateUser: true, emailRedirectTo: siteUrl() } });
           if (error) throw error;
           F.step = "code"; rerender();
+        } else if (kind === "password") {
+          const { error } = await sb.auth.signInWithPassword({ email: F.email, password: f.password.value });
+          if (error) throw new Error("That password didn't work.");
+          F.step = "email"; toast("Signed in");
+          await refresh(true); if (F.profile) afterSetup();
         } else if (kind === "code") {
           const { error } = await sb.auth.verifyOtp({ email: F.email, token: f.code.value.trim(), type: "email" });
           if (error) throw new Error("That code didn't work. Check it, or ask for a new one.");
@@ -531,8 +551,7 @@
           case "invite": {
             const link = inviteLink(t.dataset.code);
             const text = `Join my group "${t.dataset.name}" on Pocket Irish Dance, so we can cheer on each other's dancers. Invite code: ${t.dataset.code}`;
-            if (navigator.share) { try { await navigator.share({ title: "Pocket Irish Dance", text, url: link }); } catch (err) { /* closed */ } }
-            else { await navigator.clipboard.writeText(text + "\n" + link); toast("Invite copied. Paste it in a text or WhatsApp."); }
+            if (!(await (window.PID_NATIVE ? PID_NATIVE.share({ title: "Pocket Irish Dance", text, url: link }) : Promise.resolve(false)))) { await navigator.clipboard.writeText(text + "\n" + link); toast("Invite copied. Paste it in a text or WhatsApp."); }
             break;
           }
           case "unshare": {

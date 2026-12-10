@@ -27,16 +27,32 @@
 
   function toast(msg) {
     const t = document.getElementById("toast");
-    t.textContent = msg; t.classList.add("show");
+    if (toast._done) { const f = toast._done; toast._done = null; f(); }
+    t.textContent = msg; t.classList.remove("has-undo"); t.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  // A toast with an Undo button for a few seconds after deleting something (Apple: make
+  // mistakes easy to recover from). done() runs once the chance to undo has passed.
+  function undoToast(msg, undo, done) {
+    toast(msg);
+    const t = document.getElementById("toast");
+    const b = document.createElement("button"); b.type = "button"; b.textContent = "Undo";
+    t.append(" ", b); t.classList.add("has-undo");
+    toast._done = done || null;
+    b.addEventListener("click", () => { clearTimeout(toast._t); toast._done = null; t.classList.remove("show", "has-undo"); undo(); });
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { t.classList.remove("show", "has-undo"); if (toast._done) { const f = toast._done; toast._done = null; f(); } }, 6000);
   }
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "99"; // keep in step with VERSION in sw.js
-  const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [] });
+  const APP_VERSION = "100"; // keep in step with VERSION in sw.js
+  const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
+  if (!S.reminders) S.reminders = {};
+  // iPhone app extras (native.js). On the website these quietly do nothing.
+  const N = window.PID_NATIVE || { isApp: false, haptic() {}, share: async () => false, canRemind: false };
   const saveHooks = []; // school.js keeps the copy shared with a teacher up to date
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Couldn't save on this phone"); } saveHooks.forEach((f) => { try { f(); } catch (e) { console.warn(e); } }); }
 
@@ -301,10 +317,12 @@
   }
   const speaker = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const sayBtn = (say) => say ? `<button class="say" data-say="${esc(say)}" aria-label="Hear it: ${esc(say)}">${speaker}${esc(say)}</button>` : "";
-  const draftTag = (x) => x && x.check ? ' <span class="draft">· draft, to check</span>' : "";
+  // "Draft" and "coming soon" notes are for the website while it grows. The iPhone app leaves them
+  // out, because Apple turns down apps that look unfinished (App Review 2.1).
+  const draftTag = (x) => x && x.check && !N.isApp ? ' <span class="draft">· draft, to check</span>' : "";
 
   // ---------- small pieces ----------
-  const searchBox = (val, ph) => `<form class="search" data-search role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" value="${esc(val || "")}" placeholder="${esc(ph || "Type any word you heard")}" autocomplete="off" enterkeyhint="search"></form>`;
+  const searchBox = (val, ph) => `<form class="search" data-search role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" name="q" value="${esc(val || "")}" placeholder="${esc(ph || "Type any word you heard")}" aria-label="Search" autocomplete="off" enterkeyhint="search"></form>`;
 
   function termCard(t) {
     return `<article class="card term">
@@ -325,9 +343,10 @@
       ? `Source: <a href="${esc(org.link)}" target="_blank" rel="noopener">${esc(org.name)}'s official website ↗</a>. Its full rules aren't published online, so ask your teacher.`
       : linked
       ? `Source: <a href="${esc(org.rulesLink)}" target="_blank" rel="noopener">${esc(org.rulesName || org.name + " rules")}${r.sec ? ", " + (/^[A-Z]/.test(r.sec) ? "" : "rule ") + esc(r.sec) : ""} ↗</a>. A plain-language summary; the official wording always wins.`
+      : N.isApp ? `Source: ${esc(r.org)} rules, in plain words. Always check the current rulebook or ask your teacher.`
       : `Source: ${esc(r.org)} rules. Draft until we add their official rulebook.`;
     return `<article class="card">
-      <div class="chips">${lv}${rg}${linked ? "" : '<span class="chip gold">Draft</span>'}</div>
+      <div class="chips">${lv}${rg}${linked || N.isApp ? "" : '<span class="chip gold">Draft</span>'}</div>
       <h3 style="margin-top:8px">${esc(r.q)}</h3>
       <p style="margin:6px 0">${esc(r.a)}</p>
       <p class="small muted" style="margin:0">${src}</p>
@@ -339,7 +358,7 @@
 
   screens.home = function () {
     const p = S.profile; const lv = levelById(p.level);
-    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    const standalone = N.isApp || matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     return {
       title: "Home", tab: "home",
       html: `
@@ -378,7 +397,7 @@
         <button class="btn sm" id="installBtn" hidden>Install</button>
       </div>`}
 
-      <p class="small muted" style="text-align:center;margin-top:22px">Test version · update ${APP_VERSION} · <a href="${feedbackLink(FEEDBACK[0])}">Report a problem</a></p>`
+      <p class="small muted" style="text-align:center;margin-top:22px">${N.isApp ? "Update" : "Test version · update"} ${APP_VERSION} · <a href="${feedbackLink(FEEDBACK[0])}">Report a problem</a></p>`
     };
   };
 
@@ -481,7 +500,9 @@
   function loadFeis() {
     if (feisData || feisLoading) return;
     feisLoading = true;
-    fetch("feis.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    const get = (u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    // In the iPhone app, get the fresh list from the website; the copy inside the app is the offline fallback.
+    (N.isApp ? get(N.publicUrl + "feis.json").catch(() => get("feis.json")) : get("feis.json"))
       .then((d) => { feisData = d; }).catch(() => { feisFailed = true; })
       .then(() => { feisLoading = false; if (location.hash.startsWith("#/feis")) rerender(); });
   }
@@ -505,7 +526,8 @@
     const t = today();
     const list = (feisData.events || []).filter((e) => (e.end || e.start) >= t && (st.org === "all" || e.org === st.org));
     let lastMonth = "";
-    const cards = list.map((e) => {
+    screens.feis.list = list;
+    const cards = list.map((e, i) => {
       const m = new Date(e.start + "T12:00:00").toLocaleDateString(undefined, { month: "long", year: "numeric" });
       const h = m !== lastMonth ? `<div class="az" data-feis-month>${esc(m.toUpperCase())}</div>` : "";
       lastMonth = m;
@@ -518,7 +540,7 @@
         ${e.organiser ? `<p class="small muted" style="margin:6px 0 0">Organiser: ${esc(e.organiser)}</p>` : ""}
         ${e.host ? `<p class="small muted" style="margin:6px 0 0">Hosted by ${esc(e.host)}</p>` : ""}
         ${e.source === "found" ? `<p class="small muted" style="margin:4px 0 0">Found on ${esc(e.foundOn || "the host's website")}</p>` : ""}
-        <div class="row wrap" style="gap:8px;margin-top:8px"><a class="btn ghost sm" href="${esc(e.url)}" target="_blank" rel="noopener">Details ↗</a>${e.syllabus ? `<a class="btn ghost sm" href="${esc(e.syllabus)}" target="_blank" rel="noopener">Syllabus ↗</a>` : ""}</div>
+        <div class="row wrap" style="gap:8px;margin-top:8px"><a class="btn ghost sm" href="${esc(e.url)}" target="_blank" rel="noopener">Details ↗</a>${e.syllabus ? `<a class="btn ghost sm" href="${esc(e.syllabus)}" target="_blank" rel="noopener">Syllabus ↗</a>` : ""}${N.canRemind && !e.cancelled ? `<button class="btn ${S.reminders[e.name + "|" + e.start] ? "" : "ghost "}sm" data-remind="${i}">${S.reminders[e.name + "|" + e.start] ? "🔔 Reminders on" : "🔔 Remind me"}</button>` : ""}</div>
       </article>`;
     }).join("");
     const shown = st.org === "all" ? FEIS_ORGS : FEIS_ORGS.filter((o) => o.id === st.org);
@@ -709,7 +731,7 @@
       html: `<h2>Rules library</h2>
       <p class="muted" style="margin-top:0">The rules that matter to parents, in plain language, with a link to the official rulebook.</p>
       ${ext.libraryLink ? ext.libraryLink() : ""}
-      ${(D.organizations.find((x) => x.id === curOrg()) || {}).rulesLink ? "" : (D.organizations.find((x) => x.id === curOrg()) || {}).rulesHow ? `<div class="note">${esc(D.organizations.find((x) => x.id === curOrg()).rulesHow)}</div>` : `<div class="note"><strong>Coming soon:</strong> ${curOrg() && curOrg() !== "clrg" ? esc(orgName(curOrg())) + " rules will be added from its current rulebook." : "these are draft examples showing how the library will work. The full CLRG and North American (IDTANA) feis rules will be added from the current rulebooks."}</div>`}
+      ${(D.organizations.find((x) => x.id === curOrg()) || {}).rulesLink ? "" : (D.organizations.find((x) => x.id === curOrg()) || {}).rulesHow ? `<div class="note">${esc(D.organizations.find((x) => x.id === curOrg()).rulesHow)}</div>` : N.isApp ? `<div class="note">These are plain-language summaries. The official rulebook always wins, so check it or ask your teacher.</div>` : `<div class="note"><strong>Coming soon:</strong> ${curOrg() && curOrg() !== "clrg" ? esc(orgName(curOrg())) + " rules will be added from its current rulebook." : "these are draft examples showing how the library will work. The full CLRG and North American (IDTANA) feis rules will be added from the current rulebooks."}</div>`}
       ${curOrg() && curOrg() !== "clrg" ? (orgLevels().length ? `<label class="field"><span>Level</span><select data-rf="level"><option value="">All levels</option>${orgLevels().map((l) => `<option value="${l.id}" ${f.level === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : "") : `<div class="two">
         <label class="field"><span>Level</span><select data-rf="level"><option value="">All levels</option>${orgLevels().map((l) => `<option value="${l.id}" ${f.level === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>
         <label class="field"><span>Region</span><select data-rf="region"><option value="">Everywhere</option>${D.regions.map((r) => `<option ${f.region === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></label>
@@ -1478,7 +1500,7 @@
   function feedbackLink(x) {
     const ua = navigator.userAgent || "";
     const device = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : "Other";
-    const installed = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "home screen app" : "browser";
+    const installed = N.isApp ? "iPhone app" : (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone ? "home screen app" : "browser";
     const body = (x.ask ? x.ask + "\n\n\n\n" : "\n\n") + `----\nPocket Irish Dance update ${APP_VERSION} · ${device} · ${installed}`;
     return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Pocket Irish Dance: " + x.subject)}&body=${encodeURIComponent(body)}`;
   }
@@ -1504,6 +1526,12 @@
         <p class="small muted" style="margin:0">Backups include results and checklist ticks, not photos.</p>
       </div>
 
+      ${window.PID_PAY && PID_PAY.canBuy ? `<h2 style="margin-top:22px">Purchases</h2>
+      <div class="card stack">
+        <p class="small muted" style="margin:0">Extras you bought belong to your Apple ID. On a new iPhone, tap below to get them back.</p>
+        <button type="button" class="btn ghost block" data-pay-restore>Restore purchases</button>
+      </div>` : ""}
+
       <h2 style="margin-top:22px">Dancers' schools and teachers</h2>
       <div class="card stack">
         <p class="small muted" style="margin:0">Pick each dancer's school on their Scores page. If the teacher has joined the app, you can choose to share that dancer's results with them.</p>
@@ -1527,8 +1555,9 @@
           screens.rules.f = null; save(); toast("Saved"); location.hash = "#/";
         });
         document.getElementById("exportBtn").addEventListener("click", () => {
-          const blob = new Blob([JSON.stringify({ app: "pocket-irish-dance", saved: new Date().toISOString(), data: S }, null, 2)], { type: "application/json" });
-          const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "irish-dance-backup-" + today() + ".json";
+          const text = JSON.stringify({ app: "pocket-irish-dance", saved: new Date().toISOString(), data: S }, null, 2);
+          if (N.saveFile) { N.saveFile("irish-dance-backup-" + today() + ".json", text).catch(() => toast("Couldn't save the backup")); return; }
+          const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = "irish-dance-backup-" + today() + ".json";
           document.body.appendChild(a); a.click(); a.remove();
         });
         document.getElementById("importFile").addEventListener("change", async (e) => {
@@ -1604,6 +1633,16 @@
     if (t.dataset.setOrg) { S.profile.org = t.dataset.setOrg; viewOrg = ""; screens.rules.f = null; screens.schools.st = null; screens.feis.st = null; save(); toast("Showing " + orgName(t.dataset.setOrg)); location.hash = "#/"; route(); return; }
     if (t.dataset.viewOrg !== undefined) { viewOrg = t.dataset.viewOrg; screens.schools.st = null; toast(viewOrg ? "Looking at " + orgName(viewOrg) : "Back to " + orgName(S.profile.org)); location.hash = "#/"; route(); return; }
     if (t.dataset.searchAll !== undefined) { screens.search.all = !!t.dataset.searchAll; rerender(); return; }
+    if (t.dataset.remind) {
+      const f = screens.feis.list && screens.feis.list[+t.dataset.remind]; if (!f) return;
+      const k = f.name + "|" + f.start;
+      if (S.reminders[k]) { N.cancelReminder(f); delete S.reminders[k]; save(); toast("Reminders off"); rerender(); return; }
+      N.remind(f).then((r) => {
+        if (r.ok) { S.reminders[k] = true; save(); N.haptic(); toast(r.count === 2 ? "We'll remind you a week before and the evening before" : "We'll remind you the evening before"); rerender(); }
+        else toast(r.denied ? "Turn on notifications for Pocket Irish Dance in your iPhone Settings" : "This feis is too soon for a reminder");
+      }).catch(() => toast("Couldn't set the reminder"));
+      return;
+    }
     if (t.dataset.feisOrg) { screens.feis.st.org = t.dataset.feisOrg; rerender(); return; }
     if (t.dataset.schoolOrg !== undefined) { screens.schools.st = Object.assign(screens.schools.st || {}, { org: t.dataset.schoolOrg }); route(); return; }
     if (t.dataset.ladder) { screens.levels.country = t.dataset.ladder; rerender(); return; }
@@ -1624,14 +1663,17 @@
     if (t.dataset.delResult) {
       if (!confirm("Delete this result?")) return;
       const r = S.results.find((x) => x.id === t.dataset.delResult);
-      S.results = S.results.filter((x) => x.id !== t.dataset.delResult); save(); toast("Deleted");
-      if (r) releasePhoto(r.photoId);
+      const at = S.results.indexOf(r);
+      S.results = S.results.filter((x) => x.id !== t.dataset.delResult); save();
+      if (r) undoToast("Result deleted", () => { S.results.splice(Math.max(at, 0), 0, r); save(); location.hash = "#/result/" + r.id; }, () => releasePhoto(r.photoId));
       location.hash = "#/dancer/" + (r ? r.dancerId : "");
       return;
     }
     if (t.dataset.delJournal) {
       if (!confirm("Delete this journal note?")) return;
-      S.journal = (S.journal || []).filter((x) => x.id !== t.dataset.delJournal); save(); toast("Deleted"); rerender();
+      const j = (S.journal || []).find((x) => x.id === t.dataset.delJournal); const at = (S.journal || []).indexOf(j);
+      S.journal = (S.journal || []).filter((x) => x.id !== t.dataset.delJournal); save(); rerender();
+      if (j) undoToast("Note deleted", () => { S.journal.splice(Math.max(at, 0), 0, j); save(); rerender(); });
       return;
     }
     if (t.dataset.delDancer) {
@@ -1697,7 +1739,7 @@
     }
   }
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && !N.isApp) {
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
@@ -1723,7 +1765,7 @@
     });
   }
 
-  const friendsApi = { ext, rerender, toast, esc, fmtDate, ordinal, danceById, levelById, save, S: () => S, canShare: false,
+  const friendsApi = { ext, rerender, toast, undoToast, esc, fmtDate, ordinal, danceById, levelById, save, S: () => S, canShare: false,
     shareRows, onSave: (f) => saveHooks.push(f), contactEmail: CONTACT_EMAIL };
   if (window.PID_FRIENDS) window.PID_FRIENDS(friendsApi);
   if (window.PID_SCHOOL) window.PID_SCHOOL(friendsApi); // school.js: schools, teachers and sharing scores
@@ -1732,6 +1774,20 @@
   if (window.PID_SHAMROCK) window.PID_SHAMROCK(friendsApi); // shamrock.js: Feed your shamrock practice log
   if (window.PID_AVATAR) window.PID_AVATAR(friendsApi); // avatar.js: cartoon dancer avatars and dress try-on
   if (window.PID_LIBRARY) window.PID_LIBRARY(friendsApi); // library.js: the official publication library
+
+  // In the iPhone app, reopen on the screen people were last on (Apple asks apps to pick up
+  // where people left off). Sign-in links, invites and test switches are never reopened.
+  const LAST = "pid.lastScreen";
+  if (N.isApp) {
+    try {
+      const last = localStorage.getItem(LAST);
+      if (!location.hash && last && last !== "#/") history.replaceState(null, "", last);
+    } catch (e) { /* ignore */ }
+    window.addEventListener("hashchange", () => {
+      const h = location.hash;
+      try { if (!/join|preview|access_token|code=/.test(h)) localStorage.setItem(LAST, h); } catch (e) { /* ignore */ }
+    });
+  }
 
   route();
 })();

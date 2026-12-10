@@ -210,7 +210,7 @@
           <div class="row between small rt-score"><span id="rtScore"></span><span id="rtCombo"></span></div>
         </div>
         <p class="small muted" style="text-align:center">🔊 Turn your sound up. On iPhone, check the silent switch is off.</p>
-        <p class="small muted" style="text-align:center;font-size:11px;opacity:.8">Accordion and piano sounds from the FluidR3 GM sound set by Frank Wen (CC BY 3.0). Tunes written for Pocket Irish Dance.</p>`,
+        <p class="small muted" style="text-align:center;font-size:0.647rem;opacity:.8">Accordion and piano sounds from the FluidR3 GM sound set by Frank Wen (CC BY 3.0). Tunes written for Pocket Irish Dance.</p>`,
         after: wire
       };
     }

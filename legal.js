@@ -9,7 +9,7 @@ window.PID_LEGAL = (function () {
     operator: "Pocket Irish Dance LLC",
     lawState: "Wyoming",
     email: "pocketirishdance@gmail.com",
-    updated: "2026-12-02"
+    updated: "2026-12-10"
   };
 
   const mail = `<a href="mailto:${L.email}">${L.email}</a>`;
@@ -91,6 +91,7 @@ window.PID_LEGAL = (function () {
         <li><strong>Resend</strong> sends the sign-in code emails, so it receives your email address. It also emails our team the details of each new teacher request, so we can check it, and sends marketplace emails (new message alerts, and reports and checks to our team).</li>
         <li><strong>GitHub Pages</strong> delivers the app's pages to your phone.</li>
         <li><strong>GoatCounter</strong> counts visits, as described above.</li>
+        <li><strong>Apple</strong> handles purchases in the iPhone app. Apple takes the payment; we never see your card or Apple ID details. The app only learns which extras you bought, and remembers that on your phone.</li>
       </ul>
       <p style="margin-bottom:0">Like any website, these providers may briefly record technical details such as your IP address and device type, to keep their services secure and working. We don't use these details to track you.</p>`)}
 
@@ -187,6 +188,9 @@ window.PID_LEGAL = (function () {
       <p><strong>Removing listings and accounts.</strong> We may remove listings, messages or reviews, hide a listing while we check a report, and stop anyone from using the marketplace, at any time. If you think we got it wrong, email ${mail} and we'll take another look.</p>
       <p><strong>If a sale leads to a claim against us.</strong> If someone makes a claim against ${L.operator} because of something you listed, sold, bought or said in the marketplace, or because you broke these terms, you agree to cover our reasonable costs and losses from that claim, including legal fees, as far as the law allows.</p>
       <p style="margin-bottom:0"><strong>Fees.</strong> Listing is free. Pocket Verified is optional and paid: we tell you the price before we start, and you only pay if you choose to. Paying gets our check, not a guaranteed badge: if we can't verify you, we'll explain why. If we ever add other fees, we'll tell you in the app before they start, and they won't apply to listings already up.</p>`)}
+
+    ${sec("Purchases in the iPhone app", `
+      <p style="margin:0">Some extras, like the Dress boutique and the Publication Library, are one-time purchases in the iPhone app. Apple takes the payment under its own terms, and there is no subscription. Refunds are handled by Apple at reportaproblem.apple.com. To get your extras on a new phone, sign in with the same Apple ID and tap Restore purchases in Settings. Deleting your Pocket account doesn't cancel or refund a purchase, because purchases belong to your Apple ID.</p>`)}
 
     ${sec("Notes about judges", `
       <p style="margin:0">Judge history and notes are private to your phone, to help you understand your own dancer's results. Please don't publish them or use them to target any judge.</p>`)}
