@@ -397,7 +397,7 @@
         <a class="btn ghost block" href="#/friends/account">Keep my account</a>`);
     }
 
-    // Dress photos live in file storage, which the database can't clear, so remove them first.
+    // Dress photos and photo IDs live in file storage, which the database can't clear, so remove them first.
     async function removeMyPhotos() {
       try {
         const b = sb.storage.from("dress-photos"), me = myId(), paths = [];
@@ -409,6 +409,13 @@
         }
         for (let i = 0; i < paths.length; i += 100) await b.remove(paths.slice(i, i + 100));
       } catch (e) { console.warn("photo clean-up", e); }
+      // A Pocket Verified photo ID, if one is still waiting for the team.
+      try {
+        const ids = sb.storage.from("verify-ids"), me = myId();
+        const got = await ids.list(me, { limit: 100 });
+        const paths = (got.data || []).filter((x) => x.id).map((x) => `${me}/${x.name}`);
+        if (paths.length) await ids.remove(paths);
+      } catch (e) { console.warn("ID clean-up", e); }
     }
 
     // ---------- routes ----------

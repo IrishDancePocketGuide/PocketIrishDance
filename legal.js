@@ -9,7 +9,7 @@ window.PID_LEGAL = (function () {
     operator: "Pocket Irish Dance LLC",
     lawState: "Wyoming",
     email: "pocketirishdance@gmail.com",
-    updated: "2026-12-10"
+    updated: "2026-12-11"
   };
 
   const mail = `<a href="mailto:${L.email}">${L.email}</a>`;
@@ -70,7 +70,7 @@ window.PID_LEGAL = (function () {
         <li>your listings and their photos. Photos are made smaller on your phone first, which also removes any location saved in them. Only signed-in people can see them.</li>
         <li>reviews buyers leave you, shown without the buyer's name</li>
       </ul>
-      <p><strong>Pocket Verified (optional).</strong> If you ask for it, you give us your dancer's name as it appears in feis results, competitor numbers and links to results, so our team can check them by hand. Only our team sees these. They are never shown to buyers.</p>
+      <p><strong>Pocket Verified (optional).</strong> If you ask for it, you give us your dancer's name as it appears in feis results, competitor numbers and links to results, your dancer's school (its name, city and country if it isn't already in the app), your dancer's teacher's name and, if you choose, their email or phone, and a photo of your own driver's licence or passport. Our team uses these to check by hand, including by contacting the teacher to ask whether your dancer takes class with them. We tell the teacher only your dancer's name and that you asked to be verified. Your photo ID is made smaller on your phone first, which also removes any location saved in it. It's kept in private storage that only you and our team can open, and we delete it as soon as we verify or decline your request (or when you delete your account, if that's sooner). Only our team sees any of this. It's never shown to buyers or other families.</p>
       <p><strong>Never shown to other families:</strong> your email address, your surname, your dancer's name, and your results.</p>
       <p style="margin-bottom:0"><strong>Reports.</strong> If someone reports a listing or conversation, our team can read that conversation to check it. Taking a listing down, or deleting your account, removes your listings, messages and reviews.</p>`)}
 
@@ -110,7 +110,7 @@ window.PID_LEGAL = (function () {
 
     ${sec("Deleting your account", `
       <p style="margin-top:0">You can delete your account yourself, inside the app, at any time: go to Settings › Your account and data › Delete my account, and type DELETE to confirm. You don't need to email us.</p>
-      <p>This deletes, straight away, your sign-in and email address, your display name, your place in Friends groups, the wins you shared and your cheers, scores shared with a teacher, any request to be a school's teacher, and your dress marketplace listings, photos, messages and reviews. A group you were alone in is deleted too. If you reported something, the report is kept without your name so our team can finish checking it, and school names you added stay in the school list.</p>
+      <p>This deletes, straight away, your sign-in and email address, your display name, your place in Friends groups, the wins you shared and your cheers, scores shared with a teacher, any request to be a school's teacher, and your dress marketplace listings, photos, messages and reviews, and your Pocket Verified request and photo ID. A group you were alone in is deleted too. If you reported something, the report is kept without your name so our team can finish checking it, and school names you added stay in the school list.</p>
       <p style="margin-bottom:0">Results saved on your phone stay there unless you also tick "Also erase everything saved on this phone", or use Settings › Erase everything on this phone. Our providers may keep copies in their backups and logs for a limited time before they are deleted.</p>`)}
 
     ${sec("How long we keep it", `
@@ -165,7 +165,7 @@ window.PID_LEGAL = (function () {
 
     ${sec("Dress marketplace", `
       <p style="margin-top:0"><strong>Pocket is a noticeboard, not a shop.</strong> We let families list dresses and costumes and talk to each other. We never own, hold, inspect or ship anything, and we don't take or hold payments. Any sale is a contract between the buyer and the seller only. We are not a party to it, and we aren't responsible for the dress, its description, its delivery, payment, refunds or returns.</p>
-      <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least one feis saved in the app). "Pocket Verified" is an optional, paid check: our team checked results from at least 2 feiseanna and confirmed the school by hand. Badges are about the person, not a promise about any dress or sale.</p>
+      <p><strong>Badges.</strong> "Dance family" means the seller met our checks to sell (a dancer at a school in our list, and results from at least one feis saved in the app). "Pocket Verified" is an optional, paid check: our team checked the seller's photo ID and results from at least 2 feiseanna by hand, and confirmed the dancer's school with their teacher. To ask for it, the photo ID must be your own, and the teacher must be your dancer's real teacher. We contact the teacher ourselves; we don't share your ID with them. Badges are about the person, not a promise about any dress or sale.</p>
       <p><strong>Families only, not businesses.</strong> The marketplace is for families selling their own dancers' things. To sell, you must be a parent or guardian aged 18 or over, selling as a private person, not as a business, shop or dressmaker. Have one account only, and don't pretend to be someone else.</p>
       <p>When you sell, you agree to:</p>
       <ul>
