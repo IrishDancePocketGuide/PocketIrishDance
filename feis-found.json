@@ -44,6 +44,18 @@
   },
   {
    "org": "clrg",
+   "name": "Panda Feis 2026",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "place": "Moscow, Russia",
+   "url": "https://www.rcceairishdance.com/event/panda-feis-2026/",
+   "syllabus": "https://www.rcceairishdance.com/wp-content/uploads/2026/11/Syllabus_PandaFeis2026-open.pdf",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
+  },
+  {
+   "org": "clrg",
    "name": "John & Maureen Kennelly Memorial Feis",
    "start": "2027-01-16",
    "end": "2027-01-17",
@@ -115,6 +127,18 @@
   },
   {
    "org": "clrg",
+   "name": "Dubai Open Feis",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "place": "Dubai, United Arab Emirates",
+   "url": "https://www.rcceairishdance.com/event/dubai-open-feis-4/",
+   "syllabus": "https://www.rcceairishdance.com/wp-content/uploads/2026/10/Dubai-Open-Feis-2027-Syllabus-V2.pdf",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
+  },
+  {
+   "org": "clrg",
    "name": "Van Eire Feis",
    "start": "2027-02-13",
    "end": "2027-02-14",
@@ -123,6 +147,31 @@
    "url": "https://www.wcidta.ca/feis-dates",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "org": "clrg",
+   "name": "Marlynes Feis",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "Mechelen, Belgium",
+   "url": "https://www.rcceairishdance.com/event/marlynes-feis/",
+   "syllabus": "https://www.rcceairishdance.com/wp-content/uploads/2026/10/Syllabus-Marlynes-feis-2027-timetable-14-10-2026-signed.pdf",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
+  },
+  {
+   "org": "clrg",
+   "name": "Bratislava Grade Exams",
+   "kind": "Grade exam",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "place": "Exnarova 2, Bratislava, Slovakia",
+   "host": "Avalon Academy of Irish Dance",
+   "url": "https://www.rcceairishdance.com/event/bratislava-grade-exams-2/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
   },
   {
    "org": "clrg",
@@ -143,6 +192,18 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Busto Feis",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": "Busto Arsizio, Italy",
+   "url": "https://www.rcceairishdance.com/event/busto-feis-4/",
+   "syllabus": "https://www.rcceairishdance.com/wp-content/uploads/2026/10/Syllabus-2027-iniziale-Busto-Feis-signed.pdf",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
   },
   {
    "org": "clrg",
@@ -218,6 +279,18 @@
   },
   {
    "org": "clrg",
+   "name": "Bratislava Easter Feis",
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "place": "Exnarova 2, Bratislava, Slovakia",
+   "host": "Avalon Academy of Irish Dance",
+   "url": "https://www.rcceairishdance.com/event/bratislava-easter-feis-5/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
+  },
+  {
+   "org": "clrg",
    "name": "Mattierin Spring Feis in the West",
    "start": "2027-04-24",
    "end": "2027-04-25",
@@ -246,6 +319,17 @@
    "url": "https://www.cofeis.org",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Sunshine Feis",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "place": "Ludwigsburg, Germany",
+   "url": "https://www.rcceairishdance.com/event/ludwigsburg-feis/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
   },
   {
    "org": "clrg",
@@ -316,6 +400,17 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "org": "clrg",
+   "name": "Milan Feis",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": "Milan, Italy",
+   "url": "https://www.rcceairishdance.com/event/milan-feis-3/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
   },
   {
    "org": "clrg",
@@ -413,6 +508,17 @@
   },
   {
    "org": "clrg",
+   "name": "Munich Feis 2027",
+   "start": "2027-06-19",
+   "end": "2027-06-20",
+   "place": "European School Munich, Elise-Aulinger-Straße 21, Munich, Germany",
+   "url": "https://www.rcceairishdance.com/event/munich-feis-2027/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
+  },
+  {
+   "org": "clrg",
    "name": "Mad Hatter Championships",
    "start": "2027-06-20",
    "end": "2027-06-20",
@@ -462,6 +568,17 @@
    "url": "https://www.idtac-er.com/regional-feiseanna",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "org": "clrg",
+   "name": "Ramstein Feis 2027",
+   "start": "2027-10-02",
+   "end": "2027-10-02",
+   "place": "Ramstein, Germany",
+   "url": "https://www.rcceairishdance.com/event/ramstein-feis-2027/",
+   "region": "Continental Europe & Asia",
+   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
+   "checked": "2026-12-11"
   },
   {
    "org": "clrg",

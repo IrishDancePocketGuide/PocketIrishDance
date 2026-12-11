@@ -46,7 +46,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "105"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "106"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -553,10 +553,12 @@
       <p class="small muted" style="margin:8px 4px 0" id="feisCount"></p>
       <div id="feisList">${cards || `<div class="empty"><div class="big">📅</div><p>No upcoming feiseanna listed here right now.</p></div>`}</div>
       <div class="empty" id="feisNone" hidden><div class="big">🔎</div><p>No feiseanna match your search.</p></div>
-      ${st.org === "clrg" || st.org === "all" ? `<div class="card" style="margin-top:14px"><h3>More CLRG feiseanna in North America</h3>
-        <p class="small muted" style="margin:0 0 8px">The national list above has the bigger events. Most local feiseanna are listed by your region:</p>
+      ${st.org === "clrg" || st.org === "all" ? `<div class="card" style="margin-top:14px"><h3>More CLRG feiseanna by region</h3>
+        <p class="small muted" style="margin:0 0 8px">In North America, the national list above has the bigger events. Most local feiseanna are listed by your region:</p>
         <div class="row wrap" style="gap:6px">${CLRG_REGION_CALENDARS.map(([n, u]) => `<a class="btn ghost sm" href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>
-        <p class="small muted" style="margin:8px 0 0">Outside North America, ask your teacher for your region's feis list.</p></div>` : ""}
+        <p class="small muted" style="margin:10px 0 6px">Continental Europe and Asia (CLRG, RCCEA): feiseanna and grade exams.</p>
+        <a class="btn ghost sm" href="https://www.rcceairishdance.com/rccea-event/" target="_blank" rel="noopener">RCCEA calendar ↗</a>
+        <p class="small muted" style="margin:8px 0 0">Anywhere else, ask your teacher for your region's feis list.</p></div>` : ""}
       <div class="card small" style="margin-top:14px"><strong>Where these come from</strong>
         <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">${srcs.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ↗</a>` : esc(s.name)}${s.problem ? ` <span class="muted">(couldn't be read on the last check, so these may be a little out of date)</span>` : ""}</li>`).join("")}</ul>
         <p class="muted" style="margin:6px 0 0">${checked ? `Last checked ${esc(checked)}. ` : ""}Always confirm dates, entry deadlines and fees on the official page before you register.</p></div>`,

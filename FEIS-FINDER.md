@@ -15,7 +15,8 @@ This file is the procedure for the weekly finder.
 - Read only public pages. Respect robots.txt. One visit per page, no logins, no forms.
 - Only add a feis when a page states its name **and** its date for an upcoming year. No guessing dates
   from last year's feis.
-- Only Irish dance feiseanna (not ceili nights, workshops, exams, shows or other dance styles).
+- Only Irish dance feiseanna (not ceili nights, workshops, shows or other dance styles). Grade exams are OK when an
+  official regional calendar lists them (RCCEA does): add them with `"kind": "Grade exam"`, which shows as a label.
 - Keep a link to the page where it was found (the school's feis page if there is one).
 - Shannon approves every batch before it goes into `feis-found.json` (unless she changes that).
 
@@ -32,6 +33,7 @@ Start with the CLRG regional calendars, which list most local school feiseanna i
 | New England | https://www.neidt.org/feiseanna |
 | Southern US | https://www.idtana-southernregion.com/calendar |
 | Western US | https://www.westernusregion.com/feiseanna |
+| Continental Europe & Asia (RCCEA) | https://www.rcceairishdance.com/rccea-event/ (also /grade-exams/; each event page has the venue and syllabus) |
 
 Then search the web for school-hosted feiseanna in the app's markets (US, Canada, UK, Ireland, Australia,
 Mexico, mainland Europe), for example `"feis" 2027 "Irish dance" <state or county>`,
