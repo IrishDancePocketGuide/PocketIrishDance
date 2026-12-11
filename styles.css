@@ -800,6 +800,7 @@ a.av-pro { text-decoration: none; color: inherit; }
 .home-install { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.824rem; font-weight: 600; color: var(--ink-2); padding: 12px; border: 1px dashed var(--line); border-radius: 999px; }
 .home-install svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; flex: none; }
 .home-install .btn { margin-left: 4px; }
+a.home-install { text-decoration: none; color: var(--ink); }
 @media (min-width: 640px) { .apps { grid-template-columns: repeat(6, 1fr); } }
 
 /* ---------- Library (library.js) ---------- */

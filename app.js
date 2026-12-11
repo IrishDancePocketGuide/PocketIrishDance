@@ -46,7 +46,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "102"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "103"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -391,7 +391,10 @@
         <a href="#/resources"><img class="app-img" src="icons/home/trusted.webp" alt="" width="192" height="192">Trusted</a>
       </nav>
 
-      ${standalone ? "" : `<div class="home-install">
+      ${standalone ? "" : /iphone|ipad|ipod/i.test(navigator.userAgent) ? `<a class="home-install" href="https://apps.apple.com/app/id6845641720">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span>Get the free iPhone app on the App Store</span>
+      </a>` : `<div class="home-install">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
         <span id="installHow">${/iphone|ipad|ipod/i.test(navigator.userAgent) ? "Share › Add to Home Screen" : "Menu › Install app"}</span>
         <button class="btn sm" id="installBtn" hidden>Install</button>
