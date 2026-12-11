@@ -53,12 +53,6 @@
     // The website (index.html).
     website: function () { count("website", "Website visit"); },
 
-    // The printed QR code (get/index.html). Sends only where the scan was sent: "app-store" or "web-app".
-    qrScan: function (to) {
-      if (to !== "app-store" && to !== "web-app") return;
-      count("qr-scan/" + to, to === "app-store" ? "QR scan: sent to the App Store" : "QR scan: sent to the web app", true);
-    },
-
     // The parent guide pages (guide/, made by scripts/build-guides.mjs). Sends only the page's fixed name.
     guide: function (slug, title) {
       if (!/^[a-z0-9-]{1,60}$/.test(slug)) return;
