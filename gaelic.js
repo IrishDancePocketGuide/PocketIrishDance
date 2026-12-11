@@ -25,7 +25,32 @@
     { ga: "máthair", say: "MAW-her", means: "Mother", note: "Every feis needs a busy máthair or two!" },
     { ga: "athair", say: "AH-her", means: "Father", note: "Often found carrying the wig bag." },
     { ga: "slán", say: "slawn", means: "Goodbye", note: "It comes from the word for safe, so it means go safely." },
-    { ga: "dia duit", say: "DEE-uh gwitch", means: "Hello", note: "It means God be with you. The reply is dia is muire duit." }
+    { ga: "dia duit", say: "DEE-uh gwitch", means: "Hello", note: "It means God be with you. The reply is dia is muire duit." },
+    // Everyday words and greetings (added update 104)
+    { ga: "cairdeas", say: "KAR-juss", means: "Friendship", note: "It comes from cara (friend). You'll see it on Irish friendship gifts." },
+    { ga: "deas", say: "jass", means: "Nice", note: "Gúna deas (GOO-nuh jass) means a nice dress." },
+    { ga: "maith", say: "mah", means: "Good", note: "You'll find it in lots of greetings, like maidin mhaith (good morning)." },
+    { ga: "maidin mhaith", say: "MAD-jin WAH", means: "Good morning", note: "People also say dia duit ar maidin, God be with you this morning." },
+    { ga: "tráthnóna maith", say: "TRAW-NO-nuh MAH", means: "Good evening", note: "Tráthnóna covers the afternoon and the evening, so it works for both." },
+    { ga: "oíche mhaith", say: "EE-huh WAH", means: "Good night", note: "Oíche means night. In the south of Ireland mhaith sounds more like vah." },
+    { ga: "go raibh maith agat", say: "guh rev mah AG-ut", means: "Thank you", note: "Word for word it means may you have good. Say it to a friend who lends you sock glue!" },
+    { ga: "le do thoil", say: "leh duh HULL", means: "Please", note: "Put it on the end of any ask, just like in English." },
+    { ga: "conas atá tú?", say: "KUN-us uh-TAW too", means: "How are you?", note: "In the west you'll also hear cén chaoi a bhfuil tú? (kayn khee uh will too)." },
+    { ga: "tá mé go maith", say: "taw may guh MAH", means: "I'm well", note: "The answer to conas atá tú? It means I am good." },
+    { ga: "maith thú", say: "mah HOO", means: "Well done", note: "The perfect thing to say when your dancer comes off stage." },
+    { ga: "go hiontach", say: "guh HUN-tuck", means: "Wonderful", note: "Use it for anything brilliant, like a recall or a new medal." },
+    { ga: "álainn", say: "AW-lin", means: "Beautiful", note: "Gúna álainn means a beautiful dress." },
+    { ga: "sásta", say: "SAWS-tuh", means: "Happy", note: "It means happy or pleased. Tá mé sásta means I'm happy." },
+    { ga: "Nollaig shona", say: "NUL-ig HUN-uh", means: "Happy Christmas", note: "Nollaig means Christmas. Add duit (ditch) to say it to one person." },
+    { ga: "lá breithe sona", say: "LAW BREH-huh SUN-uh", means: "Happy birthday", note: "Lá breithe means birthday, word for word day of birth." },
+    { ga: "slán abhaile", say: "slawn uh-WAL-yuh", means: "Safe home", note: "A lovely way to say goodbye after a long feis day." },
+    { ga: "ceart go leor", say: "kyart guh LYORE", means: "Okay", note: "It means all right or fine. Ceart means right." },
+    { ga: "craic", say: "crack", means: "Fun", note: "Good craic means a great time, like a fun céilí." },
+    { ga: "iníon", say: "in-EEN", means: "Daughter", note: "M'iníon (min-EEN) means my daughter." },
+    { ga: "mac", say: "mock", means: "Son", note: "That's where surnames like MacCarthy come from: son of Carthy." },
+    { ga: "deirfiúr", say: "DREH-foor", means: "Sister", note: "Dance sisters can feel like real ones!" },
+    { ga: "deartháir", say: "DRAW-her", means: "Brother", note: "Brothers dance too, and plenty are champions." },
+    { ga: "seanmháthair", say: "SHAN-waw-her", means: "Grandmother", note: "Sean means old, so it's old mother. Many say mamó (MAM-oh) for granny." }
   ];
   const KEY = "pid.gaelic";
 
