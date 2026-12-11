@@ -1,7 +1,7 @@
 /* Dress marketplace: families sell solo dresses and costumes to each other.
    Pocket is the noticeboard: it never holds a dress or the money. The sale is between the two families.
    Anyone signed in can browse. Only real dance families can sell (a dancer at a real school and results
-   from at least 1 feis). Pocket Verified is an extra, paid check by the team (2 feiseanna and the school). Buyers and sellers talk in the app, so emails and phone
+   from at least 1 feis). Pocket Verified is an extra, paid check by the team (photo ID, 2 feiseanna, and the school, checked with the teacher). Buyers and sellers talk in the app, so emails and phone
    numbers stay private. The rules are enforced in supabase/market.sql. */
 (function () {
   "use strict";
@@ -57,6 +57,7 @@
     const S = () => A.S();
     const myId = () => (acct.user() || {}).id;
     const BUCKET = "dress-photos";
+    const ID_BUCKET = "verify-ids";
 
     const M = {
       me: null, feed: null, listings: {}, mine: null, inbox: null, threads: {}, admin: null,
@@ -114,10 +115,17 @@
         fill();
       }).catch((e) => console.warn(e));
     }
+    // Photo IDs for Pocket Verified: a separate private bucket only the family and the team can open.
+    function hydrateIds() {
+      document.querySelectorAll("img[data-idpath]").forEach((i) => {
+        if (i.src) return;
+        sb.storage.from(ID_BUCKET).createSignedUrl(i.dataset.idpath, 600).then(({ data }) => { if (data && data.signedUrl) { i.src = data.signedUrl; i.closest("a") && (i.closest("a").href = data.signedUrl); } }).catch((e) => console.warn(e));
+      });
+    }
     const img = (path, cls, alt) => path ? `<img class="${cls || ""}" data-mpath="${esc(path)}" alt="${esc(alt || "")}" loading="lazy">` : `<span class="${cls || ""} mk-noimg">👗</span>`;
 
     // Phone photos are big and can hold the location. Re-drawing them makes them small and strips that.
-    async function shrink(file) {
+    async function shrink(file, max) {
       const bmp = await createImageBitmap(file).catch(() => null);
       let w, h, src;
       if (bmp) { w = bmp.width; h = bmp.height; src = bmp; }
@@ -125,7 +133,7 @@
         src = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
         w = src.naturalWidth; h = src.naturalHeight;
       }
-      const k = Math.min(1, 1600 / Math.max(w, h));
+      const k = Math.min(1, (max || 1600) / Math.max(w, h));
       const c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
       c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);
       return new Promise((res) => c.toBlob(res, "image/jpeg", 0.82));
@@ -187,7 +195,7 @@
         ${sellerBadges(s, true)}
         <details class="small" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">What the badges mean</summary>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6">
-            ${s.pocket_verified ? `<li><strong>Pocket Verified:</strong> a paid check where our team confirmed by hand this family's results from at least 2 feiseanna, and their dancer's place at ${esc(s.school)}.</li>` : ""}
+            ${s.pocket_verified ? `<li><strong>Pocket Verified:</strong> a paid check where our team confirmed by hand this parent's photo ID, this family's results from at least 2 feiseanna, and, with the teacher, their dancer's place at ${esc(s.school)}.</li>` : ""}
             <li><strong>Dance family:</strong> signed in, with a dancer at ${esc(s.school)}, and results from ${esc(s.feis_count)} ${s.feis_count === 1 ? "feis" : "feiseanna"} saved in Pocket.</li>
             ${s.school_verified ? `<li><strong>Teacher confirmed:</strong> the school's teacher, checked by our team, can see this family's dancer in Pocket.</li>` : ""}
             ${s.school_official ? `<li><strong>School on official list:</strong> the school is on its dance organization's public list.</li>` : ""}
@@ -699,11 +707,50 @@
     function pvCard() {
       const v = (M.me || {}).verification;
       if (v && v.status === "verified") return `<div class="card small"><strong>🛡️ You're Pocket Verified.</strong> The badge shows on all your listings.</div>`;
-      const line = !v ? "A paid check: our team checks your results from 2 feiseanna and confirms your school, and your listings get a badge buyers look for."
+      const line = !v ? "A paid check: our team checks your ID and your results from 2 feiseanna, and checks with your dancer's teacher. Your listings get a badge buyers look for."
         : v.status === "requested" ? "⏳ We're checking your details. We'll email you."
         : v.status === "needs_info" ? "✉️ We need a little more information. Tap to see what."
         : "We couldn't verify your details last time. Tap to see why, or try again.";
       return `<a class="card group-link mk-pvcard" href="#/market/verify"><strong>🛡️ Get Pocket Verified</strong><span class="small muted" style="display:block">${line}</span></a>`;
+    }
+
+    // Which school the dancer is with, and the teacher our team will check with by hand.
+    // If it isn't the school already in the app, the family types its name, city and country.
+    function verifySchool(v, ev) {
+      const sel = M.me.seller || {};
+      const app = sel.school ? { name: sel.school, town: sel.school_town, country: sel.school_country }
+        : ev && ev.dn && ev.dn.school ? { name: ev.dn.school.name, town: ev.dn.school.town } : null;
+      const other = !!(v && v.other_school) || !app;
+      const o = v || {};
+      return `<h3>Your dancer's school</h3>
+          <p class="small muted" style="margin-top:0">Before we verify, our team checks with your dancer's teacher ourselves. We only ask whether your dancer takes class with them.</p>
+          ${app ? `<label class="toggle top"><input type="radio" name="same" value="1" data-m="vsame" ${other ? "" : "checked"}> <span><strong>${esc(app.name)}</strong>${app.town ? `<span class="small muted" style="display:block">${esc([app.town, app.country].filter(Boolean).join(", "))}</span>` : ""}</span></label>
+          <label class="toggle top"><input type="radio" name="same" value="0" data-m="vsame" ${other ? "checked" : ""}> <span>A different school, or one that isn't in Pocket yet</span></label>` : `<input type="hidden" name="same" value="0">`}
+          <div id="mkOtherSchool" ${other ? "" : "hidden"}>
+            <label class="field"><span>School name</span><input name="sname" maxlength="80" ${other ? "required" : ""} value="${esc(o.other_school || "")}" placeholder="For example: Kavanagh Porter Academy"></label>
+            <div class="two">
+              <label class="field"><span>City or town</span><input name="stown" maxlength="60" ${other ? "required" : ""} value="${esc(o.other_town || "")}"></label>
+              <label class="field"><span>Country</span><input name="sctry" maxlength="40" list="mkCountries" ${other ? "required" : ""} value="${esc(o.other_country || "")}"></label>
+            </div>
+            <datalist id="mkCountries">${COUNTRIES.filter((c) => c !== "Other").map((c) => `<option value="${esc(c)}">`).join("")}</datalist>
+          </div>
+          <label class="field"><span>Teacher's name</span><input name="tname" maxlength="60" required value="${esc(o.teacher_name || "")}" placeholder="Your dancer's main teacher"></label>
+          <label class="field"><span>Teacher's email or phone (optional)</span><input name="tcontact" maxlength="120" value="${esc(o.teacher_contact || "")}"></label>
+          <p class="small muted" style="margin-top:-4px">Only our team sees these. If you leave the email or phone empty, we use the school's public contact details.</p>`;
+    }
+
+    // A photo of the seller's own driver's licence or passport. Only the team can open it, and the
+    // app deletes it once the team verifies or declines.
+    function verifyId(v) {
+      return `<h3>Your photo ID</h3>
+          <p class="small muted" style="margin-top:0">A clear photo of your own driver's licence or passport (the parent or guardian selling, not your dancer). Only our team sees it, and we delete it as soon as we've made our decision.</p>
+          <div id="mkIdWrap">${idBox(v)}</div>`;
+    }
+    function idBox(v) {
+      const kept = v && v.has_id && !M.vid;
+      return `<div class="mk-phs">${M.vid ? `<div class="mk-ph mk-idph"><img src="${esc(M.vid.url)}" alt="Your photo ID"><button type="button" class="mk-x" data-m="unid" aria-label="Remove photo">×</button></div>`
+            : `<label class="mk-ph mk-add mk-idph">🪪<span>${kept ? "Replace" : "Add"}</span><input type="file" accept="image/*" hidden data-m="addid"></label>`}</div>
+          ${kept ? `<p class="small" style="margin:6px 0 0">✓ We have the ID from your last request. Only add a new one if we asked.</p>` : ""}`;
     }
 
     function verify() {
@@ -712,7 +759,8 @@
       const v = M.me.verification || null;
       const what = `<div class="card small"><h3 style="margin-top:0">What we check</h3><ul style="margin:0;padding-left:18px;line-height:1.6">
           <li>Your dancer's results from at least 2 feiseanna, against the published results.</li>
-          <li>Your dancer's school, with the school itself.</li>
+          <li>Your photo ID (driver's licence or passport), so we know a real parent or guardian is selling.</li>
+          <li>Your dancer's school: we check with their teacher ourselves.</li>
           <li>Your details and listings, by hand.</li>
           <li>If anything's missing, we'll email you and ask.</li></ul>
         <p style="margin:8px 0 0" class="muted">The badge tells buyers a real person checked who you are. It isn't a promise about any dress or sale.</p></div>`;
@@ -737,7 +785,9 @@
             <strong class="small">${esc(x.feis)}</strong> <span class="small muted">${esc(fmtDate(x.date))}</span>
             <div class="two"><label class="field"><span>Competitor number</span><input name="num${i}" maxlength="10" value="${esc(x.number || "")}"></label>
             <label class="field"><span>Results link (optional)</span><input name="link${i}" type="url" maxlength="300" value="${esc(x.link || "")}" placeholder="https://"></label></div></div>`).join("")}
-          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: her teacher is ..., or she competed under a different surname">${esc(((v && v.note) || "").replace(/\s*\[Paid [^\]]*\]\s*$/, ""))}</textarea></label>
+          ${verifySchool(v, ev)}
+          ${verifyId(v)}
+          <label class="field"><span>Anything else that helps (optional)</span><textarea name="note" maxlength="1000" placeholder="For example: she competed under a different surname">${esc(((v && v.note) || "").replace(/\s*\[Paid [^\]]*\]\s*$/, ""))}</textarea></label>
           ${(() => {
             // iPhone app: a yearly Apple subscription, started when the request is first sent (pay.js).
             // Website: no checkout yet, so the team emails how to pay.
@@ -830,6 +880,7 @@
     }
 
     // ---------- the app team ----------
+    const PV_CHECKS = [["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["id", "Photo ID checked"], ["school", "Checked with the teacher"], ["review", "Full profile review done"]];
     function admin() {
       if (!M.admin) { loadThen("admin", loadAdmin()); return M.err ? errPage("Marketplace checks") : loading("Marketplace checks"); }
       const a = M.admin;
@@ -846,15 +897,20 @@
         ${(a.verifications || []).length ? a.verifications.map((v) => `<div class="card small">
           <strong>${esc(v.first_name)}</strong> · ${esc([v.region, v.country].join(", "))} · ${esc(v.email || "")}
           <dl class="facts"><dt>Dancer</dt><dd>${esc(v.dancer_name)}</dd>
-          <dt>School</dt><dd>${esc(v.school)}<div class="muted">${esc(v.school_town || "")} · ${esc(v.school_source || "")}</div>${v.school_website ? `<a href="${esc(v.school_website)}" target="_blank" rel="noopener">School website ↗</a>` : ""}</dd>
+          ${v.other_school ? `<dt>School now</dt><dd><strong>${esc(v.other_school)}</strong><div class="muted">${esc([v.other_town, v.other_country].filter(Boolean).join(", "))} · typed by the family, not in Pocket's list</div></dd>
+          <dt>School in Pocket</dt><dd>${esc(v.school)}<div class="muted">${esc([v.school_town, v.school_country].filter(Boolean).join(", "))}</div></dd>`
+          : `<dt>School</dt><dd>${esc(v.school)}<div class="muted">${esc([v.school_town, v.school_country].filter(Boolean).join(", "))} · ${esc(v.school_source || "")}</div>${v.school_website ? `<a href="${esc(v.school_website)}" target="_blank" rel="noopener">School website ↗</a>` : ""}${v.school_email ? `<div>School email: <a href="mailto:${esc(v.school_email)}">${esc(v.school_email)}</a></div>` : ""}${v.listed_teachers ? `<div class="muted">Teachers listed: ${esc(v.listed_teachers)}</div>` : ""}</dd>`}
+          <dt>Teacher</dt><dd>${v.teacher_name ? `<strong>${esc(v.teacher_name)}</strong>` : `<span class="muted">Not given</span>`}${v.teacher_contact ? `<div>${/@/.test(v.teacher_contact) ? `<a href="mailto:${esc(v.teacher_contact)}">${esc(v.teacher_contact)}</a>` : esc(v.teacher_contact)}</div>` : ""}
+            ${v.pocket_teacher && !v.other_school ? `<div class="muted">Teacher on Pocket for this school: ${esc(v.pocket_teacher.name)}${v.pocket_teacher.email ? ` · <a href="mailto:${esc(v.pocket_teacher.email)}">${esc(v.pocket_teacher.email)}</a>` : ""}</div>` : ""}</dd>
+          <dt>Photo ID</dt><dd>${v.id_path ? `<a target="_blank" rel="noopener" class="mk-idlink"><img class="mk-idimg" data-idpath="${esc(v.id_path)}" alt="Photo ID"></a><div class="muted">Check the name matches the account and it's the parent or guardian. Deleted when you verify or decline.</div>` : `<span class="muted">No ID yet</span>`}</dd>
           <dt>Feiseanna</dt><dd>${(v.items || []).map((x) => `${esc(x.feis)} (${esc(fmtDate(x.date))})${x.number ? " · #" + esc(x.number) : ""}${x.link && /^https?:\/\//.test(x.link) ? ` · <a href="${esc(x.link)}" target="_blank" rel="noopener">results ↗</a>` : ""}`).join("<br>")}</dd>
           ${v.note ? `<dt>Their note</dt><dd>${esc(v.note)}</dd>` : ""}
           ${v.team_note ? `<dt>You asked</dt><dd>${esc(v.team_note)}</dd>` : ""}</dl>
-          <p class="muted">Look up the dancer in each feis's published results (QuickFeis, iFeis, FeisWorx…).</p>
-          <div class="mk-checks">${[["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["school", "School confirmed"], ["review", "Full profile review done"]].map(([k, n]) => `<label class="toggle"><input type="checkbox" data-m="admcheck" data-id="${esc(v.user_id)}" data-k="${k}" ${(v.checks || {})[k] ? "checked" : ""}> <span>${n}</span></label>`).join("")}</div>
-          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-m="adm" data-what="verify" data-id="${esc(v.user_id)}" ${["paid", "results", "school", "review"].every((k) => (v.checks || {})[k]) ? "" : "disabled"}>Verify</button>
+          <p class="muted">Look up the dancer in each feis's published results (QuickFeis, iFeis, FeisWorx…), then contact the teacher yourself to ask if the dancer takes class with them. Nothing is sent to the teacher automatically.</p>
+          <div class="mk-checks">${PV_CHECKS.map(([k, n]) => `<label class="toggle"><input type="checkbox" data-m="admcheck" data-id="${esc(v.user_id)}" data-k="${k}" ${(v.checks || {})[k] ? "checked" : ""}> <span>${n}</span></label>`).join("")}</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-m="adm" data-what="verify" data-id="${esc(v.user_id)}" ${PV_CHECKS.every(([k]) => (v.checks || {})[k]) ? "" : "disabled"} data-idpath="${esc(v.id_path || "")}">Verify</button>
             <button class="btn sm ghost" data-m="adm" data-what="ask" data-id="${esc(v.user_id)}" data-ask="What do you need from them? (they'll get this by email)">Ask for more</button>
-            <button class="btn sm plain" data-m="adm" data-what="refuse" data-id="${esc(v.user_id)}" data-ask="Reason (they'll see this)">Decline</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`}
+            <button class="btn sm plain" data-m="adm" data-what="refuse" data-id="${esc(v.user_id)}" data-idpath="${esc(v.id_path || "")}" data-ask="Reason (they'll see this)">Decline</button></div></div>`).join("") : `<p class="muted">Nothing waiting.</p>`}
         <h2 style="margin-top:22px">Reports (${a.reports.length})</h2>
         ${a.reports.length ? a.reports.map((r) => `<div class="card small">
           <div class="row between"><strong>${esc(nameOf(REASONS, r.reason))}</strong><span class="muted">${esc(ago(r.created_at))}</span></div>
@@ -866,7 +922,7 @@
             ${r.seller_id ? `<button class="btn sm ghost" data-m="adm" data-what="ban" data-id="${esc(r.seller_id)}" data-confirm="Stop this seller selling and hide all their listings?">Ban seller</button>` : ""}
             <button class="btn sm plain" data-m="adm" data-what="close" data-id="${esc(r.id)}">Close report</button></div></div>`).join("") : `<p class="muted">No open reports.</p>`}
         <h2 style="margin-top:22px">Hidden listings (${a.hidden.length})</h2>
-        ${a.hidden.length ? a.hidden.map((h) => `<div class="card small row between"><span><a href="#/market/l/${esc(h.id)}">${esc(h.title)}</a><span class="muted" style="display:block">${esc(h.why || "")}</span></span><button class="btn sm ghost" data-m="adm" data-what="show" data-id="${esc(h.id)}">Show again</button></div>`).join("") : `<p class="muted">None.</p>`}`);
+        ${a.hidden.length ? a.hidden.map((h) => `<div class="card small row between"><span><a href="#/market/l/${esc(h.id)}">${esc(h.title)}</a><span class="muted" style="display:block">${esc(h.why || "")}</span></span><button class="btn sm ghost" data-m="adm" data-what="show" data-id="${esc(h.id)}">Show again</button></div>`).join("") : `<p class="muted">None.</p>`}`, hydrateIds);
     }
 
     // ---------- route ----------
@@ -915,6 +971,21 @@
         case "sort": M.sort = t.value; rerender(); break;
         case "max": M.maxPrice = t.value; rerender(); break;
         case "fitdancer": ls.set("pid.market.dancer", t.value); rerender(); break;
+        case "vsame": {
+          const f = t.closest("form"), box = document.getElementById("mkOtherSchool"), other = t.value === "0";
+          if (box) box.hidden = !other;
+          ["sname", "stown", "sctry"].forEach((k) => { if (f[k]) f[k].required = other; });
+          break;
+        }
+        case "addid": {
+          const file = t.files[0]; if (!file) break;
+          try {
+            const blob = await shrink(file, 2000);
+            M.vid = { blob, url: URL.createObjectURL(blob) };
+            const w = document.getElementById("mkIdWrap"); if (w) w.innerHTML = idBox((M.me || {}).verification);
+          } catch (err) { toast("Couldn't read that photo. Try another."); }
+          break;
+        }
         case "addphoto": case "addproof": {
           const f = t.closest("form"); readForm(f);
           const files = [...t.files].slice(0, t.dataset.m === "addproof" ? 1 : 8 - M.draft.photos.length);
@@ -936,6 +1007,7 @@
       const m = t.dataset.m;
       try {
         if (m === "retry") { M.err = ""; rerender(); }
+        else if (m === "unid") { M.vid = null; const w = document.getElementById("mkIdWrap"); if (w) w.innerHTML = idBox((M.me || {}).verification); }
         else if (m === "pv-manage") { if (window.PID_PAY) PID_PAY.manage(); }
         else if (m === "cat") { M.cat = t.dataset.c; rerender(); }
         else if (m === "unit") { const f = t.closest("form"); if (f && f.dataset.mform === "listing") readForm(f); ls.set("pid.market.unit", t.dataset.u); rerender(); }
@@ -970,6 +1042,11 @@
           let why = null;
           if (t.dataset.ask) { why = prompt(t.dataset.ask); if (why == null) return; }
           t.disabled = true;
+          // Verifying or declining: delete the photo ID first. We don't keep it after deciding.
+          if (t.dataset.idpath && (t.dataset.what === "verify" || t.dataset.what === "refuse")) {
+            const { error } = await sb.storage.from(ID_BUCKET).remove([t.dataset.idpath]);
+            if (error) throw error;
+          }
           await call(sb.rpc("market_admin", { what: t.dataset.what, target: t.dataset.id, why }));
           M.admin = null; M.feed = null; toast("Done"); rerender();
         }
@@ -1016,6 +1093,11 @@
             const i = r.dataset.i;
             return { feis: r.dataset.feis, date: r.dataset.date, number: f["num" + i].value.trim().slice(0, 10), link: f["link" + i].value.trim().slice(0, 300) };
           });
+          const v0 = (M.me || {}).verification;
+          if (!M.vid && !(v0 && v0.has_id)) { toast("Please add a photo of your driver's licence or passport"); if (btn) btn.disabled = false; return; }
+          const same = !f.same || f.same.value !== "0";
+          const school = { same, teacher: f.tname.value.trim(), contact: f.tcontact.value.trim() };
+          if (!same) Object.assign(school, { name: f.sname.value.trim(), town: f.stown.value.trim(), country: f.sctry.value.trim() });
           // In the iPhone app, pay for the check through Apple first (once). The team sees the
           // Apple transaction number in the note and ticks "paid" after checking it.
           let msg = f.note.value;
@@ -1024,7 +1106,21 @@
             if (!P.owns("verified") && !(await P.buy("verified", true))) { if (btn) btn.disabled = false; return; }
             msg = (msg ? msg + "\n\n" : "") + "[Paid " + P.price("verified") + " a year through Apple" + (P.txn("verified") ? ", transaction " + P.txn("verified") : "") + "]";
           }
-          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg }));
+          // The photo ID goes into its own private folder. Older ID photos are removed once the new one is saved.
+          if (M.vid) {
+            const path = `${myId()}/id-${uuid()}.jpg`;
+            const { error } = await sb.storage.from(ID_BUCKET).upload(path, M.vid.blob, { contentType: "image/jpeg", upsert: false });
+            if (error) throw error;
+            school.id = path;
+          }
+          await call(sb.rpc("market_request_verification", { dname: f.dname.value.trim(), items, msg, school }));
+          if (school.id) {
+            sb.storage.from(ID_BUCKET).list(myId(), { limit: 100 }).then(({ data }) => {
+              const old = (data || []).map((x) => `${myId()}/${x.name}`).filter((x) => x !== school.id);
+              if (old.length) sb.storage.from(ID_BUCKET).remove(old);
+            }).catch(() => {});
+          }
+          M.vid = null;
           await loadMe(); toast("Sent. We'll email you when it's checked."); rerender();
         } else if (kind === "send") {
           const msg = f.msg.value.trim(); if (!msg) return;
