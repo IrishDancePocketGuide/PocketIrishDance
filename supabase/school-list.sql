@@ -1191,3 +1191,82 @@ from (values
   ('Siamsa Rince Gaelach', 'Fredericton, New Brunswick', 'Canada', 'siamsairishdance.com', null, 'Sharon Stanford-Rutter, Meghan Callaghan, Dominique Doucet (founders)')
 ) as v(name, town, country, website, email, teachers)
 on conflict (lower(btrim(name)), lower(btrim(town))) do nothing;
+
+-- CLRG in Continental Europe and Asia: RCCEA (Regional Council of Irish dancing teachers for Continental Europe and Asia)
+-- "Find a teacher" list, rcceairishdance.com/teachers (all 4 pages, read Dec 11 2026; Shannon asked for it).
+-- One row per school; teachers of the same school are joined. Emails and phone numbers are not copied.
+-- Left out: 3 teachers with no school name, 1 listed as "TBA", and 3 schools already in the list for the same
+-- country (Aisling Keogh, Germany; McGahan Lees, Hong Kong and Poland). 68 schools.
+insert into public.schools (name, town, country, website, contact_email, listed_teachers, org, source)
+select v.name, v.town, v.country, v.website, v.email, v.teachers, 'clrg', 'RCCEA teacher list'
+from (values
+  ('A.S.D. IRIS Accademia Danze Irlandesi', 'Firenze, Arezzo', 'Italy', 'irisdanzeirlandesi.it', null, 'Cecilia Megali (TMRF)'),
+  ('Amadea Irish Dance Academy', 'Portugal', 'Portugal', null, null, 'Denise Elebert (BG)'),
+  ('An Daire Academy', 'Japan', 'Japan', 'andaireacademy.com', null, 'James Mueller (BG), Lauren Mueller (ADCRG)'),
+  ('Ardagh School of Irish Dance', 'Yokohama, Okinawa', 'Japan', 'ardaghschool.com', null, 'Tomoko Shirasawa (TCRG)'),
+  ('Avalon Academy', 'Bratislava, Presov, Kosice, Prague, Olomouc', 'Slovakia / Czech Republic', 'avalon-dance.com', null, 'Adriana Sturdikova (TCRG)'),
+  ('Barbara Dance Academy', 'Austria, Croatia, Hungary', 'Austria / Croatia / Hungary', 'bdainfo.com', null, 'Barbara Szenasi (TCRG)'),
+  ('Carey Academy', 'Samara, Togliatti and more', 'Russia & Kazakhstan', 'carey-academy.ru', null, 'Aleksei Smirnov (TCRG), Anton Avramenko (TCRG), Dmitry Leshchev (TMRF), Mariia Gladkova (TCRG)'),
+  ('Carey Academy Israel', 'Tel Aviv', 'Israel', 'careyacademy.co.il', null, 'Catriona Hale Bucke (ADCRG)'),
+  ('Celtica Irish Dance Spain', 'Spain', 'Spain', 'instagram.com/celticadanzairlandesa', null, 'Dominique Dure (TCRG)'),
+  ('Cunningham Academy', 'Austria, Bulgaria', 'Austria / Bulgaria', 'cunninghamacademy.at', null, 'Tanya Cunningham (ADCRG), Marion Andel (TCRG)'),
+  ('Dark Green School of Irish Dancing', 'Denmark', 'Denmark', 'darkgreen.dk', null, 'Benjamin Bethell (TCRG), Marianne Green (TCRG)'),
+  ('DeNogla Academy', 'Italy, Slovenia, Spain, Switzerland, Taiwan, UAE', 'Europe / Asia', 'denogla-academy.com', null, 'Alison Keane (TCRG)'),
+  ('DoDo Academy', 'Austria', 'Austria', 'dododance.at', null, 'Dorothe Vymetal (TCRG)'),
+  ('Eirean Dance Academy', 'Brussels, Brasschaat (Antwerp)', 'Belgium', 'irishdance.be', null, 'Nathan Baillieul (TCRG)'),
+  ('Fitz Academy of Irish Dance', 'Austria', 'Austria', 'fitzacademy.at', null, 'Manuela Fitz (TCRG), Melanie Fitz (TCRG)'),
+  ('Flandrach', 'Belgium', 'Belgium', 'flandrach.be', null, 'Linda Boone (TCRG)'),
+  ('Gabriell School', 'Hamburg, Greifswald, Wolfenbüttel, Ludwigsburg and more', 'Germany', 'gabriellschool.de', null, 'Robert Gabriell (TCRG)'),
+  ('Gall-Tír Academy', 'Czech Republic', 'Czech Republic', 'fb.com/galltiracademy', null, 'Gabriela Klášterková (TCRG), Jan Klášterka (TCRG)'),
+  ('Gens d’Ys', 'Milan, Busto Arsizio, Rome, Palermo', 'Italy', 'gensdys.it', null, 'Cristina Pini (ADCRG)'),
+  ('Graham Irish Dance', 'Sweden', 'Sweden', null, null, 'Scott Graham (ADCRG)'),
+  ('Halpin School of Irish Dance', 'Stuttgart', 'Germany', 'danceirish.de', null, 'Áine Halpin (TCRG)'),
+  ('Harrington', 'France', 'France', 'orlaharrington.com', null, 'Orla Harrington (ADCRG)'),
+  ('Hennigan Irish Dance', 'Joensuu', 'Finland', 'learntojig.co.uk', null, 'Mandy Hennigan (BG)'),
+  ('Horizon Dance Company', 'Croatia', 'Croatia', 'horizondancecompany.com', null, 'Katie Smith (TCRG)'),
+  ('inSpiral Dance Company', 'Prague, Brno, Bratislava, Helsinki, Tampere and more', 'Czechia / Slovakia / Finland / Germany', null, null, 'Tereza Bernardová (TCRG), Karoliina Hirvonen (TCRG)'),
+  ('Iridan Academy Russia', 'Moscow, Volgograd, Nizhny Novgorod, Samara and more', 'Russia & Kazakhstan', 'iridan.ru', null, 'Elena Kholkina (TCRG)'),
+  ('Irene School', 'Russia', 'Russia & Kazakhstan', 'irene-school.com', null, 'Irina Lebedeva (TCRG)'),
+  ('Irish Dance Arabia', 'Doha', 'Qatar', 'instagram.com/irishdancearabia', null, 'Tess McGovern (TCRG)'),
+  ('Irish Dance Studio Kempten', 'Kempten', 'Germany', 'steptanzwerkstatt.de', null, 'Madeleine Friesinger-Kostack (TCRG)'),
+  ('ISTA School Poland', 'Gdansk, Gliwice', 'Poland', 'istaschool.pl', null, 'Anna Tillak (ADCRG)'),
+  ('Jacko Dance', 'San Vittore Olona (MI)', 'Italy', 'cloverdanzeirlandesi.it', null, 'Anna Cislaghi (TCRG)'),
+  ('Joanne Doyle School', 'Aix-en-Provence, Nantes, Nice, Lyon (France); Luxembourg', 'France / Luxembourg', 'irishdance13.com', null, 'Joanne Doyle (TCRG)'),
+  ('Kilkenny Lundy School of Irish Dance', 'The Hague', 'Netherlands', 'kilkennyontap.nl', null, 'Laura Lundy (TCRG), Sean Kilkenny (TCRG)'),
+  ('Kristin Butke', 'Germany', 'Germany', null, null, 'Kristin Butke Zagorski (ADCRG)'),
+  ('Magill School of Irish Dance', 'Italy', 'Italy', null, null, 'Sonya Magill (ADCRG)'),
+  ('Marlynes Irish Dancers', 'Belgium', 'Belgium', 'marlynes.be', null, 'Annemie Thijs (TCRG), Lita De Wachter (TCRG)'),
+  ('McBride School of Irish Dance', 'Spain', 'Spain', 'mcbrideirishdancers.com', null, 'Eileen McBride-Parker (TCRG)'),
+  ('McGahan Lees', 'Czech Republic, Russia', 'Czech Republic / Russia', 'mcgahanlees.co.uk', null, 'Frances McGahan (BG), Niall Forrest (TCRG), Siobhan Forrest (TCRG)'),
+  ('Michael Donnellan School of Irish Dancing Germany', 'Braunschweig', 'Germany', 'rince-samhain.de', null, 'Michael Donnellan (ADCRG)'),
+  ('Nantes Irish Dancing Academy', 'Nantes', 'France', 'nantesirishdance.wordpress.com', null, 'Karine Lucon (TMRF)'),
+  ('Ni Chearra O Baolain', 'United Arab Emirates', 'United Arab Emirates', null, null, 'Daire Boylan (TCRG)'),
+  ('O Donnell Irish Dance', 'Dubai', 'United Arab Emirates', 'facebook.com/O-Donnell-School-of-Irish-Dance-Dubai-114810383212848', null, 'Niamh O Donnell (TCRG)'),
+  ('O’Connor-Barton', 'Dubai, Abu Dhabi', 'United Arab Emirates', 'oconnorbartonid.com', null, 'Kathryn O’Connor-Barton (ADCRG)'),
+  ('O’Kelly Irish Dance Academy', 'Weiz (Austria), Basel (Switzerland)', 'Austria / Switzerland', 'okelly-academy.at', null, 'Carmen Lisa Palensky (TCRG)'),
+  ('Rafter School of Irish Dancing', 'Vienna', 'Austria', 'irishdance.at', null, 'Joan Rafter (ADCRG), Lucia Rafter (TCRG), Melanie Habermayer-Holub (TCRG)'),
+  ('Rince Cara', 'Hildrizhausen', 'Germany', 'rincecara.de', null, 'Lilith Berner (TCRG)'),
+  ('Rince Ó Chroí', 'Munich', 'Germany', 'irishdancemunich.com', null, 'Eileen Tuite (TCRG), Ana Garcia Moheno (TCRG)'),
+  ('ROIS Dance School', 'Rome, Milan', 'Italy', 'rois.it', null, 'Martina Spagna (TCRG)'),
+  ('Ronan McCormack Oslo', 'Oslo', 'Norway', 'irishdance.no', null, 'Ronan McCormack (BG)'),
+  ('Rose Irish Dance School', 'Vlaardingen, Bergen op Zoom, Middelburg, Brasschaat', 'Netherlands / Belgium', 'iersedansschool.nl', null, 'Rosalie Wagenaar (ADCRG)'),
+  ('Scoil Rince Armirnen', 'Poland', 'Poland', 'taniec-irlandzki.wroclaw.pl', null, 'Malgorzata Stepien (TCRG)'),
+  ('Scoil Rince Céim Óir', 'Bratislava (Slovakia), Moscow (Russia)', 'Slovakia / Russia', 'ceimoir.com', null, 'Hilary Joyce Owens (BG)'),
+  ('Scoil Rince Clann O’Connell', 'Vienna', 'Austria', null, null, 'Eimear O’Connell (TCRG)'),
+  ('Scoil Rince Coiscéim', 'Czech Republic', 'Czech Republic', null, null, 'Kristián Fišl Lambert (TCRG)'),
+  ('Scoil Rince Taiwan', 'Taichung, Taipei', 'Taiwan', 'irishdance.com.tw', null, 'Daniel Lee (TCRG), Sarah-Jayne MacLaverty (ADCRG)'),
+  ('Sequana Academy of Irish Dance', 'Paris', 'France', 'sequana-academy.fr', null, 'Sarah Mills (TCRG), Lydie Carrara (TCRG)'),
+  ('Setanta', 'Poland', 'Poland', 'irishdance.pl', null, 'Malgorzata Gres-Cieslak (TCRG)'),
+  ('Sharkey', 'Hungary', 'Hungary', null, null, 'Anthony Sharkey (TCRG)'),
+  ('Sídhe Irish Dance Academy', 'Germany', 'Germany', null, null, 'Sandra Handschuh (TCRG)'),
+  ('Simply Dance – The School of Irish Dancing', 'Czech Republic', 'Czech Republic', 'simplydance.cz', null, 'Tereza Zemanová (TCRG)'),
+  ('SR Ceim Oir Russia', 'Moscow and Moscow region, Voronezh, Volgograd', 'Russia & Kazakhstan', 'ceilidh.ru', null, 'Anna Demchenko (TCRG)'),
+  ('STEYsha School of Irish Dance', 'Bucharest, Tulcea, Odessa, Irpin, Belgrade', 'Romania / Ukraine / Serbia', 'steysha-dansirlandez.ro', null, 'Mara Cernat (ADCRG)'),
+  ('Sweeney Irish Dance', 'Landstuhl', 'Germany', 'irishdancegermany.com', null, 'Mary Sweeney (ADCRG)'),
+  ('Taipei Irish Dance Academy', 'Taipei', 'Taiwan', 'facebook.com/tidapage', null, 'Yi-han Hsiao (ADCRG)'),
+  ('Taipei Irish Dance Association', 'Taipei', 'Taiwan', 'facebook.com/ronanmorganschool', null, 'Ronan Morgan (ADCRG)'),
+  ('Tara Dance Academy', 'Gallarate, Milan, Genoa, Rome', 'Italy', 'taraschool.it', null, 'Biagio Mineo (TMRF), Daniele Rigamonti (TMRF), Marcello Giunta (TMRF), Silvia Lombardi (TMRF), Esther Bromley (BG)'),
+  ('TJ Academy of Irish Dance', 'Prague, České Budějovice', 'Czech Republic', null, null, 'Tereza Macoszek Jindrová (TCRG)'),
+  ('YuiRince Academy of Irish Dance', 'Japan', 'Japan', null, null, 'Yuika Nakagawa (TCRG)')
+) as v(name, town, country, website, email, teachers)
+on conflict (lower(btrim(name)), lower(btrim(town))) do nothing;
