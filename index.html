@@ -10,6 +10,15 @@
       var h = location.hash, q = location.search;
       var installed = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
       if (installed || /^#\//.test(h) || /access_token|error_description/.test(h) || /[?&](code|token_hash)=/.test(q)) { window.PID_GOING_TO_APP = true; location.replace("app.html" + q + h); }
+      // Plain visits on an iPhone or iPad (the printed QR code, or the address typed in) go to the App Store.
+      // Visitors who arrive from a link (Google, Instagram, another page) still see the website.
+      // Add ?web to the address to see the website on an iPhone anyway.
+      if (!window.PID_GOING_TO_APP && !h && !q && !document.referrer) {
+        var ua = navigator.userAgent || "";
+        var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        var sent = false; try { sent = sessionStorage.getItem("pid.store") === "1"; sessionStorage.setItem("pid.store", "1"); } catch (e) {}
+        if (apple && !sent) { window.PID_GOING_TO_APP = true; location.replace("https://apps.apple.com/us/app/id6845641720"); }
+      }
       addEventListener("hashchange", function () { if (/^#\//.test(location.hash)) location.replace("app.html" + location.hash); });
     })();
   </script>
