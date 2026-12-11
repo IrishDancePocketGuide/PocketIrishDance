@@ -1190,7 +1190,7 @@ window.PID_DATA = {
       kind: "Magazines & news",
       url: "https://irishdancing.com/",
       logo: "https://irishdancing.com/images/idm_forrest_green_logo_colored_letters.png",
-      blurb: "The long-running magazine for Irish dancers, teachers and dance families. For more than 25 years it has covered championships, results, dancer stories and advice, in print and online.",
+      blurb: "The long-running magazine for Irish dancers, teachers and dance families. For more than 25 years it has covered championships, results, dancer stories and advice, in print and online. Its school directory lists Irish dance schools around the world, by region.",
       links: [
         { t: "Read the magazine", u: "https://irishdancing.com/shop/magazine-shop/irish-dancing-magazine" },
         { t: "Find a dance school", u: "https://irishdancing.com/resources/dance-schools" }
