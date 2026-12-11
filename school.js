@@ -49,6 +49,44 @@
     const mailto = (subject, body) => `mailto:${A.contactEmail}?subject=${encodeURIComponent("Pocket Irish Dance: " + subject)}&body=${encodeURIComponent(body || "")}`;
     const where = (sc) => [sc.town, sc.country].filter(Boolean).join(", ");
 
+    const signedIn = () => !!(sb && acct.user() && acct.profile());
+    // Search words can be in any order and spread over the name and the place ("trinity chicago").
+    const words = (q) => q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w.length > 1 || /\d/.test(w));
+    // Schools with every word come first. Many US schools are listed by region, not town, so a search like
+    // "trinity chicago" still shows schools whose name has one of the words, after the full matches.
+    function rank(list, ws) {
+      const noise = ["irish", "dance", "dancing", "school", "academy", "of", "the", "and"];
+      return list.map((sc) => {
+        const hay = words([sc.name, sc.town, sc.country, orgName(sc.org)].join(" ")).join(" ");
+        const nameHay = words(sc.name).join(" ");
+        const all = ws.every((w) => hay.includes(w));
+        const named = ws.filter((w) => !noise.includes(w) && nameHay.includes(w)).length;
+        return { sc, score: all ? 1000 + named : named };
+      }).filter((x) => x.score > 0).sort((x, y) => y.score - x.score).slice(0, 30).map((x) => x.sc);
+    }
+    // The built-in list (school-list.js) works without an account or a connection.
+    function searchList(q) {
+      const ws = words(q); if (!ws.length) return [];
+      return rank((window.PID_SCHOOL_LIST || []).map(([name, town, country, org]) => ({ id: "", name, town, country, org })), ws);
+    }
+    async function searchServer(q) {
+      const ws = words(q); if (!ws.length) return [];
+      // The server matches one piece of text, so ask for each word and put the answers together.
+      const res = await Promise.all(ws.slice(0, 4).map((w) => sb.rpc("find_schools", { q: w })));
+      const byId = {};
+      res.forEach(({ data, error }) => { if (error) throw error; data.forEach((sc) => { T.schools[sc.id] = sc; byId[sc.id] = sc; }); });
+      return rank(Object.values(byId), ws);
+    }
+    // A school picked before signing in has no id yet: find it in the database (or add it) once signed in.
+    async function linkSchool(dn) {
+      const ls = dn.school;
+      const { data, error } = await sb.rpc("add_school", { school_name: ls.name, school_org: ls.org || "other", school_town: ls.town || "Not sure", school_country: ls.country || "Other", school_website: ls.website || "" });
+      if (error) throw error;
+      const sc = await getSchool(data.id, true);
+      dn.school = { id: sc.id, name: sc.name, town: sc.town };
+      A.save();
+    }
+
     async function getSchool(id, force) {
       if (T.schools[id] && !force) return T.schools[id];
       const { data, error } = await sb.rpc("get_school", { sid: id });
@@ -125,7 +163,6 @@
 
     // ---------- the card on each dancer's Scores page ----------
     ext.schoolCard = (dn) => {
-      if (!acct.ready) return "";
       const sc = dn.school, sh = shares()[dn.id], note = notices()[dn.id];
       const line = sh ? `✓ Sharing ${esc(dn.name)}'s results with ${esc(sh.teacher || "the teacher")}`
         : sc ? "Not shared with the teacher" : `Add ${esc(dn.name)}'s school. You can choose to share results with the teacher.`;
@@ -138,13 +175,13 @@
       const list = T.found;
       return `
         <form class="card" data-sform="search" data-mode="${mode}">
-          <label class="field"><span>School name or town</span><input name="q" value="${esc(T.q)}" placeholder="For example: Trinity, Chicago or Mid America" required minlength="2" autocomplete="off"></label>
+          <label class="field"><span>School name or town</span><input name="q" type="search" value="${esc(T.q)}" placeholder="For example: Trinity, Chicago or Mid America" required minlength="2" autocomplete="off" enterkeyhint="search"></label>
           <button class="btn block">Search</button>
         </form>
-        ${list ? (list.length ? list.map((sc) => `<button class="card" data-s="pick" data-mode="${mode}" data-id="${esc(sc.id)}" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit">
+        ${list ? (list.length ? list.map((sc, i) => `<button class="card" data-s="pick" data-mode="${mode}" data-i="${i}" style="display:block;width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit">
             <strong>${esc(sc.name)}</strong>
             <span class="small muted" style="display:block">${esc([where(sc), orgName(sc.org)].filter(Boolean).join(" · "))}</span>
-            <span class="small" style="display:block;margin-top:2px">${sc.teacher_name ? "🎓 Teacher: " + esc(sc.teacher_name) : '<span class="muted">Teacher hasn\'t joined yet</span>'}</span>
+            ${sc.id ? `<span class="small" style="display:block;margin-top:2px">${sc.teacher_name ? "🎓 Teacher: " + esc(sc.teacher_name) : '<span class="muted">Teacher hasn\'t joined yet</span>'}</span>` : ""}
           </button>`).join("") : `<p class="muted center">No schools matched "${esc(T.q)}".</p>`) : ""}
         ${T.adding ? addSchoolForm(mode) : `<button class="btn plain block" data-s="adding">My school isn't listed</button>`}
         ${back ? `<button class="btn plain block" data-s="cancel-pick">Cancel</button>` : ""}`;
@@ -168,17 +205,34 @@
       const st = S();
       const dn = st.dancers.find((d) => d.id === parts[1]);
       if (!dn) return page("School", `<div class="empty">That dancer isn't on this phone.</div>`);
-      const g = acct.need("School", { title: "School", html: `<div class="hero"><h2>${esc(dn.name)}'s school</h2><p>Pick ${esc(dn.name)}'s school, and if you like, share results with the teacher.</p></div>
-        <div class="card"><ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
-          <li>Sharing is off until you agree to it.</li>
-          <li>Only the school's teacher, checked by us, can see what you share.</li>
-          <li>You can stop sharing at any time, and everything shared is deleted.</li>
-        </ul></div>` });
-      if (g) return g;
+      // Picking a school doesn't need an account. Only sharing results with the teacher does.
       if (!dn.school || parts[2] === "pick") {
         return page("Choose a school", `<h2 style="margin-top:0">Which school does ${esc(dn.name)} dance with?</h2>${pickerHtml("dancer:" + dn.id, !!dn.school)}`,
           () => { const i = document.querySelector('[data-sform="search"] input'); if (i && !T.found) i.focus(); });
       }
+      if (!dn.school.id) {
+        // Picked or typed on this phone. Sharing with the teacher needs an account, so ask only when the parent wants it.
+        if (parts[2] === "share" || signedIn()) {
+          const g = acct.need("School", { title: "School", html: `<div class="hero"><h2>Share with ${esc(dn.name)}'s teacher</h2><p>To share results with the teacher, sign in first. Picking a school doesn't need an account.</p></div>` });
+          if (g) return g;
+          if (!T.linking) { T.linking = true; T.err = ""; linkSchool(dn).then(() => { T.linking = false; rerender(); }, (err) => { T.linking = false; T.err = "Couldn't reach the school list. Check your connection and try again."; acct.fail(err); rerender(); }); }
+          return T.err ? page("School", `<div class="banner">${esc(T.err)}</div>`) : loading("School");
+        }
+        const ls = dn.school;
+        return page("School", `<div class="card"><h2 style="margin:0">${esc(ls.name)}</h2><p class="small muted" style="margin:2px 0 0">${esc([where(ls), orgName(ls.org)].filter(Boolean).join(" · "))}</p></div>
+          <div class="card"><h3 style="margin-top:0">Share results with the teacher? (optional)</h3>
+            <p class="small" style="margin-top:0">If ${esc(ls.name)}'s teacher has joined the app, you can choose to share ${esc(dn.name)}'s results with them. This needs a free account, so we'll ask you to sign in with your email.</p>
+            <a class="btn ghost block" href="#/school/${esc(dn.id)}/share">See if the teacher has joined</a></div>
+          <button class="btn plain block" data-s="change" data-dancer="${esc(dn.id)}" style="margin-top:10px">Change school</button>`);
+      }
+      const g = acct.need("School", { title: "School", html: `<div class="hero"><h2>${esc(dn.name)}'s school</h2><p>${esc(dn.school.name)}. Sign in to see if the teacher has joined, and if you like, share results with them.</p></div>
+        <div class="card"><ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
+          <li>Sharing is off until you agree to it.</li>
+          <li>Only the school's teacher, checked by us, can see what you share.</li>
+          <li>You can stop sharing at any time, and everything shared is deleted.</li>
+        </ul></div>
+        <button class="btn plain block" data-s="change" data-dancer="${esc(dn.id)}" style="margin-top:10px">Change school</button>` });
+      if (g) return g;
       const sc = T.schools[dn.school.id];
       if (!sc) { loadThen(getSchool(dn.school.id)); return T.err ? page("School", `<div class="banner">${esc(T.err)}</div>`) : loading("School"); }
       const sh = shares()[dn.id];
@@ -415,20 +469,24 @@
 
     // ---------- forms ----------
     document.addEventListener("submit", async (e) => {
-      const f = e.target.closest("[data-sform]"); if (!f || !sb) return;
+      const f = e.target.closest("[data-sform]"); if (!f) return;
+      if (!sb && !["search", "addschool"].includes(f.dataset.sform)) return;
       e.preventDefault();
       const btn = f.querySelector("button:not([type=button])"); if (btn) btn.disabled = true;
       try {
         switch (f.dataset.sform) {
           case "search": {
             T.q = f.q.value.trim();
-            const { data, error } = await sb.rpc("find_schools", { q: T.q });
-            if (error) throw error;
-            T.found = data; data.forEach((sc) => { T.schools[sc.id] = sc; });
+            T.found = signedIn() ? await searchServer(T.q) : searchList(T.q);
             rerender(); break;
           }
           case "addschool": {
             const name = f.name.value.trim();
+            if (!signedIn() && f.dataset.mode !== "teach") {
+              T.adding = false; T.found = null;
+              picked(f.dataset.mode, { id: "", name, org: f.org.value, town: f.town.value.trim(), country: f.country.value, website: f.website.value.trim() });
+              break;
+            }
             const { data, error } = await sb.rpc("add_school", { school_name: name, school_org: f.org.value, school_town: f.town.value.trim(), school_country: f.country.value, school_website: f.website.value.trim() });
             if (error) throw error;
             T.adding = false; T.found = null;
@@ -460,7 +518,8 @@
       if (mode === "teach") { location.hash = "#/teach/claim/" + sc.id; return; }
       const did = mode.split(":")[1];
       const dn = S().dancers.find((d) => d.id === did); if (!dn) return;
-      dn.school = { id: sc.id, name: sc.name, town: sc.town };
+      dn.school = sc.id ? { id: sc.id, name: sc.name, town: sc.town }
+        : { id: "", name: sc.name, town: sc.town, country: sc.country, org: sc.org, website: sc.website || "" };
       A.save(); toast("Saved");
       if (location.hash === "#/school/" + did) rerender(); else location.hash = "#/school/" + did;
     }
@@ -474,10 +533,11 @@
 
     // ---------- buttons ----------
     document.addEventListener("click", async (e) => {
-      const t = e.target.closest("[data-s]"); if (!t || !sb) return;
+      const t = e.target.closest("[data-s]"); if (!t) return;
+      if (!sb && !["pick", "adding", "cancel-pick", "change"].includes(t.dataset.s)) return;
       try {
         switch (t.dataset.s) {
-          case "pick": { const sc = T.schools[t.dataset.id]; if (sc) picked(t.dataset.mode, sc); break; }
+          case "pick": { const sc = (T.found || [])[Number(t.dataset.i)]; if (sc) picked(t.dataset.mode, sc); break; }
           case "adding": T.adding = true; rerender(); break;
           case "cancel-pick": T.found = null; T.adding = false; history.back(); break;
           case "change": {
