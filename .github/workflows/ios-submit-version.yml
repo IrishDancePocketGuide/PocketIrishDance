@@ -1,0 +1,32 @@
+# Makes a new App Store version, attaches the uploaded build, sets "What's new" and sends it to App Review.
+# Run it from GitHub > Actions > "iPhone app - submit new version" > Run workflow, after "send to Apple" has uploaded the build.
+name: iPhone app - submit new version
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: "Version (for example 1.0.1)", required: true }
+      build: { description: "Build number (the run number of 'send to Apple')", required: true }
+      whats_new: { description: "What's new text", required: true }
+      submit: { description: "Send to App Review? (yes/no)", required: true, default: "no" }
+  push:
+    branches: [claude/project-thread-ku8dhh]
+    paths: [scripts/asc-submit-version.py, .github/workflows/ios-submit-version.yml]
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/asc-submit-version.py
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          VERSION: ${{ inputs.version || '1.0.1' }}
+          BUILD: ${{ inputs.build || '5' }}
+          SUBMIT: ${{ inputs.submit || 'no' }}
+          WHATS_NEW: ${{ inputs.whats_new || '• Pick your dancer''s school without signing in
+            • 35 more everyday Irish words and glossary terms
+            • Pocket Verified requests now include a teacher check
+            • RCCEA (Continental Europe & Asia) feiseanna and schools
+            • Small fixes and wording updates' }}
