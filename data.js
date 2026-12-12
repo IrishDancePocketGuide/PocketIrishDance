@@ -128,7 +128,7 @@ window.PID_DATA = {
     {
       org: "clrg", id: "novice", order: 3, name: "Novice",
       danced: "All the main dances, plus a traditional set at some feiseanna",
-      moveUp: "Place 1st or 2nd in a dance",
+      moveUp: "Place 1st or 2nd in a dance (the general rule). Some regions are stricter: in Mid-America it takes a 1st",
       moveUpPlace: 2, perDance: true,
       parents: "Solo dress and wig rules start to matter"
     },
@@ -327,7 +327,10 @@ window.PID_DATA = {
   clrgLadders: [
     {
       id: "na", region: "North America", tab: "N. America", regions: ["United States", "Canada", "Mexico"],
-      intro: "CLRG in North America (the level names used at North American feiseanna)."
+      intro: "CLRG in North America (the level names used at North American feiseanna).",
+      // Mid-America rule read Dec 12 2026 from the "Mid-America Regional Dancing Competition Rules"
+      // in 2026 Mid-America feis syllabi (Kansas City Feis, St. Louis Winter Feis on feisworx.com).
+      note: "The moving-up rules below are the general CLRG rules for North America. Each US region sets its own rules, and they can be stricter. For example, in the Mid-America Region only a 1st place moves a dancer up from Novice, and a result only counts with 5 or more dancers in the competition. Your feis syllabus lists your region's rules, or ask your teacher."
     },
     {
       id: "gb", region: "Great Britain", tab: "Britain", regions: ["Great Britain"],
@@ -599,7 +602,10 @@ window.PID_DATA = {
       a: "By placing 1st, 2nd or 3rd in a dance. Again, this is one dance at a time." },
     { orgId: "clrg", topic: "Moving up", draft: true, levels: ["novice"], regions: ["United States", "Canada", "Mexico"], org: "IDTANA",
       q: "How does my dancer move up from Novice?",
-      a: "By placing 1st or 2nd in a dance, one dance at a time." },
+      a: "By placing 1st or 2nd in a dance, one dance at a time. That's the general rule, but each US region sets its own. In the Mid-America Region, for example, only a 1st place moves a dancer up from Novice. Check your feis syllabus or ask your teacher." },
+    { orgId: "clrg", topic: "Moving up", draft: true, levels: [], regions: ["United States", "Canada", "Mexico"], org: "IDTANA regional",
+      q: "Are the moving-up rules the same in every region?",
+      a: "No. The placings in this app are the general CLRG rules for North America. Each US region sets its own moving-up rules, and every feis prints them in its syllabus. For example, the Mid-America Region needs a 1st place to move up from Novice (not 1st or 2nd), only counts results with 5 or more dancers in the competition, and moves Beginner 1 dancers up by their second year of dancing. The Southern Region needs 3 Preliminary Championship wins to move up to Open. If your region's syllabus says something different from the app, the syllabus wins." },
     { orgId: "clrg", topic: "Moving up", draft: true, levels: ["pw"], regions: ["United States", "Canada", "Mexico"], org: "IDTANA",
       q: "How does my dancer move up from Open Prizewinner?",
       a: "By winning 1st place in a dance. Once a dancer has moved up in enough dances, they can start dancing Preliminary Championship." },

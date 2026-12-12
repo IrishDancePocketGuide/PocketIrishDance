@@ -46,7 +46,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "107"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "108"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -644,6 +644,7 @@
       <div class="pill-tabs" role="tablist" aria-label="Country">${ladders.map((c) => `<button data-ladder="${c.id}" class="${c === lad ? "on" : ""}" role="tab" aria-selected="${c === lad}">${esc(c.tab || c.region)}</button>`).join("")}</div>
       <p class="muted" style="margin-top:10px">${esc(lad.intro)} At the lower levels a dancer moves up <strong>one dance at a time</strong>, so they can be at different levels in different dances.</p>
       ${lad.warn ? `<div class="note">${esc(lad.warn)}</div>` : ""}
+      ${lad.note ? `<div class="note">${esc(lad.note)}</div>` : ""}
       <article class="card">
         <h3>What are “grades”?</h3>
         <p style="margin:6px 0 0">“Grades” (or <strong>grade competitions</strong>) is the name for all the levels below championship: ${esc(clrgList.filter((l) => l.perDance).map((l) => l.name).join(", ").replace(/, ([^,]*)$/, " and $1"))}. In grades, each dance is a separate competition with one judge, and your dancer moves up one dance at a time.</p>
@@ -925,7 +926,7 @@
     return {
       title: dn.name, tab: "scores", back: S.dancers.length > 1,
       html: `
-      ${sugg.map((s) => `<div class="banner"><span>🎉 ${esc(ordinal(s.r.place))} in ${esc(s.dance.name)} at ${esc(s.from.name)}. That usually means moving up to <strong>${esc(s.to.name)}</strong> in ${esc(s.dance.name)}.</span>
+      ${sugg.map((s) => `<div class="banner"><span>🎉 ${esc(ordinal(s.r.place))} in ${esc(s.dance.name)} at ${esc(s.from.name)}. That usually means moving up to <strong>${esc(s.to.name)}</strong> in ${esc(s.dance.name)}. Regions differ, so check your feis syllabus.</span>
         <button class="btn sm" data-moveup="${s.r.id}">Move up</button><button class="btn plain sm" data-dismiss="${s.r.id}" aria-label="Not yet">✕</button></div>`).join("")}
       <nav class="kid-switch" aria-label="Your dancers">${S.dancers.map((d) => `<a href="#/dancer/${d.id}" class="${d.id === dn.id ? "on" : ""}" ${d.id === dn.id ? 'aria-current="page"' : ""}>${esc(d.name)}</a>`).join("")}<a href="#/dancer/new" class="add">＋ ${S.dancers.length > 1 ? "Add child" : "Add another child"}</a></nav>
       <div class="row" style="gap:8px">
