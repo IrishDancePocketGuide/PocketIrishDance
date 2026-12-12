@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-11T22:33:00.702Z",
+ "checked": "2026-12-12T09:37:32.160Z",
  "sources": [
   {
    "id": "wida",
    "org": "wida",
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
-   "count": 41,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "count": 47,
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 130,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 9,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 56,
-   "lastGood": "2026-12-11T22:33:00.702Z",
+   "lastGood": "2026-12-12T09:37:32.160Z",
    "problem": ""
   }
  ],
@@ -2614,6 +2614,15 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA British Open Championships (Oireachtas)",
+   "start": "2027-10-16",
+   "end": "2027-10-17",
+   "place": "Redcar, England",
+   "url": "https://www.irish.dance/competitions-list/2027/10/16/wida-british-open-championships-oireachtas"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Feili an Chladaigh",
@@ -2659,6 +2668,15 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Scottish Open Championships (Oireachtas)",
+   "start": "2027-10-30",
+   "end": "2027-10-31",
+   "place": "Livingston, Scotland",
+   "url": "https://www.irish.dance/competitions-list/2027/10/30/wida-scottish-open-championships-oireachtas"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Carolina Southern Classic Feis",
@@ -2701,6 +2719,24 @@
    "kind": "Open",
    "organiser": "Emily Kirwan",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Eastern European Championships (Oireachtas)",
+   "start": "2027-11-06",
+   "end": "2027-11-07",
+   "place": "St Petersburg, Russia",
+   "url": "https://www.irish.dance/competitions-list/2027/11/6/wida-eastern-european-championships-oireachtas"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Western European Championships (Oireachtas)",
+   "start": "2027-11-06",
+   "end": "2027-11-07",
+   "place": "Böblingen, Germany",
+   "url": "https://www.irish.dance/competitions-list/2027/11/6/wida-western-european-championships-oireachtas"
   },
   {
    "source": "comhdhail",
@@ -2756,6 +2792,15 @@
    "kind": "Provincial",
    "organiser": "Jacqueline Sabo",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Irish Open Championships (Oireachtas)",
+   "start": "2027-11-20",
+   "end": "2027-11-21",
+   "place": "Ballinasloe, Ireland",
+   "url": "https://www.irish.dance/competitions-list/2027/11/20/wida-irish-open-championships-oireachtas"
   },
   {
    "source": "comhdhail",
@@ -2822,6 +2867,15 @@
    "kind": "Confined",
    "organiser": "Carrie McKenna",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Siberian Open Championships (Oireachtas)",
+   "start": "2027-11-27",
+   "end": "2027-11-28",
+   "place": "Krasnoyarsk, Russia",
+   "url": "https://www.irish.dance/competitions-list/2027/11/27/wida-siberian-open-championships-oireachtas"
   },
   {
    "source": "comhdhail",
