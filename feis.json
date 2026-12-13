@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T04:29:33.184Z",
+ "checked": "2026-12-13T21:41:02.774Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 46,
-   "lastGood": "2026-12-13T04:29:33.184Z",
+   "lastGood": "2026-12-13T21:41:02.774Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 130,
-   "lastGood": "2026-12-13T04:29:33.184Z",
+   "lastGood": "2026-12-13T21:41:02.774Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-13T04:29:33.184Z",
+   "lastGood": "2026-12-13T21:41:02.774Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 7,
-   "lastGood": "2026-12-13T04:29:33.184Z",
+   "lastGood": "2026-12-13T21:41:02.774Z",
    "problem": ""
   },
   {
@@ -43,8 +43,8 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-12T09:37:32.160Z",
-   "problem": "https://www.crdm.ie/competition-dates/ answered 403"
+   "lastGood": "2026-12-13T21:41:02.774Z",
+   "problem": ""
   },
   {
    "id": "found",
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 56,
-   "lastGood": "2026-12-13T04:29:33.184Z",
+   "lastGood": "2026-12-13T21:41:02.774Z",
    "problem": ""
   }
  ],
@@ -350,6 +350,15 @@
   {
    "source": "wida",
    "org": "wida",
+   "name": "WIDA Moscow Feis",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "place": "Moscow, Russia",
+   "url": "https://www.irish.dance/competitions-list/2027/2/6/wida-moscow-feis"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
    "name": "WIDA Ruhr Feis",
    "start": "2027-01-30",
    "end": "2027-01-30",
@@ -475,15 +484,6 @@
    "end": "2027-02-06",
    "place": "Edinburgh, Scotland",
    "url": "https://www.irish.dance/competitions-list/2027/2/6/wida-feis-gr"
-  },
-  {
-   "source": "wida",
-   "org": "wida",
-   "name": "WIDA Moscow Feis",
-   "start": "2027-02-06",
-   "end": "2027-02-06",
-   "place": "Moscow, Russia",
-   "url": "https://www.irish.dance/competitions-list/2027/2/6/wida-moscow-feis"
   },
   {
    "source": "wida",
@@ -2847,7 +2847,7 @@
    "name": "WIDA Siberian Open Championships (Oireachtas)",
    "start": "2027-11-27",
    "end": "2027-11-28",
-   "place": "Krasnoyarsk, Russia",
+   "place": "Novosibirsk, Russia",
    "url": "https://www.irish.dance/competitions-list/2027/11/27/wida-siberian-open-championships-oireachtas"
   },
   {
