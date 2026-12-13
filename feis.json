@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-12T09:37:32.160Z",
+ "checked": "2026-12-13T04:29:33.184Z",
  "sources": [
   {
    "id": "wida",
    "org": "wida",
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
-   "count": 47,
-   "lastGood": "2026-12-12T09:37:32.160Z",
+   "count": 46,
+   "lastGood": "2026-12-13T04:29:33.184Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 130,
-   "lastGood": "2026-12-12T09:37:32.160Z",
+   "lastGood": "2026-12-13T04:29:33.184Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-12T09:37:32.160Z",
+   "lastGood": "2026-12-13T04:29:33.184Z",
    "problem": ""
   },
   {
@@ -33,8 +33,8 @@
    "org": "crn",
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
-   "count": 9,
-   "lastGood": "2026-12-12T09:37:32.160Z",
+   "count": 7,
+   "lastGood": "2026-12-13T04:29:33.184Z",
    "problem": ""
   },
   {
@@ -44,7 +44,7 @@
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
    "lastGood": "2026-12-12T09:37:32.160Z",
-   "problem": ""
+   "problem": "https://www.crdm.ie/competition-dates/ answered 403"
   },
   {
    "id": "found",
@@ -52,29 +52,11 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 56,
-   "lastGood": "2026-12-12T09:37:32.160Z",
+   "lastGood": "2026-12-13T04:29:33.184Z",
    "problem": ""
   }
  ],
  "events": [
-  {
-   "source": "crn",
-   "org": "crn",
-   "name": "2026 Philadelphia Feis na Nollag",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "region": "North America East",
-   "url": "https://crn.feishost.com/"
-  },
-  {
-   "source": "crn",
-   "org": "crn",
-   "name": "Feile Alba",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "region": "Ireland",
-   "url": "https://crn.feishost.com/"
-  },
   {
    "source": "found",
    "org": "clrg",
@@ -87,15 +69,6 @@
    "region": "Continental Europe & Asia",
    "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
    "checked": "2026-12-11"
-  },
-  {
-   "source": "wida",
-   "org": "wida",
-   "name": "Russian Open Moscow Feis",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "place": "Moscow, Russia",
-   "url": "https://www.irish.dance/competitions-list/2026/12/12/russian-open-moscow-feis"
   },
   {
    "source": "crn",
