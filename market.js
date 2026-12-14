@@ -96,10 +96,19 @@
     const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
     const unitSwitch = () => `<div class="pill-tabs mk-units" role="group" aria-label="Units"><button type="button" data-m="unit" data-u="in" class="${unit() === "in" ? "on" : ""}">Inches</button><button type="button" data-m="unit" data-u="cm" class="${unit() === "cm" ? "on" : ""}">Centimetres</button></div>`;
     function call(promise) { return promise.then(({ data, error }) => { if (error) throw error; return data; }); }
-    function loadThen(key, promise) {
+    // Starts a load once. If it fails, the page shows the error with "Try again" instead of
+    // starting the same load again on every redraw (that used to spin on "Loading…" forever).
+    function loadThen(key, start) {
       if (M.busy === key) return;
-      M.busy = key; M.err = "";
-      promise.then(() => { M.busy = false; rerender(); }, (err) => { M.busy = false; console.warn(err); M.err = (err && err.message && !/fetch|network/i.test(err.message)) ? err.message : "Couldn't reach the marketplace. Check your connection and try again."; rerender(); });
+      if (M.failed === key + location.hash) return;
+      M.busy = key; M.err = ""; M.failed = "";
+      const hash = location.hash;
+      Promise.resolve().then(start).then(() => { M.busy = false; rerender(); }, (err) => {
+        M.busy = false; console.warn(err);
+        M.failed = key + hash;
+        M.err = (err && err.message && !/fetch|network/i.test(err.message)) ? err.message : "Couldn't reach the marketplace. Check your connection and try again.";
+        rerender();
+      });
     }
 
     // ---------- photos (private bucket, short-lived links) ----------
@@ -248,7 +257,7 @@
 
     function browse() {
       if (!M.feed || Date.now() - (M.feedAt || 0) > 120000) {
-        loadThen("feed", loadFeed());
+        loadThen("feed", () => loadFeed());
         if (!M.feed) return M.err ? errPage("Dress marketplace") : loading("Dress marketplace");
       }
       const body = bodyFor(), country = myCountry(), max = parseFloat(M.maxPrice);
@@ -346,7 +355,7 @@
 
     function listing(id) {
       const l = M.listings[id];
-      if (!l || !l.full) { loadThen("l" + id, loadListing(id)); if (!l) return M.err ? errPage("Dress") : loading("Dress"); }
+      if (!l || !l.full) { loadThen("l" + id, () => loadListing(id)); if (!l) return M.err ? errPage("Dress") : loading("Dress"); }
       if (l.missing) return page("Dress", `<div class="empty"><div class="big">👗</div>This dress isn't listed any more. It may have sold.<br><a href="#/market">Back to the marketplace</a></div>`);
       const status = l.status !== "active" ? { sold: "Sold", removed: "Taken down", hidden: "Hidden while we check it" }[l.status] : new Date(l.expires_at) < new Date() ? "Listing ended" : "";
       const photos = (l.photos || []).map((p, i) => `<figure>${img(p, "", `Photo ${i + 1}`)}</figure>`).join("")
@@ -500,7 +509,7 @@
     }
 
     function sell() {
-      if (!M.me) { loadThen("me", loadMe()); return M.err ? errPage("Sell a dress") : loading("Sell a dress"); }
+      if (!M.me) { loadThen("me", () => loadMe()); return M.err ? errPage("Sell a dress") : loading("Sell a dress"); }
       const seller = M.me.seller;
       if (seller && seller.status === "approved") { location.replace("#/market/new"); return loading("Sell a dress"); }
       if (seller && seller.status === "pending") return page("Sell a dress", `<div class="card"><h2 style="margin-top:0">⏳ We're checking your school</h2>
@@ -564,11 +573,11 @@
     const photoThumb = (p, i, proof) => `<div class="mk-ph">${p.url ? `<img src="${esc(p.url)}" alt="">` : img(p.path, "", "")}<button type="button" class="mk-x" data-m="${proof ? "unproof" : "unphoto"}" data-i="${i}" aria-label="Remove photo">×</button></div>`;
 
     function listingForm(id) {
-      if (!M.me) { loadThen("me", loadMe()); return M.err ? errPage("Sell a dress") : loading("Sell a dress"); }
+      if (!M.me) { loadThen("me", () => loadMe()); return M.err ? errPage("Sell a dress") : loading("Sell a dress"); }
       if (!M.me.seller || M.me.seller.status !== "approved") { location.replace("#/market/sell"); return loading("Sell a dress"); }
       if (id) {
         const l = M.listings[id];
-        if (!l || !l.full) { loadThen("l" + id, loadListing(id)); return M.err ? errPage("Edit dress") : loading("Edit dress"); }
+        if (!l || !l.full) { loadThen("l" + id, () => loadListing(id)); return M.err ? errPage("Edit dress") : loading("Edit dress"); }
         if (!M.draft || M.draft.id !== id) M.draft = draftFrom(l);
       } else if (!M.draft || M.listings[M.draft.id]) M.draft = draftFrom(null);
       const d = M.draft;
@@ -754,7 +763,7 @@
     }
 
     function verify() {
-      if (!M.me) { loadThen("me", loadMe()); return M.err ? errPage("Pocket Verified") : loading("Pocket Verified"); }
+      if (!M.me) { loadThen("me", () => loadMe()); return M.err ? errPage("Pocket Verified") : loading("Pocket Verified"); }
       if (!M.me.seller || M.me.seller.status !== "approved") { location.replace("#/market/sell"); return loading("Pocket Verified"); }
       const v = M.me.verification || null;
       const what = `<div class="card small"><h3 style="margin-top:0">What we check</h3><ul style="margin:0;padding-left:18px;line-height:1.6">
@@ -805,7 +814,7 @@
 
     // ---------- my listings ----------
     function mine() {
-      if (!M.mine) { loadThen("mine", loadMine()); return M.err ? errPage("My dresses") : loading("My dresses"); }
+      if (!M.mine) { loadThen("mine", () => loadMine()); return M.err ? errPage("My dresses") : loading("My dresses"); }
       const st = (l) => l.status === "sold" ? `<span class="chip">Sold</span>` : l.status === "hidden" ? `<span class="chip gold">Being checked</span>`
         : new Date(l.expires_at) < new Date() ? `<span class="chip gold">Ended: renew it</span>` : `<span class="chip grey">${daysLeft(l.expires_at)} days left</span>`;
       return page("My dresses", `
@@ -819,7 +828,7 @@
 
     // ---------- messages ----------
     function inbox() {
-      if (!M.inbox) { loadThen("inbox", loadInbox()); return M.err ? errPage("Messages") : loading("Messages"); }
+      if (!M.inbox) { loadThen("inbox", () => loadInbox()); return M.err ? errPage("Messages") : loading("Messages"); }
       return page("Messages", M.inbox.length ? M.inbox.map((t) => `<a class="card mk-row${t.unread ? " mk-unread" : ""}" href="#/market/chat/${esc(t.id)}">${img(t.photo, "mk-thumb sm")}
           <div class="mk-row-body"><div class="row between"><strong class="mk-title">${esc(t.other_name)}</strong><span class="small muted">${esc(ago(t.last_at))}</span></div>
           <span class="small muted" style="display:block">${t.i_am === "seller" ? "Asking about your" : "About"} ${esc(t.title)}</span>
@@ -830,7 +839,7 @@
     let pollTimer = null;
     function chat(id) {
       const t = M.threads[id];
-      if (!t) { loadThen("t" + id, loadThread(id)); return M.err ? errPage("Messages") : loading("Messages"); }
+      if (!t) { loadThen("t" + id, () => loadThread(id)); return M.err ? errPage("Messages") : loading("Messages"); }
       if (t.missing) return page("Messages", `<div class="empty">This conversation isn't available.</div>`);
       const other = t.i_am === "seller" ? t.buyer_name : t.seller.first_name;
       const l = t.listing;
@@ -867,7 +876,7 @@
     // ---------- reviews ----------
     function review(id) {
       const l = M.listings[id];
-      if (!l || !l.full) { loadThen("l" + id, loadListing(id)); return M.err ? errPage("Review") : loading("Review"); }
+      if (!l || !l.full) { loadThen("l" + id, () => loadListing(id)); return M.err ? errPage("Review") : loading("Review"); }
       if (!l.sold_to_me) return page("Review", `<div class="empty">Only the family who bought this dress can review it.</div>`);
       const cur = l.my_review || {};
       return page("Review", `<form class="card" data-mform="review" data-id="${esc(l.id)}">
@@ -882,7 +891,17 @@
     // ---------- the app team ----------
     const PV_CHECKS = [["paid", "Payment received"], ["results", "Results from 2 feiseanna checked"], ["id", "Photo ID checked"], ["school", "Checked with the teacher"], ["review", "Full profile review done"]];
     function admin() {
-      if (!M.admin) { loadThen("admin", loadAdmin()); return M.err ? errPage("Marketplace checks") : loading("Marketplace checks"); }
+      if (!M.admin) {
+        loadThen("admin", () => loadAdmin());
+        if (M.err && /app team/i.test(M.err)) {
+          const who = (acct.user() || {}).email || "another account";
+          return page("Marketplace checks", `<div class="card"><p style="margin-top:0"><strong>This account can't open the checks.</strong></p>
+            <p>You're signed in as <strong>${esc(who)}</strong>. Only the app team account can approve sellers.</p>
+            <p>Sign out below, then sign in with the app team email and open this page again.</p>
+            <a class="btn block" href="#/friends/account">Go to sign out</a></div>`);
+        }
+        return M.err ? errPage("Marketplace checks") : loading("Marketplace checks");
+      }
       const a = M.admin;
       return page("Marketplace checks", `
         <h2>Sellers to check (${a.sellers.length})</h2>
@@ -1006,7 +1025,7 @@
       if (t.tagName === "SELECT" || t.tagName === "INPUT") return;
       const m = t.dataset.m;
       try {
-        if (m === "retry") { M.err = ""; rerender(); }
+        if (m === "retry") { M.err = ""; M.failed = ""; rerender(); }
         else if (m === "unid") { M.vid = null; const w = document.getElementById("mkIdWrap"); if (w) w.innerHTML = idBox((M.me || {}).verification); }
         else if (m === "pv-manage") { if (window.PID_PAY) PID_PAY.manage(); }
         else if (m === "cat") { M.cat = t.dataset.c; rerender(); }
