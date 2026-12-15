@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T14:10:05.896Z",
+ "checked": "2026-12-15T13:57:56.769Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 46,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 130,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 7,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   },
   {
@@ -51,25 +51,12 @@
    "org": "all",
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
-   "count": 56,
-   "lastGood": "2026-12-14T14:10:05.896Z",
+   "count": 55,
+   "lastGood": "2026-12-15T13:57:56.769Z",
    "problem": ""
   }
  ],
  "events": [
-  {
-   "source": "found",
-   "org": "clrg",
-   "name": "Panda Feis 2026",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "place": "Moscow, Russia",
-   "url": "https://www.rcceairishdance.com/event/panda-feis-2026/",
-   "syllabus": "https://www.rcceairishdance.com/wp-content/uploads/2026/11/Syllabus_PandaFeis2026-open.pdf",
-   "region": "Continental Europe & Asia",
-   "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
-   "checked": "2026-12-11"
-  },
   {
    "source": "crn",
    "org": "crn",
