@@ -24,8 +24,8 @@ jobs:
           KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
           VERSION: ${{ inputs.version || '1.0.2' }}
           BUILD: ${{ inputs.build || '6' }}
-          SUBMIT: ${{ inputs.submit || 'yes' }}
-          STATUS_ONLY: 'no'
+          SUBMIT: ${{ inputs.submit || 'no' }}
+          STATUS_ONLY: ${{ github.event_name == 'push' && 'yes' || 'no' }}
           WIGS: 'yes'
           WIGS_ONLY: 'no'
           WHATS_NEW: ${{ inputs.whats_new }}
