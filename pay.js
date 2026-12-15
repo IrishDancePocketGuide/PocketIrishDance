@@ -10,7 +10,7 @@
   "use strict";
   const PRODUCTS = {
     boutique: { id: "com.pocketirishdance.app.boutique", name: "Dress boutique", price: "$5.00" },
-    wigs: { id: "com.pocketirishdance.app.wigs", name: "Wig upgrade", price: "$3.00" },
+    wigs: { id: "com.pocketirishdance.app.wigs", name: "Wig upgrade", price: "$2.00" },
     library: { id: "com.pocketirishdance.app.library", name: "Publication Library", price: "$5.00" },
     // Pocket Verified (dress marketplace): a yearly auto-renewing subscription (Shannon, Dec 10).
     // It pays for the team's check and keeping the badge, not a guaranteed badge.
