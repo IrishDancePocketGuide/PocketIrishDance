@@ -6,7 +6,14 @@ import jwt, requests
 
 APP_ID = "6845641720"
 API = "https://api.appstoreconnect.apple.com/v1"
-VERSION, BUILD, WHATS_NEW = os.environ["VERSION"], os.environ["BUILD"], os.environ["WHATS_NEW"]
+DEFAULT_WHATS_NEW = """• Wig upgrade: competition wigs for your dancer's avatar
+• A more realistic Dress boutique design sheet
+• Quick fill every dance when adding a dancer, with Open Championship per dance
+• Contemporary set fix
+• Marketplace checks no longer load forever
+• Small fixes and wording updates"""
+VERSION, BUILD = os.environ["VERSION"], os.environ["BUILD"]
+WHATS_NEW = os.environ.get("WHATS_NEW", "").strip() or DEFAULT_WHATS_NEW
 
 def pem(text):
     body = "".join(text.replace("-----BEGIN PRIVATE KEY-----", "").replace("-----END PRIVATE KEY-----", "").replace("\\n", "").split())
@@ -23,6 +30,64 @@ def call(method, url, **kw):
     if r.status_code >= 300:
         print(method, url, r.status_code, r.text[:2000]); sys.exit(1)
     return r.json() if r.text else {}
+
+
+import hashlib
+
+def upload(kind, rel_name, rel_type, owner_id, path):
+    data = open(path, "rb").read(); name = os.path.basename(path)
+    res = call("POST", f"/{kind}", json={"data": {"type": kind, "attributes": {"fileName": name, "fileSize": len(data)},
+        "relationships": {rel_name: {"data": {"type": rel_type, "id": owner_id}}}}})["data"]
+    for op in res["attributes"]["uploadOperations"]:
+        hdr = {h["name"]: h["value"] for h in op.get("requestHeaders", [])}
+        r = requests.request(op["method"], op["url"], headers=hdr, data=data[op["offset"]: op["offset"] + op["length"]])
+        if r.status_code >= 300: print("upload failed", r.status_code, r.text[:500]); sys.exit(1)
+    call("PATCH", f"/{kind}/{res['id']}", json={"data": {"type": kind, "id": res["id"],
+        "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+    print("uploaded", name)
+
+def get(url):
+    r = requests.get(url if url.startswith("http") else API + url, headers=headers())
+    return r.json() if r.status_code == 200 and r.text else {}
+
+V2 = "https://api.appstoreconnect.apple.com/v2"
+WIG_ID, WIG_PRICE = "com.pocketirishdance.app.wigs", os.environ.get("WIG_PRICE", "2.0")
+
+def wigs_ready():
+    """Wig upgrade purchase: name, $2 price, review screenshot. Returns its id."""
+    iaps = call("GET", f"/apps/{APP_ID}/inAppPurchasesV2", params={"limit": 50})["data"]
+    w = next(i for i in iaps if i["attributes"]["productId"] == WIG_ID)
+    wid = w["id"]; print("wigs IAP", wid, w["attributes"].get("state"), w["attributes"].get("name"))
+    locs = get(f"{V2}/inAppPurchases/{wid}/inAppPurchaseLocalizations").get("data", [])
+    for l in locs: print(" localization", l["attributes"])
+    if not any(l["attributes"]["locale"] == "en-US" for l in locs):
+        call("POST", "/inAppPurchaseLocalizations", json={"data": {"type": "inAppPurchaseLocalizations",
+            "attributes": {"locale": "en-US", "name": "Wig upgrade", "description": "Competition wigs for your dancer's avatar"},
+            "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": wid}}}}})
+        print(" added en-US name and description")
+    pts = []; url = f"{V2}/inAppPurchases/{wid}/pricePoints?filter[territory]=USA&limit=200"
+    while url:
+        d = call("GET", url); pts += d["data"]; url = d.get("links", {}).get("next")
+    pt = next(p for p in pts if abs(float(p["attributes"]["customerPrice"]) - float(WIG_PRICE)) < 0.001)
+    print(" price point", pt["attributes"]["customerPrice"], pt["id"])
+    call("POST", "/inAppPurchasePriceSchedules", json={"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+        "inAppPurchase": {"data": {"type": "inAppPurchases", "id": wid}},
+        "baseTerritory": {"data": {"type": "territories", "id": "USA"}},
+        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${p0}"}]}}},
+        "included": [{"type": "inAppPurchasePrices", "id": "${p0}", "attributes": {"startDate": None},
+            "relationships": {"inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": pt["id"]}}}}]})
+    print(" price set to", pt["attributes"]["customerPrice"])
+    old = get(f"{V2}/inAppPurchases/{wid}/appStoreReviewScreenshot").get("data")
+    if old: call("DELETE", f"/inAppPurchaseAppStoreReviewScreenshots/{old['id']}")
+    upload("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", wid, "ios-app/iap-review/wigs.png")
+    av = get(f"{V2}/inAppPurchases/{wid}/inAppPurchaseAvailability")
+    print(" availability", (av.get("data") or {}).get("attributes"))
+    w = call("GET", f"{V2}/inAppPurchases/{wid}")["data"]; print(" state now", w["attributes"].get("state"))
+    return wid
+
+if os.environ.get("WIGS") == "yes":
+    WIGS_IAP = wigs_ready()
+    if os.environ.get("WIGS_ONLY") == "yes": sys.exit(0)
 
 # 1. The version
 vers = call("GET", f"/apps/{APP_ID}/appStoreVersions", params={"filter[platform]": "IOS", "limit": 20})["data"]
@@ -73,3 +138,7 @@ if not items:
         "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
 call("PATCH", f"/reviewSubmissions/{sub['id']}", json={"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"submitted": True}}})
 print("SUBMITTED", VERSION, "build", BUILD, "for App Review")
+if os.environ.get("WIGS") == "yes":
+    call("POST", "/inAppPurchaseSubmissions", json={"data": {"type": "inAppPurchaseSubmissions",
+        "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": WIGS_IAP}}}}})
+    print("SUBMITTED wig upgrade purchase for review")
