@@ -46,7 +46,7 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "107"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "111"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
@@ -644,6 +644,7 @@
       <div class="pill-tabs" role="tablist" aria-label="Country">${ladders.map((c) => `<button data-ladder="${c.id}" class="${c === lad ? "on" : ""}" role="tab" aria-selected="${c === lad}">${esc(c.tab || c.region)}</button>`).join("")}</div>
       <p class="muted" style="margin-top:10px">${esc(lad.intro)} At the lower levels a dancer moves up <strong>one dance at a time</strong>, so they can be at different levels in different dances.</p>
       ${lad.warn ? `<div class="note">${esc(lad.warn)}</div>` : ""}
+      ${lad.note ? `<div class="note">${esc(lad.note)}</div>` : ""}
       <article class="card">
         <h3>What are “grades”?</h3>
         <p style="margin:6px 0 0">“Grades” (or <strong>grade competitions</strong>) is the name for all the levels below championship: ${esc(clrgList.filter((l) => l.perDance).map((l) => l.name).join(", ").replace(/, ([^,]*)$/, " and $1"))}. In grades, each dance is a separate competition with one judge, and your dancer moves up one dance at a time.</p>
@@ -783,6 +784,7 @@
   };
 
   // ----- score tracker -----
+  const lvOpts = (list, cur) => list.map((l) => `<option value="${l.id}" ${cur === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("");
   function dancerLevel(dn, danceId) { return (dn.levels && dn.levels[danceId]) || ""; }
   function nextLevel(id) {
     const l = levelById(id); if (!l) return undefined;
@@ -851,14 +853,34 @@
           <select name="started"><option value="">Not sure, or skip for now</option>${startYears().map((y) => `<option value="${y}" ${String(dn.started || "") === String(y) ? "selected" : ""}>${y}</option>`).join("")}</select></label>
         <h3 style="margin-top:16px">Current level in each dance</h3>
         <p class="small muted" style="margin-top:0">Leave as “Not dancing yet” for dances they don't compete in.</p>
-        ${D.dances.filter((d) => d.shoe !== "champ").map((d) => `<div class="dance-row"><span class="name">${esc(d.name)}</span>
-          <select name="lv_${d.id}"><option value="">Not dancing yet</option>${orgLevels().filter((l) => l.perDance).map((l) => `<option value="${l.id}" ${(dn.id ? dancerLevel(dn, d.id) : (d.shoe === "soft" && ["reel", "lightjig"].includes(d.id) ? startLevel : "")) === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></div>`).join("")}
+        <label class="field" style="margin-bottom:10px"><span>Quick fill: set every dance to</span>
+          <select id="fillAll"><option value="">Choose a level…</option>${lvOpts(orgLevels(), "")}</select></label>
+        ${D.dances.filter((d) => d.shoe !== "champ").map((d) => {
+          const cur = dn.id ? dancerLevel(dn, d.id) : (d.shoe === "soft" && ["reel", "lightjig"].includes(d.id) ? startLevel : "");
+          const champs = orgLevels().filter((l) => !l.perDance && (d.id !== "set" || OC_LEVELS.includes(l.id)));
+          return `<div class="dance-row"><span class="name">${esc(d.name)}${d.id === "set" ? '<br><span class="small muted">Contemporary set, danced in Open</span>' : ""}</span>
+          <select name="lv_${d.id}"><option value="">Not dancing yet</option><optgroup label="Grades">${lvOpts(orgLevels().filter((l) => l.perDance), cur)}</optgroup>${champs.length ? `<optgroup label="Championship">${lvOpts(champs, cur)}</optgroup>` : ""}</select></div>`;
+        }).join("")}
         <div class="dance-row"><span class="name">Championship</span>
           <select name="lv_champ"><option value="">Not yet</option>${orgLevels().filter((l) => !l.perDance).map((l) => `<option value="${l.id}" ${dancerLevel(dn, "champ") === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></div>
         <button class="btn block" style="margin-top:14px">${dn.id ? "Save" : "Add dancer"}</button>
         ${dn.id ? `<button type="button" class="btn danger block" data-del-dancer="${dn.id}" style="margin-top:6px">Delete this dancer and their results</button>` : ""}
       </form>`,
       after() {
+        const form = document.getElementById("dancerForm");
+        document.getElementById("fillAll").addEventListener("change", (e) => {
+          const v = e.target.value; if (!v) return;
+          D.dances.filter((d) => d.shoe !== "champ").forEach((d) => {
+            const sel = form.elements["lv_" + d.id];
+            // The own choice (contemporary) set only offers Open levels, so Prelim leaves it alone.
+            if (!sel) return;
+            if ([...sel.options].some((o) => o.value === v)) sel.value = v;
+            else if (sel.value && !(levelById(sel.value) || {}).perDance) sel.value = "";
+          });
+          const ch = form.elements.lv_champ;
+          if (ch && [...ch.options].some((o) => o.value === v)) ch.value = v;
+          toast("Every dance set to " + ((levelById(v) || {}).name || "that level"));
+        });
         document.getElementById("dancerForm").addEventListener("submit", (e) => {
           e.preventDefault();
           const fd = new FormData(e.target); const levels = {};
@@ -925,7 +947,7 @@
     return {
       title: dn.name, tab: "scores", back: S.dancers.length > 1,
       html: `
-      ${sugg.map((s) => `<div class="banner"><span>🎉 ${esc(ordinal(s.r.place))} in ${esc(s.dance.name)} at ${esc(s.from.name)}. That usually means moving up to <strong>${esc(s.to.name)}</strong> in ${esc(s.dance.name)}.</span>
+      ${sugg.map((s) => `<div class="banner"><span>🎉 ${esc(ordinal(s.r.place))} in ${esc(s.dance.name)} at ${esc(s.from.name)}. That usually means moving up to <strong>${esc(s.to.name)}</strong> in ${esc(s.dance.name)}. Regions differ, so check your feis syllabus.</span>
         <button class="btn sm" data-moveup="${s.r.id}">Move up</button><button class="btn plain sm" data-dismiss="${s.r.id}" aria-label="Not yet">✕</button></div>`).join("")}
       <nav class="kid-switch" aria-label="Your dancers">${S.dancers.map((d) => `<a href="#/dancer/${d.id}" class="${d.id === dn.id ? "on" : ""}" ${d.id === dn.id ? 'aria-current="page"' : ""}>${esc(d.name)}</a>`).join("")}<a href="#/dancer/new" class="add">＋ ${S.dancers.length > 1 ? "Add child" : "Add another child"}</a></nav>
       <div class="row" style="gap:8px">
