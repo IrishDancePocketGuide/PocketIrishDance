@@ -82,6 +82,23 @@ def wigs_ready():
     upload("inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", wid, "ios-app/iap-review/wigs.png")
     av = get(f"{V2}/inAppPurchases/{wid}/inAppPurchaseAvailability")
     print(" availability", (av.get("data") or {}).get("attributes"))
+    n = 0
+    if av.get("data"):
+        n = len(get(f"/inAppPurchaseAvailabilities/{av['data']['id']}/availableTerritories?limit=200").get("data", []))
+    print(" territories", n)
+    if n < 100:
+        terr = []; url = "/territories?limit=200"
+        while url:
+            d = call("GET", url); terr += [t["id"] for t in d["data"]]; url = d.get("links", {}).get("next")
+        terr = [t for t in terr if t != "CHN"]
+        call("POST", "/inAppPurchaseAvailabilities", json={"data": {"type": "inAppPurchaseAvailabilities",
+            "attributes": {"availableInNewTerritories": True}, "relationships": {
+            "inAppPurchase": {"data": {"type": "inAppPurchases", "id": wid}},
+            "availableTerritories": {"data": [{"type": "territories", "id": t} for t in terr]}}}})
+        print(" made available in", len(terr), "territories")
+    time.sleep(20)
+    shot = get(f"{V2}/inAppPurchases/{wid}/appStoreReviewScreenshot").get("data") or {}
+    print(" screenshot", (shot.get("attributes") or {}).get("assetDeliveryState"))
     w = call("GET", f"{V2}/inAppPurchases/{wid}")["data"]; print(" state now", w["attributes"].get("state"))
     return wid
 
