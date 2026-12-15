@@ -27,6 +27,9 @@ def call(method, url, **kw):
 # 1. The version
 vers = call("GET", f"/apps/{APP_ID}/appStoreVersions", params={"filter[platform]": "IOS", "limit": 20})["data"]
 for v in vers: print("version", v["attributes"]["versionString"], v["attributes"]["appStoreState"])
+subs_all = call("GET", "/reviewSubmissions", params={"filter[app]": APP_ID, "filter[platform]": "IOS", "limit": 10})["data"]
+for x in subs_all: print("review submission", x["id"], x["attributes"].get("state"), x["attributes"].get("submittedDate"))
+if os.environ.get("STATUS_ONLY") == "yes": sys.exit(0)
 ver = next((v for v in vers if v["attributes"]["versionString"] == VERSION), None)
 if not ver:
     ver = call("POST", "/appStoreVersions", json={"data": {"type": "appStoreVersions",
