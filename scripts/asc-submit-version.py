@@ -58,6 +58,7 @@ def wigs_ready():
     iaps = call("GET", f"/apps/{APP_ID}/inAppPurchasesV2", params={"limit": 50})["data"]
     w = next(i for i in iaps if i["attributes"]["productId"] == WIG_ID)
     wid = w["id"]; print("wigs IAP", wid, w["attributes"].get("state"), w["attributes"].get("name"))
+    if w["attributes"].get("state") in ("READY_TO_SUBMIT", "WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"): return wid
     locs = get(f"{V2}/inAppPurchases/{wid}/inAppPurchaseLocalizations").get("data", [])
     for l in locs: print(" localization", l["attributes"])
     if not any(l["attributes"]["locale"] == "en-US" for l in locs):
