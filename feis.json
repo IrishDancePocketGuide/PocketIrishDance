@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-15T13:57:56.769Z",
+ "checked": "2026-12-16T08:36:13.946Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 46,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 130,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 7,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 55,
-   "lastGood": "2026-12-15T13:57:56.769Z",
+   "lastGood": "2026-12-16T08:36:13.946Z",
    "problem": ""
   }
  ],
@@ -129,7 +129,8 @@
    "place": "Cork",
    "kind": "Open",
    "organiser": "Michael Cahill",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27003.pdf"
   },
   {
    "source": "comhdhail",
@@ -321,7 +322,8 @@
    "place": "Dublin",
    "kind": "Open",
    "organiser": "Michelle Lee",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27012.pdf"
   },
   {
    "source": "found",
@@ -370,7 +372,8 @@
    "place": "Dublin",
    "kind": "Open",
    "organiser": "Damien O'Shaughnessy & Ann McFadden O'Shaughnessy",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27014.pdf"
   },
   {
    "source": "comhdhail",
