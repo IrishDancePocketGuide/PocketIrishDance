@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18T05:26:16.674Z",
+ "checked": "2026-12-18T22:00:22.089Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 46,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   },
   {
@@ -15,8 +15,8 @@
    "org": "comhdhail",
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
-   "count": 130,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "count": 131,
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 7,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 19,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 55,
-   "lastGood": "2026-12-18T05:26:16.674Z",
+   "lastGood": "2026-12-18T22:00:22.089Z",
    "problem": ""
   }
  ],
@@ -1420,6 +1420,17 @@
    "end": "2027-05-03",
    "region": "Ireland",
    "url": "https://crn.feishost.com/"
+  },
+  {
+   "source": "comhdhail",
+   "org": "comhdhail",
+   "name": "Boca Feis",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "place": "USA",
+   "kind": "Open",
+   "organiser": "Marie Marzi",
+   "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
    "source": "comhdhail",
