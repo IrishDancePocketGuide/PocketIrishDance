@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T12:20:24.747Z",
+ "checked": "2026-12-20T21:38:18.432Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 67,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   },
   {
@@ -42,8 +42,8 @@
    "org": "crdm",
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
-   "count": 19,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "count": 25,
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 55,
-   "lastGood": "2026-12-20T12:20:24.747Z",
+   "lastGood": "2026-12-20T21:38:18.432Z",
    "problem": ""
   }
  ],
@@ -165,17 +165,6 @@
    "url": "https://idtana.org/events/avalon-winterfeis/"
   },
   {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Midland Championships",
-   "start": "2027-01-22",
-   "end": "2027-01-23",
-   "place": "Shearwater Hotel, Ballinasloe, Galway",
-   "kind": "Championship",
-   "organiser": "The Academy",
-   "url": "https://www.crdm.ie/competition-dates/"
-  },
-  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "All England Championships",
@@ -219,6 +208,28 @@
    "organiser": "Sallyann Mulholland & Margaret McGinley",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "syllabus": "https://web.irishdancingorg.com/images/syllabi/27007.pdf"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Midland Championships",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "place": "Shearwater Hotel, Ballinasloe, Galway",
+   "kind": "Championship",
+   "organiser": "The Academy",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Frozen Feis",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "place": "New Jersey",
+   "kind": "",
+   "organiser": "Jennifer Lynn School",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "found",
@@ -415,7 +426,7 @@
   {
    "source": "crdm",
    "org": "crdm",
-   "name": "North-east Feis",
+   "name": "North Cost Feis",
    "start": "2027-02-06",
    "end": "2027-02-07",
    "place": "Amphitheatre, Carrickfergus",
@@ -520,7 +531,7 @@
    "name": "Feile Na Mhumhan",
    "start": "2027-02-13",
    "end": "2027-02-13",
-   "place": "",
+   "place": "Killarney Heights Hotel, Killarney",
    "kind": "",
    "organiser": "Lorraine Twomey & Alice Chambers",
    "url": "https://www.crdm.ie/competition-dates/"
@@ -548,6 +559,17 @@
    "region": "Continental Europe & Asia",
    "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
    "checked": "2026-12-11"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Mid Atlantic Championships",
+   "start": "2027-02-13",
+   "end": "2027-02-14",
+   "place": "Hyatt Regency, Morristown",
+   "kind": "Championship",
+   "organiser": "Ridgewood Academy",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "idtana",
@@ -719,17 +741,6 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Furness O'Brien Feis",
-   "start": "2027-02-21",
-   "end": "2027-02-21",
-   "place": "",
-   "kind": "",
-   "organiser": "Furness & O'Brien School",
-   "url": "https://www.crdm.ie/competition-dates/"
-  },
-  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Waterford Branch Feis",
@@ -781,7 +792,7 @@
    "name": "Ellis Parr Feis",
    "start": "2027-02-27",
    "end": "2027-02-27",
-   "place": "",
+   "place": "Kent",
    "kind": "",
    "organiser": "Ellis Parr Academy",
    "url": "https://www.crdm.ie/competition-dates/"
@@ -867,7 +878,7 @@
    "name": "Dublin Championships",
    "start": "2027-03-05",
    "end": "2027-03-07",
-   "place": "Scientology Centre, Firehouse",
+   "place": "Scientology Centre, Firhouse",
    "kind": "Championship",
    "organiser": "Fiona Mullen",
    "url": "https://www.crdm.ie/competition-dates/"
@@ -1101,17 +1112,6 @@
    "url": "https://www.irish.dance/competitions-list/2027/3/20/wida-melbourne-open-feis"
   },
   {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Mernagh Feis",
-   "start": "2027-03-25",
-   "end": "2027-03-25",
-   "place": "Astro Active Centre, Enniscorthy",
-   "kind": "",
-   "organiser": "Seams Mernagh",
-   "url": "https://www.crdm.ie/competition-dates/"
-  },
-  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA World & International Championship and International Feis",
@@ -1132,6 +1132,17 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Lee Grade Feis",
+   "start": "2027-04-03",
+   "end": "2027-04-03",
+   "place": "Connecuit. USA",
+   "kind": "",
+   "organiser": "Lee School",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "Golden State Feis",
@@ -1141,17 +1152,6 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Lee Grade Feis",
-   "start": "2027-04-10",
-   "end": "2027-04-10",
-   "place": "USA",
-   "kind": "",
-   "organiser": "Lee School",
-   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "found",
@@ -1173,17 +1173,6 @@
    "place": "North Star Elementary School, Alaska",
    "region": "Western US",
    "url": "https://idtana.org/events/alaska-state-feis/"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Alison Quigley Feis",
-   "start": "2027-04-17",
-   "end": "2027-04-18",
-   "place": "",
-   "kind": "",
-   "organiser": "Alison Quigley",
-   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "found",
@@ -1210,6 +1199,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Feis Leitrim Ceanainn",
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "place": "Aura Leisure Centre, Letterkenny",
+   "kind": "",
+   "organiser": "Alison Quigley",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Good Counsel Feis",
@@ -1219,6 +1219,17 @@
    "kind": "Open",
    "organiser": "Denise O'Rafferty",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "New England Championships",
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "place": "Connecuit",
+   "kind": "Championship",
+   "organiser": "CRDM USA",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "comhdhail",
@@ -1393,6 +1404,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Mernagh Feis",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "place": "Astro Active Centre, Enniscorthy",
+   "kind": "",
+   "organiser": "Seams Mernagh",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "The Great Bay Feis",
@@ -1446,6 +1468,17 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Peters Feis",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "place": "Maple Shade High School, Maple Shade, USA",
+   "kind": "",
+   "organiser": "Sara Paters",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
    "source": "found",
    "org": "clrg",
    "name": "The Las Vegas Championships",
@@ -1475,17 +1508,6 @@
    "kind": "Open",
    "organiser": "Doreen Tierney & Michelle Dolan",
    "url": "https://web.irishdancingorg.com/index.php/feis"
-  },
-  {
-   "source": "crdm",
-   "org": "crdm",
-   "name": "Peters Feis",
-   "start": "2027-05-02",
-   "end": "2027-05-02",
-   "place": "Maple Shade High School, Maple Shade, USA",
-   "kind": "",
-   "organiser": "Sara Paters",
-   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "comhdhail",
@@ -1532,6 +1554,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Mc Hale Spring Feis",
+   "start": "2027-05-08",
+   "end": "2027-05-08",
+   "place": "Massachusetts, USA",
+   "kind": "",
+   "organiser": "Mc Hale School",
+   "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "South of England Open Championships",
@@ -1573,6 +1606,17 @@
    "region": "Continental Europe & Asia",
    "foundOn": "the RCCEA (Continental Europe & Asia) calendar",
    "checked": "2026-12-11"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "Pride of Erin Feis",
+   "start": "2027-05-15",
+   "end": "2027-05-15",
+   "place": "Pennsylvania, USA",
+   "kind": "",
+   "organiser": "Pride of Erin School",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "found",
@@ -1676,7 +1720,7 @@
    "name": "Lawless Feis",
    "start": "2027-05-22",
    "end": "2027-05-23",
-   "place": "",
+   "place": "Ballywaltrim Community Centre, Bray, Co Wicklow",
    "kind": "",
    "organiser": "Sue Lawless",
    "url": "https://www.crdm.ie/competition-dates/"
@@ -1836,6 +1880,17 @@
    "kind": "Open",
    "organiser": "Lolo Robinson",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "East Coast Championships",
+   "start": "2027-06-05",
+   "end": "2027-06-05",
+   "place": "New Jersey, USA",
+   "kind": "Championship",
+   "organiser": "Daly School",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "found",
@@ -2195,6 +2250,17 @@
    "kind": "Open",
    "organiser": "Ciara Duggan",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "crdm",
+   "org": "crdm",
+   "name": "USA Nationals",
+   "start": "2027-07-23",
+   "end": "2027-07-25",
+   "place": "Boston, Massachusetts, USA",
+   "kind": "Major",
+   "organiser": "CRDM USA",
+   "url": "https://www.crdm.ie/competition-dates/"
   },
   {
    "source": "comhdhail",
