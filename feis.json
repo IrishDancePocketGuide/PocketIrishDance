@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-22T00:38:22.222Z",
+ "checked": "2026-12-22T14:04:31.174Z",
  "sources": [
   {
    "id": "wida",
    "org": "wida",
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
-   "count": 67,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "count": 68,
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 25,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 55,
-   "lastGood": "2026-12-22T00:38:22.222Z",
+   "lastGood": "2026-12-22T14:04:31.174Z",
    "problem": ""
   }
  ],
@@ -2453,6 +2453,15 @@
    "end": "2027-09-18",
    "place": "Edinburgh,",
    "url": "https://www.irish.dance/competitions-list/2027/9/18/wida-east-of-scotland-feis"
+  },
+  {
+   "source": "wida",
+   "org": "wida",
+   "name": "WIDA Intercontinental Digital Oireachtas",
+   "start": "2027-09-23",
+   "end": "2027-09-23",
+   "place": "Online",
+   "url": "https://www.irish.dance/competitions-list/2027/9/23/wida-intercontinental-digital-oireachtas"
   },
   {
    "source": "comhdhail",
