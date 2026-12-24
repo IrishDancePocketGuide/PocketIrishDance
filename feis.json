@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T06:08:20.311Z",
+ "checked": "2026-12-24T13:55:31.372Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 68,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 25,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   },
   {
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 55,
-   "lastGood": "2026-12-24T06:08:20.311Z",
+   "lastGood": "2026-12-24T13:55:31.372Z",
    "problem": ""
   }
  ],
@@ -949,7 +949,8 @@
    "place": "Scotland",
    "kind": "Open",
    "organiser": "Patricia Patton",
-   "url": "https://web.irishdancingorg.com/index.php/feis"
+   "url": "https://web.irishdancingorg.com/index.php/feis",
+   "syllabus": "https://web.irishdancingorg.com/images/syllabi/27032.pdf"
   },
   {
    "source": "wida",
