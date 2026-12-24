@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T13:55:31.372Z",
+ "checked": "2026-12-24T20:18:59.831Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 68,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 25,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   },
   {
@@ -51,8 +51,8 @@
    "org": "all",
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
-   "count": 55,
-   "lastGood": "2026-12-24T13:55:31.372Z",
+   "count": 95,
+   "lastGood": "2026-12-24T20:18:59.831Z",
    "problem": ""
   }
  ],
@@ -1896,6 +1896,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Grand Canyon State Feis",
+   "start": "2027-06-05",
+   "end": "2027-06-05",
+   "place": "Scottsdale, AZ, USA",
+   "url": "http://www.grandcanyonfeis.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Mary C. Heneghan Buffalo Feis",
    "start": "2027-06-05",
    "end": "2027-06-05",
@@ -1932,6 +1943,17 @@
    "end": "2027-06-05",
    "place": "De Vilgaard, Netherlands",
    "url": "https://www.irish.dance/competitions-list/2027/6/5/wida-venlo-open-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Scottsdale Feis",
+   "start": "2027-06-06",
+   "end": "2027-06-06",
+   "place": "Scottsdale, AZ, USA",
+   "url": "http://www.grandcanyonfeis.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -1979,6 +2001,28 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Lucky 777's Feis",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "place": "San Jose, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Oregon State Championship Feis",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "place": "Portland, OR, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "West Tyrone Branch Feis",
@@ -2010,6 +2054,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feis An Samhraidh",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "Portland, OR, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Portaferry Open Feis",
@@ -2019,6 +2074,17 @@
    "kind": "Open",
    "organiser": "Colette Maxwell",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Silicon Valley Feis",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "San Jose, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "wida",
@@ -2054,6 +2120,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Feis at the Fair (Saturday)",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "place": "Harbor City, CA, USA",
+   "url": "http://www.irishdancinglosangeles.com/Feis/at/the/fair.html",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Munich Feis 2027",
    "start": "2027-06-19",
    "end": "2027-06-20",
@@ -2076,6 +2153,17 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "The Utah State Championships",
+   "start": "2027-06-19",
+   "end": "2027-06-19",
+   "place": "Salt Lake City, UT, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA London Open Feis",
@@ -2092,6 +2180,17 @@
    "end": "2027-06-19",
    "place": "",
    "url": "https://www.irish.dance/competitions-list/2027/6/19/wida-tir-chonaill-open-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feis at the Fair (Sunday)",
+   "start": "2027-06-20",
+   "end": "2027-06-20",
+   "place": "Harbor City, CA, USA",
+   "url": "http://www.irishdancinglosangeles.com/Feis/at/the/fair.html",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "found",
@@ -2138,6 +2237,17 @@
    "url": "https://www.blakeyobrien.com/feis",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Doherty Petri San Diego Feis",
+   "start": "2027-06-26",
+   "end": "2027-06-27",
+   "place": "Oceanside, CA, USA",
+   "url": "http://www.SanDiegoIrishDance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -2264,6 +2374,61 @@
    "url": "https://www.crdm.ie/competition-dates/"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "CIDA Stars Summer Feis",
+   "start": "2027-07-24",
+   "end": "2027-07-24",
+   "place": "Los Angeles, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Dance for Life Feis",
+   "start": "2027-07-24",
+   "end": "2027-07-24",
+   "place": "Olympia, WA, USA",
+   "url": "http://www.hpirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Robert Haley Memorial Feis",
+   "start": "2027-07-25",
+   "end": "2027-07-25",
+   "place": "Olympia, WA, USA",
+   "url": "http://www.hpirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Avalon Summerfeis",
+   "start": "2027-07-30",
+   "end": "2027-07-30",
+   "place": "Boulder, CO, USA",
+   "url": "http://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Flatirons Feis",
+   "start": "2027-07-31",
+   "end": "2027-07-31",
+   "place": "Boulder, CO, USA",
+   "url": "http://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Scottish National Championships",
@@ -2282,6 +2447,17 @@
    "end": "2027-07-31",
    "place": "Mackay, Australia",
    "url": "https://www.irish.dance/competitions-list/2027/7/31/wida-mackay-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Capital City Feis",
+   "start": "2027-08-07",
+   "end": "2027-08-07",
+   "place": "Sacramento, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -2306,6 +2482,28 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Comortas An Chosta Oir",
+   "start": "2027-08-14",
+   "end": "2027-08-14",
+   "place": "Rancho Mirage, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Gold Coast Competition",
+   "start": "2027-08-15",
+   "end": "2027-08-15",
+   "place": "Rancho Mirage, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Caledonia Championships",
@@ -2326,6 +2524,17 @@
    "kind": "Open",
    "organiser": "Michaela & Aisling Treanor",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feis in the Vines",
+   "start": "2027-08-28",
+   "end": "2027-08-29",
+   "place": "Petaluma, CA, USA",
+   "url": "http://keenanirishdanceschool.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "found",
@@ -2370,6 +2579,17 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Hidden Valley Feis",
+   "start": "2027-09-04",
+   "end": "2027-09-04",
+   "place": "San Diego, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "St Agnes Charity Feis",
@@ -2381,6 +2601,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Finest City Feis",
+   "start": "2027-09-05",
+   "end": "2027-09-05",
+   "place": "San Diego, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Anna McCoy Perpetual Open Feis",
@@ -2390,6 +2621,50 @@
    "kind": "Open",
    "organiser": "Olivia Rainey",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feis at the Falls",
+   "start": "2027-09-11",
+   "end": "2027-09-11",
+   "place": "Spokane, WA, USA",
+   "url": "http://www.haranirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Rose Courtney Colorado Feis",
+   "start": "2027-09-11",
+   "end": "2027-09-11",
+   "place": "Colorado Springs, CO, USA",
+   "url": "http://www.rosecourtneyirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Deirdre Abeid Memorial Feis",
+   "start": "2027-09-12",
+   "end": "2027-09-12",
+   "place": "Spokane, WA, USA",
+   "url": "http://www.haranirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Gold Rush Feis",
+   "start": "2027-09-12",
+   "end": "2027-09-12",
+   "place": "Colorado Springs, CO, USA",
+   "url": "http://www.rosecourtneyirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -2425,6 +2700,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Legacy Big Jig",
+   "start": "2027-09-18",
+   "end": "2027-09-18",
+   "place": "Woods Cross, UT, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Nancy Troy Memorial Championships",
@@ -2447,6 +2733,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "St. Ambrose Fall Feis",
+   "start": "2027-09-18",
+   "end": "2027-09-18",
+   "place": "Burbank, CA, USA",
+   "url": "http://www.feisinfo.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA East of Scotland Feis",
@@ -2454,6 +2751,17 @@
    "end": "2027-09-18",
    "place": "Edinburgh,",
    "url": "https://www.irish.dance/competitions-list/2027/9/18/wida-east-of-scotland-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "City of Angels Feis",
+   "start": "2027-09-19",
+   "end": "2027-09-19",
+   "place": "Burbank, CA, USA",
+   "url": "http://www.feisinfo.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "wida",
@@ -2474,6 +2782,17 @@
    "kind": "Confined",
    "organiser": "Rachel Porter",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Celtic Steps Arizona Feis",
+   "start": "2027-09-25",
+   "end": "2027-09-25",
+   "place": "Chandler, AZ, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -2509,6 +2828,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "RMIDA Championships",
+   "start": "2027-09-25",
+   "end": "2027-09-25",
+   "place": "Moraga, CA, USA",
+   "url": "http://www.rohanmurphyirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Bonn Open Feis",
@@ -2525,6 +2855,28 @@
    "end": "2027-09-25",
    "place": "Bristol, England",
    "url": "https://www.irish.dance/competitions-list/2027/9/25/wida-bristol-open-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Celtic Rose Feis",
+   "start": "2027-09-26",
+   "end": "2027-09-26",
+   "place": "Chandler, AZ, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feile An Fhomair",
+   "start": "2027-09-26",
+   "end": "2027-09-26",
+   "place": "Moraga, CA, USA",
+   "url": "http://www.rohanmurphyirishdance.com",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -2857,6 +3209,28 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Colorado State Championships",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "place": "Brighton, CO, USA",
+   "url": "http://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "De Barra Championships",
+   "start": "2027-11-06",
+   "end": "2027-11-06",
+   "place": "Los Angeles, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Munster Championships",
@@ -2906,6 +3280,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/11/6/wida-western-european-championships-oireachtas"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Colorado Fall Feis",
+   "start": "2027-11-07",
+   "end": "2027-11-07",
+   "place": "Brighton, CO, USA",
+   "url": "http://www.cofeis.org",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Drumragh Confined Feis",
@@ -2915,6 +3300,17 @@
    "kind": "Confined",
    "organiser": "Mary Baxter",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "South Bay Feis",
+   "start": "2027-11-07",
+   "end": "2027-11-07",
+   "place": "Los Angeles, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "comhdhail",
@@ -3103,6 +3499,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Feile na Nollaig",
+   "start": "2027-12-04",
+   "end": "2027-12-04",
+   "place": "Rancho Mirage, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Londubh Feis",
@@ -3130,6 +3537,17 @@
    "end": "2027-12-04",
    "place": "Moscow, Russia",
    "url": "https://www.irish.dance/competitions-list/2027/12/4/wida-russian-open-moscow-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Christmas Feis",
+   "start": "2027-12-05",
+   "end": "2027-12-05",
+   "place": "Rancho Mirage, CA, USA",
+   "url": "https://www.westernusregion.com/feiseanna",
+   "foundOn": "the Western US region calendar",
+   "checked": "2026-12-14"
   },
   {
    "source": "wida",
@@ -3163,6 +3581,30 @@
    "url": "https://www.mattierin.ca/feisinthewest",
    "foundOn": "the Western Canada region calendar",
    "checked": "2026-11-30"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Sea to Sky Open",
+   "start": "2028-05-06",
+   "end": "2028-05-06",
+   "place": "Sheraton Vancouver Guildford Hotel, Surrey, BC, Canada",
+   "host": "IDOSS (Irish Dancers of Steel Society)",
+   "url": "https://www.wcidta.ca/feis-dates/sea-to-sky-open-2-kgf3l-fr5xx",
+   "foundOn": "the Western Canada region calendar",
+   "checked": "2026-12-21"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Mad Hatter Championships",
+   "start": "2028-05-07",
+   "end": "2028-05-07",
+   "place": "Sheraton Vancouver Guildford Hotel, Surrey, BC, Canada",
+   "host": "IDOSS (Irish Dancers of Steel Society)",
+   "url": "https://www.wcidta.ca/feis-dates/sea-to-sky-open-2-w8e92-w5gxz-de7nc",
+   "foundOn": "the Western Canada region calendar",
+   "checked": "2026-12-21"
   },
   {
    "source": "wida",
