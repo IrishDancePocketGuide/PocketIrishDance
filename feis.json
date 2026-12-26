@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T05:55:26.879Z",
+ "checked": "2026-12-26T13:07:15.284Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 68,
-   "lastGood": "2026-12-26T05:55:26.879Z",
+   "lastGood": "2026-12-26T13:07:15.284Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-26T05:55:26.879Z",
+   "lastGood": "2026-12-26T13:07:15.284Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-26T05:55:26.879Z",
+   "lastGood": "2026-12-26T13:07:15.284Z",
    "problem": ""
   },
   {
@@ -34,8 +34,8 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-25T06:03:18.244Z",
-   "problem": "https://crn.feishost.com/home answered 403"
+   "lastGood": "2026-12-26T13:07:15.284Z",
+   "problem": ""
   },
   {
    "id": "crdm",
@@ -43,8 +43,8 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 25,
-   "lastGood": "2026-12-25T22:57:32.594Z",
-   "problem": "fetch failed"
+   "lastGood": "2026-12-26T13:07:15.284Z",
+   "problem": ""
   },
   {
    "id": "found",
@@ -52,7 +52,7 @@
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
    "count": 95,
-   "lastGood": "2026-12-26T05:55:26.879Z",
+   "lastGood": "2026-12-26T13:07:15.284Z",
    "problem": ""
   }
  ],
