@@ -116,6 +116,12 @@
     try { P.LocalNotifications.addListener("localNotificationActionPerformed", (a) => { const to = a && a.notification && a.notification.extra && a.notification.extra.open; if (to) location.hash = to; }); } catch (e) { /* ignore */ }
   }
 
+  // Links that open the app at one screen, like pocketirishdance://games/gaelic/patrick
+  // (App Store events need one). Only plain screen names are accepted.
+  if (P.App) {
+    try { P.App.addListener("appUrlOpen", (e) => { const m = /^pocketirishdance:\/\/([a-z0-9/-]+)$/i.exec((e && e.url) || ""); if (m) location.hash = "#/" + m[1].replace(/\/+$/, ""); }); } catch (e) { /* ignore */ }
+  }
+
   if (isApp) {
     document.documentElement.classList.add("native-app");
     // Hide the launch picture as soon as the first screen is drawn (Apple: launch instantly),
