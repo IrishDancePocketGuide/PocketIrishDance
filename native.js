@@ -1,6 +1,6 @@
 // iPhone app extras. In a normal browser everything here quietly does nothing,
 // so the website keeps working exactly as before. Inside the App Store app
-// (built from ios-app/ with Capacitor) it adds: feis reminders, the iPhone
+// (built from ios-app/ with Capacitor) it adds: feis and shamrock reminders, the iPhone
 // share sheet, haptic taps, and saving backup files.
 (function () {
   "use strict";
@@ -87,6 +87,30 @@
     const key = feis.name + "|" + feis.start;
     await LN.cancel({ notifications: [{ id: idFor(key, 1) }, { id: idFor(key, 2) }] });
   }
+
+  // ---------- shamrock reminders ----------
+  // shamrock.js works out which reminders should be waiting. Each sync replaces the waiting
+  // ones, so feeding the shamrock moves its reminder. Ids sit above the feis reminder ids.
+  const SHAMROCK_ID = 2000000000;
+  let shamrockQueue = Promise.resolve();
+  async function canNotify(ask) {
+    const LN = P.LocalNotifications; if (!LN) return false;
+    let perm = await LN.checkPermissions();
+    if (ask && perm.display !== "granted") perm = await LN.requestPermissions();
+    return perm.display === "granted";
+  }
+  function syncShamrock(list) {
+    const LN = P.LocalNotifications; if (!LN) return shamrockQueue;
+    // One at a time, so two quick saves can't leave a doubled or stale reminder.
+    shamrockQueue = shamrockQueue.then(async () => {
+      const old = (await LN.getPending()).notifications.filter((n) => n.id >= SHAMROCK_ID).map((n) => ({ id: n.id }));
+      if (old.length) await LN.cancel({ notifications: old });
+      const due = list.filter((n) => n.at.getTime() > Date.now() + 1000);
+      if (!due.length || !(await canNotify(false))) return;
+      await LN.schedule({ notifications: due.map((n, i) => ({ id: SHAMROCK_ID + i, title: n.title, body: n.body, schedule: { at: n.at, allowWhileIdle: true }, extra: { open: n.open } })) });
+    }).catch((e) => console.warn("Shamrock reminders", e));
+    return shamrockQueue;
+  }
   // For "Erase everything on this phone": no reminder should name a feis or dancer afterwards.
   async function cancelAllReminders() {
     const LN = P.LocalNotifications; if (!LN) return;
@@ -94,7 +118,7 @@
     if (notifications.length) await LN.cancel({ notifications });
   }
   if (P.LocalNotifications) {
-    // Tapping a reminder opens the parent checklists.
+    // Tapping a reminder opens its page: the parent checklists, or the shamrock.
     try { P.LocalNotifications.addListener("localNotificationActionPerformed", (a) => { const to = a && a.notification && a.notification.extra && a.notification.extra.open; if (to) location.hash = to; }); } catch (e) { /* ignore */ }
   }
 
@@ -108,5 +132,5 @@
     }
   }
 
-  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, cancelAllReminders, canRemind: !!P.LocalNotifications };
+  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, cancelAllReminders, canNotify, syncShamrock, canRemind: !!P.LocalNotifications };
 })();
