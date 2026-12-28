@@ -14,6 +14,7 @@ It's an installable web app: open the link on a phone and choose "Add to Home Sc
 | `data.js` | All the content: glossary, levels, organizations, rules, checklists. Edit this to change wording. |
 | `app.js` | The screens and the score tracker. |
 | `rhythm.js`, `audio/` | Rhythm tap. The music is played from real accordion and piano notes in `audio/` (from the FluidR3 GM SoundFont by Frank Wen, CC BY 3.0, via github.com/gleitz/midi-js-soundfonts; rebuilt with `scripts/build-music.py`). The tunes are originals written for the app. |
+| `gaelic.js` | Learning Irish flashcards, plus the St. Patrick's Day set "Say It in Irish" at `#/games/gaelic/patrick` (shown in the app from March 8, 2027; the link always works). `pocketirishdance://games/gaelic/patrick` opens it in the iPhone app. |
 | `sort.js` | Feis bag sort, a sorting puzzle in Games. Levels are made from the level number and checked to be solvable. |
 | `shamrock.js` | Feed your shamrock: a practice log where each minute of practice grows the dancer's shamrock through 8 stages. It naps instead of wilting. Saved on the phone with the rest of the score tracker (`practice` in the saved data and backup file). |
 | `library.js` | The publication library: official rulebooks, syllabi, exams, policies and céilí books from CLRG, An Chomhdháil, WIDA, CRN and CRDM, each with our own summary, a link to the original, its version, status, access and the date we last checked it. Locked ("coming soon") until payments exist; `#/library/preview` unlocks it on one phone. We never copy or host the documents. |

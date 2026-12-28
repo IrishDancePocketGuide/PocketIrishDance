@@ -52,46 +52,81 @@
     { ga: "deartháir", say: "DRAW-her", means: "Brother", note: "Brothers dance too, and plenty are champions." },
     { ga: "seanmháthair", say: "SHAN-waw-her", means: "Grandmother", note: "Sean means old, so it's old mother. Many say mamó (MAM-oh) for granny." }
   ];
-  const KEY = "pid.gaelic";
+  // St. Patrick's Day words: their own small set at #/games/gaelic/patrick. The link always
+  // works (for App Review and the App Store event); the card in the app shows from OPENS.
+  const PATRICK = [
+    { ga: "Lá Fhéile Pádraig", say: "law AY-luh PAW-drig", means: "St. Patrick's Day", note: "Word for word it's the day of Patrick's festival. The fh is silent." },
+    { ga: "Lá Fhéile Pádraig sona duit", say: "law AY-luh PAW-drig SUN-uh ditch", means: "Happy St. Patrick's Day", note: "Say it to one person. For a whole team, swap duit for daoibh (DEE-iv)." },
+    { ga: "Beannachtaí na Féile Pádraig", say: "BAN-ukh-tee nuh FAY-luh PAW-drig", means: "St. Patrick's Day blessings", note: "A traditional greeting you'll see on cards. Beannacht means a blessing." },
+    { ga: "Naomh Pádraig", say: "neev PAW-drig", means: "Saint Patrick", note: "Naomh means saint. Some parts of Ireland say it more like nayv." },
+    { ga: "seamróg", say: "SHAM-rohg", means: "Shamrock", note: "The English word shamrock comes from this one." },
+    { ga: "paráid", say: "PAH-rawj", means: "Parade", note: "Many dance schools perform in one on March 17." },
+    { ga: "banna máirseála", say: "BAN-uh MAWR-shaw-luh", means: "Marching band", note: "Banna means band, like the one leading the parade." },
+    { ga: "bualadh bos", say: "BOO-luh BUSS", means: "Applause", note: "Word for word it means hitting palms. What every dancer loves to hear!" },
+    { ga: "bratach", say: "BRAH-tukh", means: "Flag", note: "Bratach na hÉireann is the flag of Ireland." },
+    { ga: "glas", say: "gloss", means: "Green", note: "Glas is the green of grass and shamrocks. For a bright green dress, use uaine (OO-in-yuh)." },
+    { ga: "cláirseach", say: "KLAWR-shukh", means: "Harp", note: "The harp is a national symbol of Ireland." },
+    { ga: "céad míle fáilte", say: "kayd MEE-luh FAWL-chuh", means: "A hundred thousand welcomes", note: "Céad is a hundred, míle is a thousand and fáilte is welcome." },
+    { ga: "Éirinn go brách", say: "AIR-in guh BRAWKH", means: "Ireland forever", note: "In English it's often written Erin go bragh." },
+    { ga: "Béal Feirste", say: "bayl FER-shtuh", means: "Belfast", note: "The Irish name for Belfast, a host city of the World Irish Dancing Championships." }
+  ];
+  const OPENS = new Date(2027, 2, 8); // March 8, 2027, on the phone's own clock
+  const SETS = {
+    "": { key: "pid.gaelic", title: "Learning Irish", words: WORDS },
+    patrick: { key: "pid.gaelic.patrick", title: "Say It in Irish", words: PATRICK }
+  };
 
   const ls = {
-    load() { try { return Object.assign({ best: 0, played: 0 }, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { return { best: 0, played: 0 }; } },
-    save(N) { try { localStorage.setItem(KEY, JSON.stringify(N)); } catch (e) { /* still playable */ } }
+    load(key) { try { return Object.assign({ best: 0, played: 0 }, JSON.parse(localStorage.getItem(key) || "{}")); } catch (e) { return { best: 0, played: 0 }; } },
+    save(key, N) { try { localStorage.setItem(key, JSON.stringify(N)); } catch (e) { /* still playable */ } }
   };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const speaker = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a4.5 4.5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 
   window.PID_GAELIC = function (A) {
     const { esc } = A;
-    const TOTAL = Math.min(10, WORDS.length); // questions per game, picked at random
-    let N = ls.load();
+    const TOTAL = 10; // questions per game, picked at random
+    let set = SETS[""], words = set.words;
+    let N = ls.load(set.key);
     let game = null; // { order: [wordIdx], opts: [[wordIdx x4]], round, score, answered, picks }
 
+    const wordCard = (w) => `<div class="card tq-review"><strong lang="ga">${esc(w.ga)}</strong> <span class="muted">· ${esc(w.means)}</span>
+            <div class="small"><button type="button" class="say" data-say="${esc(w.say)}" aria-label="Hear it: ${esc(w.say)}">${speaker}${esc(w.say)}</button></div></div>`;
+
     function newGame() {
-      const order = shuffle(WORDS.map((_, i) => i)).slice(0, TOTAL);
-      const opts = order.map((w) => shuffle([w, ...shuffle(WORDS.map((_, i) => i).filter((i) => i !== w)).slice(0, 3)]));
+      const order = shuffle(words.map((_, i) => i)).slice(0, TOTAL);
+      const opts = order.map((w) => shuffle([w, ...shuffle(words.map((_, i) => i).filter((i) => i !== w)).slice(0, 3)]));
       game = { order, opts, round: 0, score: 0, answered: false, picks: [] };
     }
 
-    function screen() {
-      N = ls.load();
+    function screen(name) {
+      const s = SETS[name === "patrick" ? name : ""];
+      if (s !== set) { set = s; words = s.words; game = null; } // moved between the two sets
+      N = ls.load(set.key);
+      const pat = set === SETS.patrick;
       if (!game) {
         return {
-          title: "Learning Irish", tab: "home", back: true,
+          title: set.title, tab: "home", back: true,
           html: `
           <section class="card nd-intro">
             <div class="tq-big" aria-hidden="true">☘️</div>
-            <h3>How many Irish words do you know?</h3>
-            <p class="muted">You'll see ${TOTAL} words, picked at random from ${WORDS.length}, in Irish (Gaeilge, said GAYL-gyuh). Pick what each one means. Tap the speaker to hear how it sounds.</p>
+            <h3>${pat ? "Say it in Irish for St. Patrick's Day" : "How many Irish words do you know?"}</h3>
+            <p class="muted">${pat ? "Greetings and parade day words in Irish. Tap each one below to hear it, then test yourself or the whole family." : `You'll see ${TOTAL} words, picked at random from ${words.length}, in Irish (Gaeilge, said GAYL-gyuh). Pick what each one means. Tap the speaker to hear how it sounds.`}</p>
             <button type="button" class="btn block" data-gw-start>Start</button>
             ${N.best ? `<p class="small muted" style="margin:10px 0 0">Your best: ${N.best} of ${TOTAL}</p>` : ""}
-          </section>`
+          </section>
+          ${pat ? `<h3 class="tq-review-h">Learn the words</h3>${words.map(wordCard).join("")}` : new Date() >= OPENS ? `<a class="card game-card" href="#/games/gaelic/patrick">
+            <span class="ico" aria-hidden="true">🎉</span>
+            <span class="game-body"><strong>Say It in Irish</strong>
+              <span class="small muted">St. Patrick's Day greetings and words, and how to say them</span></span>
+            <span class="btn sm">Open</span>
+          </a>` : ""}`
         };
       }
       if (game.round >= TOTAL) {
         const sc = game.score;
         return {
-          title: "Learning Irish", tab: "home", back: true,
+          title: set.title, tab: "home", back: true,
           html: `
           <section class="card tq-done">
             <div class="tq-big">${sc === TOTAL ? "☘️☘️☘️" : sc >= 8 ? "☘️☘️" : "☘️"}</div>
@@ -101,13 +136,12 @@
             <button type="button" class="btn block" data-gw-start>Play again</button>
           </section>
           <h3 class="tq-review-h">This game's words</h3>
-          ${game.order.map((i) => WORDS[i]).map((w) => `<div class="card tq-review"><strong>${esc(w.ga)}</strong> <span class="muted">· ${esc(w.means)}</span>
-            <div class="small"><button type="button" class="say" data-say="${esc(w.say)}" aria-label="Hear it: ${esc(w.say)}">${speaker}${esc(w.say)}</button></div></div>`).join("")}`
+          ${game.order.map((i) => words[i]).map(wordCard).join("")}`
         };
       }
-      const w = WORDS[game.order[game.round]];
+      const w = words[game.order[game.round]];
       return {
-        title: "Learning Irish", tab: "home", back: true,
+        title: set.title, tab: "home", back: true,
         html: `
         <div class="row between ws-stats small"><span>Word ${game.round + 1} of ${TOTAL}</span><span>${game.score} right</span></div>
         <div class="tq-dots gw-dots">${game.order.map((_, i) => `<i class="${i < game.round ? (game.picks[i] ? "ok" : "no") : i === game.round ? "now" : ""}"></i>`).join("")}</div>
@@ -116,7 +150,7 @@
           <button type="button" class="say" data-say="${esc(w.say)}" aria-label="Hear it: ${esc(w.say)}">${speaker}${esc(w.say)}</button>
         </section>
         <p class="small muted" style="text-align:center;margin:4px 0 10px">What does it mean?</p>
-        <div class="stack">${game.opts[game.round].map((k) => `<button type="button" class="btn ghost block tq-opt" data-gw="${k}" ${game.answered ? "disabled" : ""}>${esc(WORDS[k].means)}</button>`).join("")}</div>
+        <div class="stack">${game.opts[game.round].map((k) => `<button type="button" class="btn ghost block tq-opt" data-gw="${k}" ${game.answered ? "disabled" : ""}>${esc(words[k].means)}</button>`).join("")}</div>
         <div id="gwWhy" class="tq-why" hidden></div>`
       };
     }
@@ -127,7 +161,7 @@
       const ok = k === right;
       game.answered = true; game.picks[game.round] = ok; if (ok) game.score++;
       document.querySelectorAll("[data-gw]").forEach((b) => { const v = Number(b.dataset.gw); b.disabled = true; if (v === right) b.classList.add("right"); else if (v === k) b.classList.add("wrong"); });
-      const w = WORDS[right];
+      const w = words[right];
       const why = document.getElementById("gwWhy"); why.hidden = false;
       const last = game.round + 1 >= TOTAL;
       why.innerHTML = `<p><strong>${ok ? "Yes! 😀" : `${esc(w.ga)} means ${esc(w.means.toLowerCase())}.`}</strong> ${esc(w.note)}</p><button type="button" class="btn block" data-gw-next>${last ? "See my score" : "Next word"}</button>`;
@@ -141,7 +175,7 @@
         N.played = (N.played || 0) + 1;
         const newBest = game.score > (N.best || 0);
         if (newBest) N.best = game.score;
-        ls.save(N);
+        ls.save(set.key, N);
         if (game.score === TOTAL && window.PID_CELEBRATE) setTimeout(() => window.PID_CELEBRATE("Maith thú!", `All ${TOTAL} Irish words right. Well done! ☘️`, { shamrocks: true }), 300);
         else if (newBest && N.played > 1) A.toast(`New best: ${game.score} of ${TOTAL}`);
         if (game.score !== TOTAL && window.PID_POP) setTimeout(() => window.PID_POP("done", newBest && N.played > 1 ? "New best! 👍" : ""), 500);
@@ -161,7 +195,7 @@
 
     return {
       screen,
-      status() { N = ls.load(); return N.best ? `Best: ${N.best} of ${TOTAL}` : `${WORDS.length} words to learn`; }
+      status() { const b = ls.load(SETS[""].key).best; return b ? `Best: ${b} of ${TOTAL}` : `${WORDS.length} words to learn`; }
     };
   };
 })();
