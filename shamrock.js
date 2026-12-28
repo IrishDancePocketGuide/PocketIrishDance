@@ -237,6 +237,60 @@
       return { mins, st, next, pct, bonus };
     }
 
+    // ---------- reminders (iPhone app only) ----------
+    // If nobody has logged practice for 3 days, the shamrock sends one friendly hello at 5pm.
+    // Just one: it stays quiet after that until the next practice. Off until a parent turns it on;
+    // dn.shamrockRemind holds the day it was turned on.
+    const N = window.PID_NATIVE || {};
+    const REMIND_DAYS = 3, REMIND_HOUR = 17;
+    const HELLOS = [
+      (n, d) => [`${n} is getting peckish ☘️`, `A few minutes of ${d}'s dancing would make a lovely snack.`],
+      (n, d) => [`Knock knock, it's ${n}! ☘️`, `Any jigs for me today? ${d}'s practice is my favourite food.`],
+      (n, d) => [`${n} misses the music 🎶`, `Even 10 minutes of ${d}'s practice will perk up those leaves.`],
+      (n, d) => [`${n}'s tummy is rumbling ☘️`, `Reels, jigs or drills, ${n} isn't fussy. Did ${d} practise? Log it here.`]
+    ];
+    function reminders() {
+      const byDay = {};
+      S().dancers.filter((dn) => dn.shamrockRemind).forEach((dn) => {
+        // Count from the last practice, or from the day it was turned on if practice had already lapsed.
+        const fed = mine(dn.id).map((p) => p.date).sort().pop();
+        const last = fed && dayDiff(fed, dn.shamrockRemind) < REMIND_DAYS ? fed : dn.shamrockRemind;
+        (byDay[last] = byDay[last] || []).push(dn);
+      });
+      return Object.keys(byDay).map((last) => {
+        const at = new Date(last + "T00:00:00"); at.setDate(at.getDate() + REMIND_DAYS); at.setHours(REMIND_HOUR, 0, 0, 0);
+        const dns = byDay[last], dn = dns[0];
+        // Brothers and sisters due on the same day share one reminder.
+        const [title, body] = dns.length > 1
+          ? ["Your shamrocks are getting peckish ☘️", `${dns.slice(0, -1).map((d) => d.name).join(", ")} and ${dns[dns.length - 1].name} can feed them with a few minutes of practice.`]
+          : HELLOS[Math.floor(at.getTime() / 864e5) % HELLOS.length](petName(dn), dn.name);
+        return { at, title, body, open: "#/practice/" + dn.id };
+      });
+    }
+    if (N.canRemind) {
+      let timer;
+      const sync = () => { clearTimeout(timer); timer = setTimeout(() => N.syncShamrock(reminders()), 300); };
+      A.onSave(sync); sync();
+    }
+    const remindCard = (dn, name) => !N.canRemind ? "" : `<section class="card">
+          <label class="toggle top" style="margin:0"><input type="checkbox" id="shRemind" ${dn.shamrockRemind ? "checked" : ""}><span><strong>🔔 Remind us to feed ${esc(name)}</strong><br><span class="small muted">One friendly hello if there's been no practice for 3 days.</span></span></label>
+          <p class="small muted" id="shRemindOff" style="margin:8px 0 0" hidden>Notifications are off for Pocket Irish Dance. Turn them on in your iPhone Settings.</p>
+        </section>`;
+    function wireRemind(dn) {
+      const box = document.getElementById("shRemind"); if (!box) return;
+      const off = document.getElementById("shRemindOff");
+      // Turned off later in iPhone Settings, or a backup restored on a new phone.
+      if (box.checked) N.canNotify(false).then((ok) => { if (!ok) { box.checked = false; off.hidden = false; } }).catch(() => {});
+      box.addEventListener("change", async () => {
+        if (!box.checked) { delete dn.shamrockRemind; A.save(); A.toast("Reminders off"); return; }
+        const ok = await N.canNotify(true).catch(() => false);
+        off.hidden = ok;
+        if (!ok) { box.checked = false; return; }
+        dn.shamrockRemind = today(); A.save(); N.haptic();
+        A.toast(`${petName(dn)} will say hello after 3 days without practice`);
+      });
+    }
+
     // Monday-first week of dates
     function thisWeek() {
       const d = new Date(today() + "T12:00:00"); const dow = (d.getDay() + 6) % 7;
@@ -298,6 +352,8 @@
           <button class="btn block" style="margin-top:12px">Feed the shamrock 💧</button>
         </form>
 
+        ${remindCard(dn, name)}
+
         <section class="card">
           <div class="row between"><h3 style="margin:0">This week</h3><span class="small muted">${wkDays} day${wkDays === 1 ? "" : "s"} · ${esc(hm(wkTotal))}</span></div>
           <div class="sh-week">${wk.map((d) => { const m = wkMins(d); return `<div class="${m ? "on" : ""}${d === td ? " today" : ""}"><span class="dot">${m ? "☘️" : ""}</span><span class="small">${new Date(d + "T12:00:00").toLocaleDateString(undefined, { weekday: "narrow" })}</span></div>`; }).join("")}</div>
@@ -314,6 +370,7 @@
 
         <p class="small muted center" style="margin:14px 8px">${esc(name)} never wilts. If it's been a while, it just naps until the next practice. Practice is saved only on this phone.</p>`,
         after() {
+          wireRemind(dn);
           const f = document.getElementById("shFeed");
           const other = f.querySelector(".sh-other-field");
           f.addEventListener("change", () => { other.hidden = f.mins.value !== "other"; if (!other.hidden) f.otherMins.focus(); });
