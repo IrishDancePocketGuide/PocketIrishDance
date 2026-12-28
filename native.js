@@ -111,6 +111,12 @@
     }).catch((e) => console.warn("Shamrock reminders", e));
     return shamrockQueue;
   }
+  // For "Erase everything on this phone": no reminder should name a feis or dancer afterwards.
+  async function cancelAllReminders() {
+    const LN = P.LocalNotifications; if (!LN) return;
+    const notifications = (await LN.getPending()).notifications.map((n) => ({ id: n.id }));
+    if (notifications.length) await LN.cancel({ notifications });
+  }
   if (P.LocalNotifications) {
     // Tapping a reminder opens its page: the parent checklists, or the shamrock.
     try { P.LocalNotifications.addListener("localNotificationActionPerformed", (a) => { const to = a && a.notification && a.notification.extra && a.notification.extra.open; if (to) location.hash = to; }); } catch (e) { /* ignore */ }
@@ -153,5 +159,5 @@
     }
   }
 
-  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, rateSoon, canNotify, syncShamrock, canRemind: !!P.LocalNotifications };
+  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, cancelAllReminders, rateSoon, canNotify, syncShamrock, canRemind: !!P.LocalNotifications };
 })();
