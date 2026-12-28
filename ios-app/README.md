@@ -15,6 +15,7 @@ What the iPhone app adds on top of the website:
 
 - Everything is inside the app, so it works offline from the first launch.
 - Feis reminders: a notification a week before and the evening before a feis.
+- Shamrock reminders (off until a parent turns them on): one friendly notification at 5pm if a dancer has no practice logged for 3 days.
 - The iPhone share sheet for invites, and for saving backup files to Files, AirDrop or email.
 - Real iPhone haptics for wins, games and quiz answers.
 - One-time in-app purchases through Apple (see below).
