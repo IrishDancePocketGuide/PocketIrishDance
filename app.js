@@ -46,13 +46,13 @@
 
   // ---------- saved data (on this phone only) ----------
   const KEY = "pid.v1";
-  const APP_VERSION = "111"; // keep in step with VERSION in sw.js
+  const APP_VERSION = "112"; // keep in step with VERSION in sw.js
   const blank = () => ({ profile: { org: "", region: "", level: "" }, checks: {}, dancers: [], results: [], dismissed: {}, judgeInfo: {}, journal: [], practice: [], reminders: {} });
   let S;
   try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { S = blank(); }
   if (!S.reminders) S.reminders = {};
   // iPhone app extras (native.js). On the website these quietly do nothing.
-  const N = window.PID_NATIVE || { isApp: false, haptic() {}, share: async () => false, canRemind: false };
+  const N = window.PID_NATIVE || { isApp: false, haptic() {}, share: async () => false, canRemind: false, rateSoon() {} };
   const saveHooks = []; // school.js keeps the copy shared with a teacher up to date
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Couldn't save on this phone"); } saveHooks.forEach((f) => { try { f(); } catch (e) { console.warn(e); } }); }
 
@@ -1446,7 +1446,7 @@
             }
             S.results.push(...picked);
             save(); toast(picked.length === 1 ? "Result saved" : picked.length + " results saved"); location.hash = "#/dancer/" + who().id;
-            cheer(who(), picked);
+            cheer(who(), picked); N.rateSoon(S.results.length);
           });
           el.scrollIntoView({ behavior: "smooth", block: "start" });
         }
@@ -1482,6 +1482,7 @@
           if (i >= 0) S.results[i] = rec; else S.results.push(rec);
           save(); toast("Result saved"); location.hash = "#/dancer/" + who().id;
           if (Number(r.place) !== 1) cheer(who(), [rec]);
+          if (i < 0) N.rateSoon(S.results.length);
         });
       }
     };

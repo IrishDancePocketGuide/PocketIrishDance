@@ -16,6 +16,7 @@ What the iPhone app adds on top of the website:
 - Everything is inside the app, so it works offline from the first launch.
 - Feis reminders: a notification a week before and the evening before a feis.
 - The iPhone share sheet for invites, and for saving backup files to Files, AirDrop or email.
+- Apple's rating request, a moment after a new result is saved (3+ results, at most every 4 months).
 - Real iPhone haptics for wins, games and quiz answers.
 - One-time in-app purchases through Apple (see below).
 - Swipe from the left edge to go back, a dark and tinted app icon, and it reopens on the last screen.

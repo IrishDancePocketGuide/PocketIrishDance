@@ -1,0 +1,21 @@
+{
+  "categories": { "primary": "SPORTS", "secondary": "REFERENCE" },
+  "locales": {
+    "en-US": {
+      "name": "Pocket Irish Dance: Feis Guide",
+      "subtitle": "Score tracker, levels & rules",
+      "keywords": "dancing,results,oireachtas,clrg,feiseanna,reel,jig,hornpipe,ghillie,wig,dress,champion,prelim,mom"
+    },
+    "en-GB": {
+      "name": "Pocket Irish Dance: Feis Guide",
+      "subtitle": "Score tracker, levels & rules",
+      "keywords": "dancing,results,grades,feiseanna,oireachtas,clrg,comhdhail,reel,jig,hornpipe,pumps,wig,dress,mum"
+    },
+    "en-AU": {
+      "name": "Pocket Irish Dance: Feis Guide",
+      "subtitle": "Score tracker, levels & rules",
+      "keywords": "dancing,results,feiseanna,nationals,oireachtas,clrg,stepdance,calendar,checklist,costume,dress,mum"
+    }
+  },
+  "whatsNew": "• New name in the App Store: Pocket Irish Dance: Feis Guide\n• The app may now ask for a rating after you save a result\n• Fresh feis listings\n• Small fixes"
+}

@@ -1,0 +1,35 @@
+# Makes a new App Store version from an uploaded build, fills in the store listing
+# (ios-app/store-listing.json) and, if asked, sends it to App Review.
+# Run it from GitHub > Actions > "iPhone app - store listing and review" > Run workflow,
+# after "iPhone app - send to Apple" has uploaded the build.
+name: iPhone app - store listing and review
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "status = only look, prepare = fill in but don't send, submit = send to App Review"
+        type: choice
+        options: [status, prepare, submit]
+        default: status
+      version: { description: "Version (for example 1.0.3)", required: false }
+      build: { description: "Build number (the run number of 'send to Apple')", required: false }
+concurrency:
+  group: ios-submit-version
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - run: python3 scripts/asc-submit-version.py
+        env:
+          KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
+          MODE: ${{ inputs.mode }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}

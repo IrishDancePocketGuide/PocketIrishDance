@@ -92,6 +92,27 @@
     try { P.LocalNotifications.addListener("localNotificationActionPerformed", (a) => { const to = a && a.notification && a.notification.extra && a.notification.extra.open; if (to) location.hash = to; }); } catch (e) { /* ignore */ }
   }
 
+  // ---------- rating request ----------
+  // Apple's own "Enjoying the app?" stars, shown a moment after a new result is saved, whatever
+  // the placing was. Only once a family has saved a few results, at most every 4 months, and after any
+  // fireworks are closed. Apple decides whether it really appears (3 times a year at most).
+  const RATE_KEY = "pid.rateAsked", RATE_MIN = 3, RATE_GAP = 120 * 86400000;
+  let rateTimer = 0;
+  function rateSoon(saved) {
+    if (!P.InAppReview || saved < RATE_MIN) return;
+    try { if (Date.now() - Number(localStorage.getItem(RATE_KEY) || 0) < RATE_GAP) return; } catch (e) { return; }
+    clearInterval(rateTimer);
+    const started = Date.now(); let clearSince = Date.now();
+    rateTimer = setInterval(() => {
+      // Skip it this time if they have moved on or are away: never interrupt.
+      if (!/^#\/dancer\//.test(location.hash) || document.hidden || Date.now() - started > 60000) { clearInterval(rateTimer); return; }
+      if (document.getElementById("celebrate")) { clearSince = Date.now(); return; }
+      if (Date.now() - clearSince < 1500) return;
+      clearInterval(rateTimer);
+      try { localStorage.setItem(RATE_KEY, String(Date.now())); P.InAppReview.requestReview().catch(() => {}); } catch (e) { /* ignore */ }
+    }, 250);
+  }
+
   if (isApp) {
     document.documentElement.classList.add("native-app");
     // Hide the launch picture as soon as the first screen is drawn (Apple: launch instantly),
@@ -102,5 +123,5 @@
     }
   }
 
-  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, canRemind: !!P.LocalNotifications };
+  window.PID_NATIVE = { isApp, publicUrl, haptic, share, saveFile, remind, cancelReminder, rateSoon, canRemind: !!P.LocalNotifications };
 })();
