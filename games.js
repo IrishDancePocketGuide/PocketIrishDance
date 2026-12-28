@@ -469,7 +469,7 @@
       if (parts[1] === "rhythm" && RT) return RT.screen();
       if (parts[1] === "trivia" && TQ) return TQ.screen();
       if (parts[1] === "namedance" && ND) return ND.screen();
-      if (parts[1] === "gaelic" && GW) return GW.screen();
+      if (parts[1] === "gaelic" && GW) return GW.screen(parts[2]);
       if (parts[1] === "symbols" && SY) return SY.screen();
       if (parts[1] === "counties" && CM) return CM.screen();
       if (parts[1] === "sort" && BS) return BS.screen();

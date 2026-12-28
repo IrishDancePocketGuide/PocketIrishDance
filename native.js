@@ -135,6 +135,11 @@
       clearInterval(rateTimer);
       try { localStorage.setItem(RATE_KEY, String(Date.now())); P.InAppReview.requestReview().catch(() => {}); } catch (e) { /* ignore */ }
     }, 250);
+
+  // Links that open the app at one screen, like pocketirishdance://games/gaelic/patrick
+  // (App Store events need one). Only plain screen names are accepted.
+  if (P.App) {
+    try { P.App.addListener("appUrlOpen", (e) => { const m = /^pocketirishdance:\/\/([a-z0-9/-]+)$/i.exec((e && e.url) || ""); if (m) location.hash = "#/" + m[1].replace(/\/+$/, ""); }); } catch (e) { /* ignore */ }
   }
 
   if (isApp) {
