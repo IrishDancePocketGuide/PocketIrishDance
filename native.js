@@ -135,6 +135,7 @@
       clearInterval(rateTimer);
       try { localStorage.setItem(RATE_KEY, String(Date.now())); P.InAppReview.requestReview().catch(() => {}); } catch (e) { /* ignore */ }
     }, 250);
+  }
 
   // Links that open the app at one screen, like pocketirishdance://games/gaelic/patrick
   // (App Store events need one). Only plain screen names are accepted.
