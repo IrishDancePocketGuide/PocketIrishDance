@@ -17,6 +17,11 @@ on:
         description: "Version number people see in the App Store (for example 1.0)"
         required: true
         default: "1.0"
+      runner:
+        description: "Which GitHub Mac to use. Try macos-26-intel when the usual one is busy"
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 
 concurrency:
   group: ios-release
@@ -24,7 +29,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 60
     defaults:
       run:
