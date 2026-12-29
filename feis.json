@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T07:10:47.754Z",
+ "checked": "2026-12-29T17:17:35.751Z",
  "sources": [
   {
    "id": "wida",
@@ -7,7 +7,7 @@
    "name": "WIDA competitions calendar",
    "url": "https://www.irish.dance/competitions-list",
    "count": 68,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   },
   {
@@ -16,7 +16,7 @@
    "name": "An Comhdháil feis calendar",
    "url": "https://web.irishdancingorg.com/index.php/feis",
    "count": 131,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   },
   {
@@ -25,7 +25,7 @@
    "name": "IDTANA Find a Feis (North America)",
    "url": "https://idtana.org/feiseanna/",
    "count": 10,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   },
   {
@@ -34,7 +34,7 @@
    "name": "CRN feiseanna on Feis Host",
    "url": "https://crn.feishost.com/",
    "count": 6,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   },
   {
@@ -43,7 +43,7 @@
    "name": "CRDM competition dates",
    "url": "https://www.crdm.ie/competition-dates/",
    "count": 25,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   },
   {
@@ -51,8 +51,8 @@
    "org": "all",
    "name": "Found on regional and school websites (checked by hand)",
    "url": "",
-   "count": 95,
-   "lastGood": "2026-12-29T07:10:47.754Z",
+   "count": 124,
+   "lastGood": "2026-12-29T17:17:35.751Z",
    "problem": ""
   }
  ],
@@ -185,6 +185,17 @@
    "kind": "",
    "organiser": "Danielle Gale",
    "url": "https://www.crdm.ie/competition-dates/"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Fairfield County Championships",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "place": "Saxe Middle School, New Canaan, CT, USA",
+   "url": "https://www.penderkeady.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -505,6 +516,17 @@
    "url": "https://www.irish.dance/competitions-list/2027/2/6/wida-wiltshire-open-feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Murray Academy Feis",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "place": "Stratham, NH, USA",
+   "url": "https://www.cararince.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "crn",
    "org": "crn",
    "name": "CRN North American Open Championships",
@@ -820,6 +842,17 @@
    "checked": "2026-11-24"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Newport Ocean State Feis",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "place": "Newport Harbor Island Resort, Newport, RI, USA",
+   "url": "https://clannliracademy.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Special Care Baby Unit Feis",
@@ -871,6 +904,17 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Ocean State Feis",
+   "start": "2027-02-28",
+   "end": "2027-02-28",
+   "place": "Newport Harbor Island Resort, Newport, RI, USA",
+   "url": "https://clannliracademy.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "crdm",
@@ -987,6 +1031,17 @@
    "end": "2027-03-06",
    "place": "Evesham, England",
    "url": "https://www.irish.dance/competitions-list/2027/3/6/wida-stratford-open-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Hansen Keohane Memorial Feis",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "place": "Natick High School, Natick, MA, USA",
+   "url": "https://www.facebook.com/profile.php?id=100083347201874",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -1146,6 +1201,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Lenihan Feis",
+   "start": "2027-04-04",
+   "end": "2027-04-04",
+   "place": "Lenihan School, Stratford, CT, USA",
+   "url": "https://lenihanirishdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Golden State Feis",
    "start": "2027-04-10",
    "end": "2027-04-10",
@@ -1220,6 +1286,17 @@
    "kind": "Open",
    "organiser": "Denise O'Rafferty",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Murphy Academy Feis",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "place": "Grafton, MA, USA",
+   "url": "http://murphyacademy.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "crdm",
@@ -1327,6 +1404,17 @@
    "kind": "Open",
    "organiser": "Vivienne McLaughlin",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Isle of Shoals Feis",
+   "start": "2027-04-24",
+   "end": "2027-04-24",
+   "place": "Oyster River High School, Durham, NH, USA",
+   "url": "https://nhfeis.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "found",
@@ -1491,6 +1579,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Waterville Valley Feis",
+   "start": "2027-05-01",
+   "end": "2027-05-01",
+   "place": "Waterville Valley Ice Arena, Waterville Valley, NH, USA",
+   "url": "https://www.facebook.com/watervillevalleyfeisanna",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Isle of Bute Open Feis",
@@ -1531,6 +1630,17 @@
    "url": "https://www.feisworx.com",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-07"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "White Mountain Feis",
+   "start": "2027-05-02",
+   "end": "2027-05-02",
+   "place": "Waterville Valley Ice Arena, Waterville Valley, NH, USA",
+   "url": "https://www.facebook.com/watervillevalleyfeisanna",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "crdm",
@@ -1810,6 +1920,17 @@
    "checked": "2026-12-07"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Mulcahy Irish Arts Foundation Feis",
+   "start": "2027-05-23",
+   "end": "2027-05-23",
+   "place": "Connecticut, USA",
+   "url": "http://mulcahyacademy.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "Sweets of May Feis",
@@ -1839,6 +1960,17 @@
    "kind": "Open",
    "organiser": "John McKenna",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Murray Academy Feis",
+   "start": "2027-05-29",
+   "end": "2027-05-29",
+   "place": "Stratham, NH, USA",
+   "url": "https://www.cararince.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -1916,6 +2048,17 @@
    "checked": "2026-11-30"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Maureen Greene Memorial Feis",
+   "start": "2027-06-05",
+   "end": "2027-06-05",
+   "place": "West Roxbury, MA, USA",
+   "url": "http://www.greeneoleary.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "crdm",
    "org": "crdm",
    "name": "Ulster Championships",
@@ -1943,6 +2086,17 @@
    "end": "2027-06-05",
    "place": "De Vilgaard, Netherlands",
    "url": "https://www.irish.dance/competitions-list/2027/6/5/wida-venlo-open-feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Hartford Feis",
+   "start": "2027-06-06",
+   "end": "2027-06-06",
+   "place": "Irish American Home Society, Glastonbury, CT, USA",
+   "url": "https://irishamericanhome.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "found",
@@ -1999,6 +2153,17 @@
    "kind": "Open",
    "organiser": "Anna-Marie O'Connor",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Irish Cultural Centre Championships",
+   "start": "2027-06-12",
+   "end": "2027-06-12",
+   "place": "Canton, MA, USA",
+   "url": "http://www.southshoreirishdance.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "found",
@@ -2063,6 +2228,17 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Irish Heritage Feis",
+   "start": "2027-06-13",
+   "end": "2027-06-13",
+   "place": "Canton, MA, USA",
+   "url": "https://www.oscirishdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -2261,6 +2437,17 @@
    "url": "https://web.irishdancingorg.com/index.php/feis"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "Shamrock Feis",
+   "start": "2027-06-26",
+   "end": "2027-06-26",
+   "place": "Southington, CT, USA",
+   "url": "https://www.shamrockdancect.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA European Championships",
@@ -2398,6 +2585,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Maine State Feis",
+   "start": "2027-07-24",
+   "end": "2027-07-24",
+   "place": "South Portland, ME, USA",
+   "url": "https://www.stillsonirishdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Robert Haley Memorial Feis",
    "start": "2027-07-25",
    "end": "2027-07-25",
@@ -2528,6 +2726,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Lunasa Feis",
+   "start": "2027-08-22",
+   "end": "2027-08-22",
+   "place": "Eastern States Exposition, West Springfield, MA, USA",
+   "url": "https://www.neidt.org/feiseanna",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Feis in the Vines",
    "start": "2027-08-28",
    "end": "2027-08-29",
@@ -2566,6 +2775,17 @@
    "url": "https://feis.link",
    "foundOn": "the Eastern Canada region calendar",
    "checked": "2026-11-24"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Constitution State Feis",
+   "start": "2027-09-04",
+   "end": "2027-09-04",
+   "place": "Quassy Amusement & Waterpark, Middlebury, CT, USA",
+   "url": "https://www.facebook.com/horganacademy/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "found",
@@ -2764,6 +2984,17 @@
    "checked": "2026-12-14"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "New England Autumn Feis",
+   "start": "2027-09-19",
+   "end": "2027-09-19",
+   "place": "Canton, MA, USA",
+   "url": "http://www.southshoreirishdance.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "wida",
    "org": "wida",
    "name": "WIDA Intercontinental Digital Oireachtas",
@@ -2879,6 +3110,17 @@
    "checked": "2026-12-14"
   },
   {
+   "source": "found",
+   "org": "clrg",
+   "name": "The Boston Cup",
+   "start": "2027-09-26",
+   "end": "2027-09-26",
+   "place": "Maria Chapman Middle School, Weymouth, MA, USA",
+   "url": "https://sites.google.com/view/bostoncup/home",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
    "source": "comhdhail",
    "org": "comhdhail",
    "name": "St Patrick's Feis, Fintona",
@@ -2899,6 +3141,17 @@
    "kind": "Confined",
    "organiser": "Alison Norney",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "CT Irish Dance Championships",
+   "start": "2027-10-02",
+   "end": "2027-10-02",
+   "place": "Connecticut, USA",
+   "url": "http://www.grayschool.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -2962,6 +3215,17 @@
    "kind": "Confined",
    "organiser": "Niamh McAvoy",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "The New England Cup",
+   "start": "2027-10-03",
+   "end": "2027-10-03",
+   "place": "Connecticut, USA",
+   "url": "https://www.grayschool.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "found",
@@ -3047,6 +3311,17 @@
    "kind": "Confined",
    "organiser": "Grainne Buggie",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "McInerney Feis",
+   "start": "2027-10-10",
+   "end": "2027-10-10",
+   "place": "DCU Center, Worcester, MA, USA",
+   "url": "https://www.mcinerneyirishdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -3135,6 +3410,17 @@
   {
    "source": "found",
    "org": "clrg",
+   "name": "Step into Fall Feis",
+   "start": "2027-10-17",
+   "end": "2027-10-17",
+   "place": "Methuen, MA, USA",
+   "url": "https://www.odwyeririshdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
    "name": "Feili an Chladaigh",
    "start": "2027-10-23",
    "end": "2027-10-24",
@@ -3165,6 +3451,17 @@
    "kind": "Open",
    "organiser": "Siobhan McKenna",
    "url": "https://web.irishdancingorg.com/index.php/feis"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Harvest Time Feis",
+   "start": "2027-10-24",
+   "end": "2027-10-24",
+   "place": "Burlington High School, Burlington, MA, USA",
+   "url": "http://www.heaveyquinn.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -3311,6 +3608,17 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Southern CT State Feis",
+   "start": "2027-11-07",
+   "end": "2027-11-07",
+   "place": "Stratford, CT, USA",
+   "url": "https://lenihanirishdance.com/",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "comhdhail",
@@ -3548,6 +3856,17 @@
    "url": "https://www.westernusregion.com/feiseanna",
    "foundOn": "the Western US region calendar",
    "checked": "2026-12-14"
+  },
+  {
+   "source": "found",
+   "org": "clrg",
+   "name": "Realt na Nollag Feis",
+   "start": "2027-12-05",
+   "end": "2027-12-05",
+   "place": "Whitman Hanson Regional High School, Hanson, MA, USA",
+   "url": "http://www.heaveyquinn.com",
+   "foundOn": "the New England region calendar",
+   "checked": "2026-12-28"
   },
   {
    "source": "wida",
